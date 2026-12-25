@@ -201,7 +201,7 @@ kbd{font:inherit;font-weight:700}
 </div>
 <div id="ragas" hidden>
   <p id="noraga">Choose a raga at the top to see its aaroha, avaroha, pakad and sapat taan, and to hear or learn each one.</p>
-  <section id="about" hidden><h2></h2><dl></dl><ul id="phrases"></ul><p class="note"></p></section>
+  <section id="about" hidden><h2></h2><dl></dl><ul id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
 </div>
 <div id="guide" hidden>
   <section><h2>Start here</h2>
@@ -227,8 +227,19 @@ kbd{font:inherit;font-weight:700}
     <p>A dot above a letter means the octave above, and a dot below means the octave below. To see C D E on the keys instead, change Key names.</p>
   </section>
   <section><h2>Ragas and thaats</h2>
-    <p>A raga is more than a scale: it has its own way of going up and coming down, and notes it dwells on. The Raga tab shows its aaroha (going up), avaroha (coming down), pakad (the phrase people know it by) and sapat taan (a fast straight run), with leading notes (vadi, then samvadi). Press Hear to listen, or Learn to follow the yellow keys on the Play tab. The phrases here are simplified; a teacher or recordings will show you how each raga really moves.</p>
+    <p>A raga is more than a scale. It has its own notes, its own way of going up and coming down, notes it dwells on and phrases people know it by. The phrases here are simplified; a teacher or recordings will show you how each raga really moves.</p>
     <p>Thaats are the ten parent scales used to group Hindustani ragas. They are at the end of the raga menu.</p>
+  </section>
+  <section id="terms"><h2>The parts of a raga</h2>
+    <p>The Raga tab shows these for the raga you choose. Press Hear to listen, or Learn to follow the yellow keys on the Play tab. The examples are from Bhupali.</p>
+    <table>
+      <tr><th>Aaroha</th><td>The way up, from Sa to the high Sa. Some ragas skip notes here that they use on the way down.<br><b>S R G P D Ṡ</b></td></tr>
+      <tr><th>Avaroha</th><td>The way down, from the high Sa back to Sa. It can use different notes from the aaroha, or turn back on itself.<br><b>Ṡ D P G R S</b></td></tr>
+      <tr><th>Pakad</th><td>The catch phrase: a few notes that tell a listener which raga it is. Two ragas can share the same notes and still have different pakads, as Bhupali and Deshkar do.<br><b>G, R, S Ḍ, S R G, P G, D P G, R S</b></td></tr>
+      <tr><th>Sapat taan</th><td>A taan is a fast run of notes. Sapat means flat or straight, so this one goes straight up, a little past the high Sa, and straight back down. It builds speed and even fingers: start slowly.<br><b>S R G P D Ṡ Ṙ Ġ Ṙ Ṡ D P G R S</b></td></tr>
+      <tr><th>Leading notes</th><td>The vadi is the most important note, the one the raga dwells on. The samvadi is the second, usually four or five notes away. In Bhupali they are <b>G</b> and <b>D</b>.</td></tr>
+    </table>
+    <p>A dot above a letter means the higher octave, and a dot below means the lower. To practise, learn the aaroha and avaroha first, then the pakad, and leave the sapat taan for last.</p>
   </section>
   <section><h2>Chord mode</h2>
     <p>Each brass pad plays a whole chord. For a raga, the pads are the major, minor and diminished chords that its notes can form; a note with none of those may get a suspended or augmented chord. For a thaat, each pad stacks every other note of the scale. With no raga chosen, the pads use Bilawal.</p>
@@ -1054,7 +1065,7 @@ $('checked').textContent=Object.keys(RAGAS).filter(n=>!NOTESONLY.has(n)&&n!=='Mi
 $('notesonly').textContent=Object.keys(RAGAS).filter(n=>NOTESONLY.has(n)).join(', ');
 $('sources').innerHTML=SOURCES.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
 function tab(){
-  const at={'#help':'guide','#raga':'ragas'}[location.hash]||'playing',help=at==='guide';
+  const at={'#help':'guide','#terms':'guide','#raga':'ragas'}[location.hash]||'playing',help=at==='guide';
   if(at!=='playing'||playing)stopPlay();
   if(help)silence();
   for(const id of ['playing','ragas','guide'])$(id).hidden=id!==at;
@@ -1063,7 +1074,7 @@ function tab(){
   if(at==='playing'){layout();mark()}
 }
 if('serviceWorker' in navigator&&isSecureContext&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
-addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
+addEventListener('hashchange',()=>{tab();if(location.hash==='#terms')$('terms').scrollIntoView();else scrollTo(0,0)});
 layout();names();paintStops();tab();requestAnimationFrame(frame);
 }
 </script>
