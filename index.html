@@ -113,6 +113,9 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 #tune li{min-width:34px;padding:3px 6px;border-radius:6px;text-align:center;font-weight:700;background:var(--field)}
 #tune .done{opacity:.5}
 #tune .cur{background:var(--hot);color:var(--onhot)}
+#tune.playing li:not(.words){background:var(--field);color:var(--ink);opacity:1}#tune.playing li.on{background:#e8234f;color:#fff}
+#song{display:grid;gap:12px;margin-top:14px}#song .note{margin:0}#songsays{font-weight:700}#songsays:empty{display:none}
+#song input,#song textarea{width:100%;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:600 17px/1.5 Mukta,system-ui,sans-serif;padding:9px 12px;box-sizing:border-box}#song textarea{resize:vertical}
 .note{font-size:15px;margin-top:12px;max-width:66ch}
 kbd{font:inherit;font-weight:700}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
@@ -160,6 +163,14 @@ kbd{font:inherit;font-weight:700}
       <button class="btn" id="restart">Start again</button>
       <button class="btn" data-loop>Loop: off</button>
     </div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="add">Add a song</button><button class="btn" id="edit" hidden>Edit this song</button></div>
+    <form id="song" hidden>
+      <label>Song name<input id="songname" maxlength="60" autocomplete="off"></label>
+      <label>Words and notes<textarea id="songtext" rows="8" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Nandalala Nandalala&#10;S R G1 P P:4 D2 S+"></textarea></label>
+      <p class="note">Put the words on one line and their notes on the next, with a space between notes. Use <b>S r R g G m M P d D n N</b>, or the letters on a <a href="https://sairhythms.sathyasai.org/song/tags/sheet-music">Sai Rhythms</a> sheet, such as <b>R2 G1 S+</b>. Add <b>:2</b> to hold a note for two counts. <a href="#songs">More help</a></p>
+      <p class="note" id="songsays" role="alert"></p>
+      <div class="row"><button class="btn go">Save song</button><button class="btn" type="button" id="songcancel">Cancel</button><button class="btn" type="button" id="songdelete" hidden>Delete song</button></div>
+    </form>
     <ol id="tune"></ol>
     <p class="note" id="credit" hidden></p>
     <p class="note" id="more" hidden>The pakad and sapat taan of <a href="#raga"></a> are in the Raga tab.</p>
@@ -266,12 +277,21 @@ kbd{font:inherit;font-weight:700}
     <p>Under Learn a tune, the next key turns yellow and waits for you. Chords never move the tune along. With Loop on, Hear it repeats until you stop it; switch Loop off while it plays and it finishes that round.</p>
     <p>Record keeps your latest take, chords included. Playback uses the reeds and sound you have chosen now, so you can hear one take in different ways.</p>
   </section>
+  <section id="songs"><h2>Add your own songs</h2>
+    <p>Under Learn a tune, press Add a song. Give it a name, then type a line of words and its notes on the line below. Words are optional. Save it, and you can hear it, loop it and follow the yellow keys, starting from any Sa.</p>
+    <table><tr><th>S r R g G m M P d D n N</th><td>The notes, in this page’s letters.</td></tr>
+      <tr><th>R1 R2 G1 G2 M1 M2 D1 D2 N1 N2</th><td>The same notes as Sai Rhythms sheets print them: 1 is the lower form, 2 the higher.</td></tr>
+      <tr><th>S' or S+</th><td>The higher octave.</td></tr><tr><th>,N or N-</th><td>The lower octave.</td></tr>
+      <tr><th>P:2</th><td>Hold for two counts. A note on its own is one count. A dash after a space also adds a count: P - is the same as P:2.</td></tr></table>
+    <p>Sai Rhythms has <a href="https://sairhythms.sathyasai.org/song/tags/sheet-music">over a thousand bhajans with sheet music</a>. The sheets checked for this page allow non-commercial use for devotional singing, learning and teaching; the line is at the foot of each one. Copy the row of letters above the notes. If most notes are joined in pairs or fours, those are one count each; a separate filled note is then :2 and a hollow one :4.</p>
+    <p>Songs you add stay in this browser only. To move one to another device, press Edit this song, copy the text and paste it there.</p>
+  </section>
   <section><h2>If something is wrong</h2>
     <ul><li>No sound: check the volume, that a reed knob is pulled out, and that there is air in the bellows. On an iPhone, tap the screen once, and switch off silent mode if it is still quiet.</li><li>A note is stuck: press Esc, or push the drone knobs in.</li><li>Some typed chords drop a note: many computer keyboards can only sense a few keys at once. Use the chord pads.</li></ul>
   </section>
   <section><h2>How the sound is made</h2>
     <p>There are no recordings. Your browser builds each reed from 36 to 96 overtones, then adds the wooden body and the room. Each key has its own small flaws in tuning and tone. Low reeds are slower to speak than high ones, and stronger air makes a reed brighter and very slightly flatter, as laboratory studies of real reeds describe (<a href="https://dael.euracoustics.org/confs/fa2023/data/articles/000853.pdf">harmonium reeds, 2023</a>; <a href="https://physicstoday.aip.org/features/acoustics-of-free-reed-instruments">Physics Today on free reeds</a>). The amounts were set by judgement, not copied from a particular harmonium. The usual tuning is equal temperament with A at 440 Hz, which makes middle C 261.63 Hz and the C below it 130.81 Hz. Pure tuning uses fixed ratios, so it still can’t follow the finer shrutis a singer moves between.</p>
-    <p>Your settings and latest take stay in this browser. The page has no accounts and no tracking; it fetches only its lettering, from Google Fonts.</p>
+    <p>Your settings, songs and latest take stay in this browser. The page has no accounts and no tracking; it fetches only its lettering, from Google Fonts.</p>
   </section>
   <section><h2>Sources and accuracy</h2>
     <p>The ragas were first written from general knowledge, then compared in December 2026 with web search extracts from the sites listed here, not with textbooks or full pages. The set of notes for all of them, bar Mishra Shivranjani, agrees with at least one source. Where versions differ, this page uses a common one.</p>
@@ -525,7 +545,7 @@ const LESSONS=[
  LESSONS.push({name:'Nandalala (bhajan)',notes,words,credit:'Melody from <a href="https://sairhythms.sathyasai.org/song/nandalala-nandalala-daya-karo-bhagawan">Sai Rhythms</a> sheet music (Sai Samarpan, vol. 8), shared for non-commercial learning. For its raga, choose Mishra Shivranjani.'})}
 
 // ---------- saved settings (this browser only) ----------
-const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,loop:false,take:[]};
+const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,loop:false,songs:[],take:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('harmonium')||'{}'))}catch{}
 S.dSa=S.dPa=false;                                   // never open with a drone sounding
 if(!SOUNDS[S.sound])S.sound='classic';
@@ -540,8 +560,31 @@ const lookup=v=>{const n=v.slice(2);
 let scale=lookup(String(S.raga));if(!scale)S.raga='';
 let inScale;const setScale=()=>{inScale=scale&&new Set([...scale.up,...scale.down].map(n=>(n+12)%12))};setScale();
 if(!FITTED[S.reeds])S.reeds=3;
+// The person's own songs are lessons numbered from OWN up. Each line is notes, or words for the notes under it.
+// Notes can be in this page's letters (S r R, S' high, ,N low) or as on Sai Rhythms sheets (R1 R2, S+ high, S- low); ":2" holds for two counts.
+const OWN=1000,safe=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+function readNote(x){
+  const k=/^([,.]?)([SrRgGmMPdDnN])([12]?)(['+-]?)(?::([1-9]\d?))?$/.exec(x);if(!k)return null;
+  let[,low,c,form,mark,count]=k;
+  if(form){if(!/[RGMDN]/.test(c))return null;if(form==='1')c=c.toLowerCase()}
+  return[SARGAM.indexOf(c)+(mark==="'"||mark==='+'?12:low||mark==='-'?-12:0),+(count||1)];
+}
+function readSong(text){
+  const notes=[],words={},bad=[];
+  for(const line of text.replace(/[\u2018\u2019\u02bc]/g,"'").split('\n')){
+    const bits=line.replace(/[|\u0964]/g,' ').replace(/,(?=\s|$)/g,' ').trim().split(/\s+/).filter(Boolean);if(!bits.length)continue;
+    const read=bits.map(readNote),wrong=bits.filter((x,i)=>!read[i]&&x!=='-');
+    if(wrong.length*2>=bits.length){words[notes.length]=(words[notes.length]?words[notes.length]+' ':'')+safe(line.trim());continue}
+    bad.push(...wrong);
+    bits.forEach((x,i)=>{if(read[i])notes.push(read[i]);else if(x==='-'&&notes.length)notes.at(-1)[1]++});
+  }
+  return{notes,words,bad};
+}
+const addOwn=o=>{const {notes,words}=readSong(o.text);if(notes.length)LESSONS[o.id]={name:safe(o.name),notes,words,own:true}};
+S.songs=S.songs.filter(o=>o&&o.id>=OWN&&typeof o.name==='string'&&typeof o.text==='string');S.songs.forEach(addOwn);
 if(!LESSONS[S.lesson]&&!(scale&&S.lesson<0&&S.lesson>-6&&(S.lesson!==-4||scale.pakad)))S.lesson=scale?-1:0;
 if(!Array.isArray(S.take))S.take=[];
+if(!Array.isArray(S.songs))S.songs=[];
 const save=()=>{try{localStorage.setItem('harmonium',JSON.stringify(S))}catch{}};
 
 // ---------- sound ----------
@@ -770,7 +813,7 @@ const typed=new Set();
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.code==='Escape'){silence();return}
-  if(!$('guide').hidden||e.target.closest?.('select,input'))return;
+  if(!$('guide').hidden||e.target.closest?.('select,input,textarea'))return;
   if(e.code==='Space'){if(e.target.closest?.('button'))return;e.preventDefault();if(!e.repeat)stroke();return}
   const pad=S.chord?ROW.indexOf(e.code):-1,m=CODES[e.code];if(m==null&&pad<0)return;
   e.preventDefault();if(e.repeat||typed.has(e.code))return;
@@ -951,17 +994,19 @@ const pakadName=()=>scale.loose?'Typical phrases':'Pakad';
 const parts=()=>scale?[-1,-2,-3,-4,-5].filter(i=>i>-4||(i===-4?scale.pakad:true)):[];
 const tune=()=>S.lesson<0?{notes:PARTS[S.lesson][1]()}:LESSONS[S.lesson];
 function lessonMenu(){
-  $('lesson').innerHTML=(scale?`<optgroup label="${scale.title}">${parts().map(i=>`<option value="${i}">${i===-4?pakadName():PARTS[i][0]}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Scales and tunes">${LESSONS.map((l,i)=>`<option value="${i}">${l.name}</option>`).join('')}</optgroup>`;
+  $('lesson').innerHTML=(scale?`<optgroup label="${scale.title}">${parts().map(i=>`<option value="${i}">${i===-4?pakadName():PARTS[i][0]}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Scales and tunes">${LESSONS.map((l,i)=>l.own?'':`<option value="${i}">${l.name}</option>`).join('')}</optgroup>`+(S.songs.length?`<optgroup label="Your songs">${S.songs.map(o=>`<option value="${o.id}">${safe(o.name)}</option>`).join('')}</optgroup>`:'');
   $('lesson').value=S.lesson;
 }
 lessonMenu();
 // A phrase that runs off either end of the keyboard moves by an octave.
 const nudge=()=>{const n=tune().notes.map(x=>saBase()+x[0]);return Math.min(...n)<LO?12:Math.max(...n)>HI?-12:0};
-const target=i=>saBase()+tune().notes[i][0]+nudge();
+// Anything still outside, in a very wide song, folds back by octaves.
+const target=i=>{let m=saBase()+tune().notes[i][0]+nudge();while(m<LO)m+=12;while(m>HI)m-=12;return m};
 function drawTune(){
   const keep=S.names;if(keep==='n')S.names='s';
   const t=tune();
-  $('tune').innerHTML=t.notes.map((n,i)=>(t.words?.[i]?`<li class="words">${t.words[i]}</li>`:'')+`<li>${noteName(target(i)-nudge())}</li>`).join('');
+  $('tune').innerHTML=t.notes.map((n,i)=>(t.words?.[i]?`<li class="words">${t.words[i]}</li>`:'')+`<li>${noteName(saBase()+n[0])}</li>`).join('');
+  $('edit').hidden=!t.own;
   $('credit').hidden=!t.credit;$('credit').innerHTML=t.credit||'';
   S.names=keep;mark();
 }
@@ -969,6 +1014,9 @@ function mark(){
   document.querySelector('#keys .next')?.classList.remove('next');
   [...$('tune').querySelectorAll('li:not(.words)')].forEach((li,i)=>li.className=i<step?'done':i===step?'cur':'');
   const m=target(step);keyEl[m].classList.add('next');
+  reveal(m);
+}
+function reveal(m){
   const w=whites.findLastIndex(x=>x<=m);             // on small screens bring the next key into view
   if(!fingers.size&&(w<first||w+(isBlack(m)?1:0)>=first+shown)){first=w<first?w-1:w-shown+2;layout()}
 }
@@ -1009,13 +1057,35 @@ function chooseRaga(){
 }
 
 $('restart').onclick=()=>{step=0;mark()};
+let editing=0;                                       // the song in the form, or 0 for a new one
+function songForm(id){
+  const o=S.songs.find(o=>o.id===id);editing=o?id:0;stopPlay();
+  $('songname').value=o?o.name:'';$('songtext').value=o?o.text:'';$('songsays').textContent='';
+  $('songdelete').hidden=!o;$('songdelete').textContent='Delete song';$('song').hidden=false;$('songname').focus();
+}
+$('add').onclick=()=>songForm(0);$('edit').onclick=()=>songForm(S.lesson);
+$('songcancel').onclick=()=>$('song').hidden=true;
+$('songdelete').onclick=()=>{
+  if($('songdelete').textContent!=='Tap again to delete'){$('songdelete').textContent='Tap again to delete';return}
+  S.songs=S.songs.filter(o=>o.id!==editing);delete LESSONS[editing];S.lesson=0;lessonMenu();setLesson(0);$('song').hidden=true;
+};
+$('song').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('songname').value.trim(),text=$('songtext').value,{notes,bad}=readSong(text);
+  const wrong=!name?'Give the song a name.':bad.length?`I can\u2019t read ${[...new Set(bad)].slice(0,5).join('  ')} as notes. Check the spelling and the spaces.`:!notes.length?'There are no notes yet. Type them with spaces between, such as S R G P.':'';
+  $('songsays').textContent=wrong;if(wrong)return;
+  const id=editing||Math.max(OWN-1,...S.songs.map(o=>o.id))+1,o={id,name,text};
+  S.songs=[...S.songs.filter(x=>x.id!==id),o];addOwn(o);S.lesson=id;lessonMenu();setLesson(id);
+  $('song').hidden=true;document.activeElement.blur();
+};
 
 // ---------- playback and recording ----------
 let timers=[],playing='';
 function stopPlay(){
   timers.forEach(clearTimeout);timers=[];playing='';
   for(const m of [...sounding.keys()])release(m,'play');
-  for(const i of document.querySelectorAll('#phrases .on'))i.classList.remove('on');
+  for(const i of document.querySelectorAll('#phrases .on,#tune .on'))i.classList.remove('on');
+  if($('tune').classList.replace('playing','rest'))mark();
   $('hear').textContent='Hear it';$('play').textContent='Play back';
   for(const b of document.querySelectorAll('#phrases [data-hear]'))b.textContent='Hear';
   awake();
@@ -1035,9 +1105,16 @@ function hear(){
   let t=0;const ev=[];
   tune().notes.forEach(([,b],i)=>{const d=b*430;ev.push([t,target(i),1],[t+d-55,target(i),0]);t+=d});
   run(ev,'hear');
-  const b=document.querySelector(`#phrases [data-hear="${S.lesson}"]`),marks=document.querySelectorAll(`#phrases [data-part="${S.lesson}"] i`);
-  if(!b)return;b.textContent='Stop';
-  marks.forEach((el,i)=>{timers.push(setTimeout(()=>el.classList.add('on'),ev[2*i][0]+60),setTimeout(()=>el.classList.remove('on'),ev[2*i+1][0]+60))});
+  $('tune').classList.remove('rest');$('tune').classList.add('playing');
+  const b=document.querySelector(`#phrases [data-hear="${S.lesson}"]`);if(b)b.textContent='Stop';
+  // Light each written note as it sounds, on both pages. The list scrolls along only while the person is looking at it.
+  const seen=el=>{const r=el.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight};
+  const list=$('tune').querySelectorAll('li:not(.words)');
+  for(const marks of [list,document.querySelectorAll(`#phrases [data-part="${S.lesson}"] i`)])marks.forEach((el,i)=>{
+    timers.push(setTimeout(()=>{
+      el.classList.add('on');
+      if(marks===list){reveal(target(i));if(!seen(el)&&i&&seen(marks[i-1]))el.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})}
+    },ev[2*i][0]+60),setTimeout(()=>el.classList.remove('on'),ev[2*i+1][0]+60))});
 }
 $('play').onclick=()=>playing==='play'?stopPlay():run(S.take,'play');
 $('rec').onclick=()=>{
@@ -1093,7 +1170,7 @@ $('checked').textContent=Object.keys(RAGAS).filter(n=>!NOTESONLY.has(n)&&n!=='Mi
 $('notesonly').textContent=Object.keys(RAGAS).filter(n=>NOTESONLY.has(n)).join(', ');
 $('sources').innerHTML=SOURCES.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
 function tab(){
-  const at={'#help':'guide','#terms':'guide','#raga':'ragas'}[location.hash]||'playing',help=at==='guide';
+  const at={'#help':'guide','#terms':'guide','#songs':'guide','#raga':'ragas'}[location.hash]||'playing',help=at==='guide';
   if(at!=='playing'||playing)stopPlay();
   if(help)silence();
   for(const id of ['playing','ragas','guide'])$(id).hidden=id!==at;
@@ -1102,7 +1179,7 @@ function tab(){
   if(at==='playing'){layout();mark()}
 }
 if('serviceWorker' in navigator&&isSecureContext&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
-addEventListener('hashchange',()=>{tab();if(location.hash==='#terms')$('terms').scrollIntoView();else scrollTo(0,0)});
+addEventListener('hashchange',()=>{tab();const part=['#terms','#songs'].includes(location.hash)&&$(location.hash.slice(1));if(part)part.scrollIntoView();else scrollTo(0,0)});
 layout();names();paintStops();tab();requestAnimationFrame(frame);
 }
 </script>
