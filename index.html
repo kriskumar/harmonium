@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Harmonium</title>
-<meta name="claude:search" content="A playable Indian harmonium (reed organ, pump organ, baja) in the browser. Play it with touch, mouse or the computer keyboard, pump the bellows, choose one to four reed sets and a mellow, bright, nasal or old sound, pull stops and drones, transpose, choose an Indian raga (raag) and starting key to see its notes marked, play the chords that fit it, record, and follow guided scales and tunes. A teak instrument with a red bellows and brass knobs on a marigold ground.">
+<meta name="claude:search" content="A playable Indian harmonium (reed organ, pump organ, baja) in the browser. Play it with touch, mouse or the computer keyboard, pump the bellows, choose one to four reed sets and a mellow, bright, nasal or old sound, pull stops and drones, transpose, choose an Indian raga (raag) and starting key to see its notes marked, play the chords that fit it, record, follow guided scales and tunes. A Help tab explains it all. A teak instrument with a red bellows and brass knobs on a marigold ground.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap">
 <style>
@@ -59,6 +59,17 @@ p{margin:0}
 #about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0;font-size:18px}
 #about dt{font-weight:600}#about dd{margin:0;font-weight:700;overflow-wrap:break-word;word-spacing:4px}
 
+nav{flex:1 0 100%;display:flex;gap:6px}
+nav a{min-height:44px;display:grid;place-items:center;padding:0 22px;border-radius:8px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--field)}
+nav a[aria-current=page]{background:var(--hot);color:var(--onhot)}
+#guide{columns:2 340px;column-gap:48px;padding:14px 0 48px}
+#guide section{break-inside:avoid;padding-bottom:28px}
+#guide p,#guide li{max-width:66ch}#guide p+p,#guide table+p,#guide ul+p{margin-top:10px}
+#guide ul,#guide ol{margin:0;padding-left:22px}#guide li+li{margin-top:5px}
+#guide table{width:100%;border-collapse:collapse}
+#guide th,#guide td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+main a{color:inherit;font-weight:600}
+
 #hint{min-height:28px;margin:26px 0 14px;font-weight:600}
 #shift{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
 .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 48px;padding-bottom:48px}
@@ -81,10 +92,12 @@ kbd{font:inherit;font-weight:700}
 </head>
 <body>
 <header>
+  <nav aria-label="Pages"><a href="#play" id="tabPlay">Play</a><a href="#help" id="tabHelp">Help</a></nav>
   <div style="flex:1 1 300px"><h1>Harmonium</h1><p>Choose a raga and play the marked keys, by touch, mouse or typing.</p></div>
-  <div class="row" style="flex:1 1 330px"><label style="flex:2 1 170px">Raga<select id="raga"></select></label><label>Sa starts on<select id="sa"></select></label></div>
+  <div class="row" id="choose" style="flex:1 1 330px"><label style="flex:2 1 170px">Raga<select id="raga"></select></label><label>Sa starts on<select id="sa"></select></label></div>
 </header>
 <main>
+<div id="playing">
 <div id="box">
   <div id="bellows" title="Drag up and down to pump"><div id="folds"></div><div id="back"></div></div>
   <div id="lid"><div class="grille"></div><div id="plate">Air in the bellows<div id="air"><i></i></div></div><div class="grille"></div></div>
@@ -139,7 +152,60 @@ kbd{font:inherit;font-weight:700}
     <h2>Record</h2>
     <div class="row"><button class="btn go" id="rec">Record</button><button class="btn" id="play" disabled>Play back</button></div>
   </section>
-  <p class="note" style="margin:0">In sargam, small letters are the lower form of a note (r g d n) and capitals the higher; m is the natural Ma and M the sharp one. Turn off Auto bellows to pump yourself: drag the red bellows or tap <kbd>Space</kbd>. <kbd>Esc</kbd> silences everything. No sound on an iPhone? Switch off silent mode.</p>
+  <p class="note" style="margin:0">Small letters are the lower form of a note (r g d n); m is the natural Ma and M the sharp one. <kbd>Esc</kbd> silences everything. No sound on an iPhone? Switch off silent mode. The <a href="#help">Help tab</a> explains every control.</p>
+</div>
+</div>
+<div id="guide" hidden>
+  <section><h2>Start here</h2>
+    <ol><li>Choose a raga at the top, and the key that Sa starts on.</li><li>Play the keys marked in gold. Red is Sa, your home note.</li><li>Follow the yellow key to walk up and down the raga, or press Hear it to listen first.</li><li>Pull out Chord mode when you want chords under the melody.</li></ol>
+  </section>
+  <section><h2>Ways to play</h2>
+    <table><tr><th>Touch</th><td>Press several keys at once, or slide across them. On a small screen, Lower keys and Higher keys move the keyboard.</td></tr>
+    <tr><th>Mouse</th><td>Click and hold a key, or drag across keys.</td></tr>
+    <tr><th>Typing, lower octave</th><td><kbd>Z X C V B N M</kbd> for white keys, <kbd>S D G H J</kbd> for black. In chord mode this row plays chords instead.</td></tr>
+    <tr><th>Typing, upper octaves</th><td><kbd>Q W E R T Y U I O P [ ]</kbd> for white keys, <kbd>2 3 5 6 7 9 0 =</kbd> for black.</td></tr>
+    <tr><th>Space</th><td>Pumps the bellows.</td></tr><tr><th>Esc</th><td>Stops every sound, drones included.</td></tr></table>
+  </section>
+  <section><h2>Reading the notes</h2>
+    <p>Sargam names a note by its distance from Sa, so the names move when you change where Sa starts. The right-hand column shows the keys when Sa is on C.</p>
+    <table id="swaras"></table>
+    <p>A dot above a letter means the octave above, and a dot below means the octave below. To see C D E on the keys instead, change Key names.</p>
+  </section>
+  <section><h2>Ragas and thaats</h2>
+    <p>A raga is more than a scale: it has its own way of going up and coming down, and notes it dwells on. The page shows these as Going up (aroha), Coming down (avaroha) and Leading notes (vadi, then samvadi). The phrases here are simplified; a teacher or recordings will show you how each raga really moves.</p>
+    <p>Thaats are the ten parent scales used to group Hindustani ragas. They are at the end of the raga menu.</p>
+  </section>
+  <section><h2>Chord mode</h2>
+    <p>Each brass pad plays a whole chord. For a raga, the pads are the major, minor and diminished chords that its notes can form; a note with none of those may get a suspended or augmented chord. For a thaat, each pad stacks every other note of the scale. With no raga chosen, the pads use Bilawal.</p>
+    <p>Pads show the sargam notes, the Western name if there is one, and the key to type. The first ten can be typed. Notes in each sets the size of the chord, and Chord lasts can hold a chord until you press the next one.</p>
+    <p>Ragas are traditionally played as single notes over a drone. The chords are worked out from the notes, not taken from tradition, so let your ear decide which ones suit the song.</p>
+  </section>
+  <section><h2>The brass knobs</h2>
+    <table><tr><th>Male reed</th><td>The pitch you press.</td></tr><tr><th>Bass reed</th><td>An octave lower.</td></tr><tr><th>Female reed</th><td>An octave higher.</td></tr><tr><th>Second male</th><td>The same pitch, tuned slightly apart for a fuller sound. Fitted with 4 reeds.</td></tr><tr><th>Coupler</th><td>Adds the key an octave below each one you press.</td></tr><tr><th>Tremolo</th><td>Makes the sound waver.</td></tr><tr><th>Sa and Pa drones</th><td>Hold those notes for you. Keep the Pa drone off for ragas that have no Pa.</td></tr><tr><th>Auto bellows</th><td>Pumps for you. Push it in to pump by hand: drag the red bellows or tap Space.</td></tr></table>
+  </section>
+  <section><h2>Shaping the sound</h2>
+    <p>Reeds per key fits one to four reeds, as on real instruments. Sound picks a character and sets the three sliders, which you can then adjust: Brightness, Shimmer (how far apart the reeds are tuned, so it needs two or more) and Echo.</p>
+    <p>Transpose shifts the pitch of the whole keyboard without changing which keys you press.</p>
+  </section>
+  <section><h2>Tunes and recording</h2>
+    <p>Under Learn a tune, the next key turns yellow and waits for you. Chords never move the tune along.</p>
+    <p>Record keeps your latest take, chords included. Playback uses the reeds and sound you have chosen now, so you can hear one take in different ways.</p>
+  </section>
+  <section><h2>If something is wrong</h2>
+    <ul><li>No sound: check the volume, that a reed knob is pulled out, and that there is air in the bellows. On an iPhone, switch off silent mode.</li><li>A note is stuck: press Esc, or push the drone knobs in.</li><li>Some typed chords drop a note: many computer keyboards can only sense a few keys at once. Use the chord pads.</li></ul>
+  </section>
+  <section><h2>How the sound is made</h2>
+    <p>There are no recordings. Your browser builds each reed from 32 overtones, then adds the wooden body, the room and the air pressure. Tuning is equal temperament with A at 440 Hz, so it won’t have the finer shrutis a singer uses.</p>
+    <p>Your settings and latest take stay in this browser. The page has no accounts and no tracking; it fetches only its lettering, from Google Fonts.</p>
+  </section>
+  <section><h2>Sources and accuracy</h2>
+    <p>The raga notes and phrases were written from general knowledge of common Hindustani textbook forms. For the ragas below, the set of notes was then compared with web search extracts from the pages listed here, in December 2026, and it matched. The up and down phrases and leading notes were not checked in the same way.</p>
+    <p><b>Notes compared with a source:</b> <span id="checked"></span>.</p>
+    <p><b>Not yet compared:</b> <span id="unchecked"></span>.</p>
+    <p>Schools (gharanas) differ, and sources disagree about the leading notes of ragas such as Ahir Bhairav, Darbari Kanada and Sohini. If your teacher plays one differently, follow your teacher.</p>
+    <ul style="margin-top:10px" id="sources"></ul>
+    <p>The thaats, chord names and practice exercises are standard music theory. Twinkle Twinkle, Ode to Joy and Jingle Bells are old tunes in the public domain. iTablaPro inspired the wider raga list, but its presets were not copied, and this page is not connected with it.</p>
+  </section>
 </div>
 </main>
 <script>
@@ -241,6 +307,11 @@ Yaman|,N R G M D N S'|S' N D P M G R S|G N`.trim().split('\n').map(l=>{
   const [name,up,down,lead]=l.split('|');
   const read=t=>t.split(' ').map(x=>SARGAM.indexOf(x.replace(/[,']/,''))+(x[0]===','?-12:x[1]==="'"?12:0));
   return [name,{up:read(up),down:read(down),lead:lead.split(' ').filter(Boolean).map(x=>SARGAM.indexOf(x))}]}));
+// Ragas whose set of notes was compared with a source; the Help tab lists these and the rest.
+const CHECKED=new Set(['Abhogi','Ahir Bhairav','Bageshri','Bilaskhani Todi','Charukeshi','Darbari Kanada','Gunkali','Kalavati','Khamaj','Kirwani','Lalit','Maru Bihag','Marwa','Miyan ki Malhar','Multani','Puriya','Puriya Dhanashree','Rageshri','Shree','Sohini','Tilang']);
+const SOURCES=[['Ragajunglism: Hindustani raga index','https://ragajunglism.org/raga_index/'],['Ragajunglism: Puriya','https://ragajunglism.org/ragas/puriya/'],['Ragajunglism: Darbari','https://ragajunglism.org/ragas/darbari/'],
+ ['Wikipedia: Ahir Bhairav','https://en.wikipedia.org/wiki/Ahir_Bhairav'],['Wikipedia: Khamaj','https://en.wikipedia.org/wiki/Khamaj'],['Wikipedia: Kalavati','https://en.wikipedia.org/wiki/Kalavati'],['Wikipedia: Gunkali','https://en.wikipedia.org/wiki/Gunkali'],
+ ['Swarajya: ragas of the Bhairav thaat','https://swarajyamag.com/amp/story/culture%2Fthe-bhairav-thaat-unexplored-ragas-associated-with-raga-bhairav'],['Shankar Mahadevan Academy: Miyan ki Malhar','https://shankarmahadevanacademy.com/raga/miyan-ki-malhar/']];
 // Western names by intervals above the root; chords with no common name show their notes only.
 const QUALITY={'4,7':'','3,7':'m','3,6':'dim','4,8':'aug','5,7':'sus4','2,7':'sus2','7':'5','4,7,10':'7','4,7,11':'maj7','3,7,10':'m7','3,7,11':'m(maj7)','3,6,10':'m7♭5','3,6,9':'dim7','4,8,11':'maj7♯5'};
 const FITTED={1:['male'],2:['bass','male'],3:['bass','male','female'],4:['bass','male','male2','female']};
@@ -461,7 +532,7 @@ const typed=new Set();
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.code==='Escape'){silence();return}
-  if(e.target.closest?.('select,input'))return;
+  if(!$('guide').hidden||e.target.closest?.('select,input'))return;
   if(e.code==='Space'){if(e.target.closest?.('button'))return;e.preventDefault();if(!e.repeat)stroke();return}
   const pad=S.chord?ROW.indexOf(e.code):-1,m=CODES[e.code];if(m==null&&pad<0)return;
   e.preventDefault();if(e.repeat||typed.has(e.code))return;
@@ -715,7 +786,20 @@ for(const id of ['bright','shimmer','echo']){
 $('vol').addEventListener('input',e=>{S.vol=+e.target.value;if(ctx)vol.gain.setTargetAtTime((S.vol/100)**2*1.4,ctx.currentTime,.03);save()});
 $('vol').addEventListener('change',e=>e.target.blur());
 $('play').disabled=!S.take.length;
-layout();names();paintStops();requestAnimationFrame(frame);
+// ---------- help ----------
+$('swaras').innerHTML='<tr><th>Letter</th><th>Name</th><th>On C</th></tr>'+['Sa','Komal Re','Shuddha Re','Komal Ga','Shuddha Ga','Shuddha Ma','Tivra Ma','Pa','Komal Dha','Shuddha Dha','Komal Ni','Shuddha Ni'].map((n,i)=>`<tr><td><b>${SARGAM[i]}</b></td><td>${n}</td><td>${WEST[i]}</td></tr>`).join('');
+$('checked').textContent=Object.keys(RAGAS).filter(n=>CHECKED.has(n)).join(', ');
+$('unchecked').textContent=Object.keys(RAGAS).filter(n=>!CHECKED.has(n)).join(', ');
+$('sources').innerHTML=SOURCES.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
+function tab(){
+  const help=location.hash==='#help';
+  if(help)silence();
+  $('guide').hidden=!help;$('playing').hidden=$('choose').hidden=help;
+  $('tabHelp').setAttribute('aria-current',help?'page':'false');$('tabPlay').setAttribute('aria-current',help?'false':'page');
+  if(!help)layout();
+}
+addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
+layout();names();paintStops();tab();requestAnimationFrame(frame);
 }
 </script>
 </body>

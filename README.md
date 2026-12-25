@@ -12,3 +12,4 @@ open `index.html`.
 - **Also:** choose which key is Sa, transpose, record and play back, and follow guided scales and tunes.
 
 The sound is synthesized with the Web Audio API; there are no samples.
+The Help tab explains every control and lists the sources for the ragas.
