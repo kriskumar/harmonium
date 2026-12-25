@@ -176,9 +176,11 @@ kbd{font:inherit;font-weight:700}
     <h2>Set up</h2>
     <div class="row">
       <label>Transpose<select id="trans"></select></label>
+      <label>Tuning<select id="tuning"><option value="equal">Modern (equal steps)</option><option value="pure">Pure (tuned to Sa)</option></select></label>
       <label>Key names<select id="names"><option value="s">Sargam</option><option value="w">C D E</option><option value="n">None</option></select></label>
       <label>Volume<input type="range" id="vol" min="0" max="100" value="75"></label>
     </div>
+    <p class="note" id="pitch"></p>
   </section>
   <section>
     <h2>Record</h2>
@@ -226,6 +228,9 @@ kbd{font:inherit;font-weight:700}
   <section><h2>Shaping the sound</h2>
     <p>Reeds per key fits one to four reeds, as on real instruments. Sound picks a character and sets the four sliders, which you can then adjust: Brightness, Shimmer (how far apart the reeds are tuned, so it is clearest with two or more), Echo, and Air and keys (the rush of the bellows and the knock of the keys).</p>
     <p>Transpose shifts the pitch of the whole keyboard without changing which keys you press.</p>
+    <p><b>Tuning</b> has two choices. Modern uses equal steps, like a piano, and sounds the same from every Sa. Pure tunes each note to your Sa by a simple ratio, so notes sit more smoothly against the Sa drone: shuddha Ga, for example, is about 14 hundredths of a semitone lower than on a piano. Set Sa starts on first, because the whole keyboard is tuned from it. Keep Shimmer low to hear the difference best.</p>
+    <table><tr><th>S</th><td>1</td></tr><tr><th>r, R</th><td>16/15, 9/8</td></tr><tr><th>g, G</th><td>6/5, 5/4</td></tr><tr><th>m, M</th><td>4/3, 45/32</td></tr><tr><th>P</th><td>3/2</td></tr><tr><th>d, D</th><td>8/5, 5/3</td></tr><tr><th>n, N</th><td>9/5, 15/8</td></tr></table>
+    <p>These are one common set of ratios. Teachers and ragas vary, especially for komal Re and komal Ni. In pure tuning, chords built on Sa, m and P sound sweetest, while the chord R m D sounds rough, because no fixed tuning can make every chord pure.</p>
   </section>
   <section><h2>Tunes and recording</h2>
     <p>Under Learn a tune, the next key turns yellow and waits for you. Chords never move the tune along.</p>
@@ -235,7 +240,7 @@ kbd{font:inherit;font-weight:700}
     <ul><li>No sound: check the volume, that a reed knob is pulled out, and that there is air in the bellows. On an iPhone, tap the screen once, and switch off silent mode if it is still quiet.</li><li>A note is stuck: press Esc, or push the drone knobs in.</li><li>Some typed chords drop a note: many computer keyboards can only sense a few keys at once. Use the chord pads.</li></ul>
   </section>
   <section><h2>How the sound is made</h2>
-    <p>There are no recordings. Your browser builds each reed from 36 to 96 overtones, then adds the wooden body and the room. Each key has its own small flaws in tuning and tone. Low reeds are slower to speak than high ones, and stronger air makes a reed brighter and very slightly flatter, as laboratory studies of real reeds describe (<a href="https://dael.euracoustics.org/confs/fa2023/data/articles/000853.pdf">harmonium reeds, 2023</a>; <a href="https://physicstoday.aip.org/features/acoustics-of-free-reed-instruments">Physics Today on free reeds</a>). The amounts were set by judgement, not copied from a particular harmonium. Tuning is equal temperament with A at 440 Hz, so it won’t have the finer shrutis a singer uses.</p>
+    <p>There are no recordings. Your browser builds each reed from 36 to 96 overtones, then adds the wooden body and the room. Each key has its own small flaws in tuning and tone. Low reeds are slower to speak than high ones, and stronger air makes a reed brighter and very slightly flatter, as laboratory studies of real reeds describe (<a href="https://dael.euracoustics.org/confs/fa2023/data/articles/000853.pdf">harmonium reeds, 2023</a>; <a href="https://physicstoday.aip.org/features/acoustics-of-free-reed-instruments">Physics Today on free reeds</a>). The amounts were set by judgement, not copied from a particular harmonium. The usual tuning is equal temperament with A at 440 Hz, which makes middle C 261.63 Hz and the C below it 130.81 Hz. Pure tuning uses fixed ratios, so it still can’t follow the finer shrutis a singer moves between.</p>
     <p>Your settings and latest take stay in this browser. The page has no accounts and no tracking; it fetches only its lettering, from Google Fonts.</p>
   </section>
   <section><h2>Sources and accuracy</h2>
@@ -380,7 +385,7 @@ const LESSONS=[
 ].map(([name,n])=>({name,notes:n.map(x=>Array.isArray(x)?x:[x,1])}));
 
 // ---------- saved settings (this browser only) ----------
-const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,names:'s',vol:75,lesson:0,take:[]};
+const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,take:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('harmonium')||'{}'))}catch{}
 S.dSa=S.dPa=false;                                   // never open with a drone sounding
 if(!SOUNDS[S.sound])S.sound='classic';
@@ -467,6 +472,12 @@ function audio(){
 let lfoDepth;
 const applyTrem=()=>{if(ctx)lfoDepth.gain.setTargetAtTime(S.trem?.28:0,ctx.currentTime,.05)};
 
+// Pure tuning: each swara as a simple ratio to Sa. Sa itself keeps its usual pitch.
+const RATIOS=[1,16/15,9/8,6/5,5/4,4/3,45/32,3/2,8/5,5/3,9/5,15/8];
+function hertz(key){
+  const equal=440*2**((key+S.trans-69)/12);if(S.tuning!=='pure')return equal;
+  const n=((key-S.sa)%12+12)%12;return equal*RATIOS[n]/2**(n/12);
+}
 function knock(midi,level){                          // wooden key and felt pad
   if(!S.action)return;
   const t=ctx.currentTime,n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
@@ -480,14 +491,14 @@ function startVoice(name,midi,drone){
   const t=ctx.currentTime,out=ctx.createGain(),lip=ctx.createBiquadFilter(),oscs=[];
   if(drone){out.gain.setValueAtTime(0,t);out.gain.setTargetAtTime(.45,t,.12)}
   // A reed starts dull and brightens as its swing grows.
-  const f0=440*2**((midi+S.trans-69)/12);
+  const f0=hertz(midi);
   lip.type='lowpass';lip.Q.value=.3;lip.frequency.setValueAtTime(Math.min(3500,f0*3),t);lip.frequency.setTargetAtTime(14000,t+.01,.09);
   lip.connect(out);
   if(ctx.createStereoPanner){const pan=ctx.createStereoPanner();pan.pan.value=Math.max(-.35,Math.min(.35,(midi-62)/50));out.connect(pan).connect(bus)}
   else out.connect(bus);
   const add=(wave,shift,level,cents)=>{
     const key=midi+shift,seed=key*3.7+cents+wave.length,q=quirk(seed),late=drone?0:.009*quirk(seed+5);
-    const o=ctx.createOscillator(),g=ctx.createGain(),f=440*2**((key+S.trans-69)/12);cents=cents*S.shimmer/25+(q-.5)*(1.5+S.shimmer/20);
+    const o=ctx.createOscillator(),g=ctx.createGain(),f=hertz(key);cents=cents*S.shimmer/25+(q-.5)*(1.5+S.shimmer/20)*(S.tuning==='pure'?.4:1);
     o.setPeriodicWave(waves[wave][key%4]);
     o.frequency.value=f;
     o.detune.setValueAtTime(cents-14,t);o.detune.setTargetAtTime(cents,t+late,.03);   // reed settles into pitch
@@ -870,10 +881,16 @@ $('raga').innerHTML='<option value="">None: all keys</option>'+group('Ragas','r:
 $('sound').innerHTML=Object.entries(SOUNDS).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
 $('sa').innerHTML=WEST.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
 $('trans').innerHTML=Array.from({length:13},(_,i)=>6-i).map(n=>`<option value="${n}">${n>0?'+'+n:n<0?'−'+-n:'0 (normal)'}</option>`).join('');
-for(const id of ['sa','trans','names','lesson','vol','reeds','sound','bright','shimmer','echo','action','raga','size','latch'])$(id).value=S[id];
-const pick=(id,fn)=>$(id).addEventListener('change',e=>{S[id]=['names','sound','raga'].includes(id)?e.target.value:+e.target.value;fn();save();e.target.blur()});
-pick('sa',()=>{stopPlay();chordsOff();names();drones()});
-pick('trans',revoice);
+for(const id of ['sa','trans','tuning','names','lesson','vol','reeds','sound','bright','shimmer','echo','action','raga','size','latch'])$(id).value=S[id];
+const pick=(id,fn)=>$(id).addEventListener('change',e=>{S[id]=['names','sound','raga','tuning'].includes(id)?e.target.value:+e.target.value;fn();save();e.target.blur()});
+function pitch(){
+  const m=saBase(),name=WEST[((m+S.trans)%12+12)%12],hz=k=>hertz(k).toFixed(2)+' Hz';
+  $('pitch').textContent=`Sa sounds as ${name}, ${hz(m)}. Pa above it is ${hz(m+7)}.`;
+}
+pick('sa',()=>{stopPlay();chordsOff();names();if(S.tuning==='pure')revoice();else drones();pitch()});
+pick('trans',()=>{revoice();pitch()});
+pick('tuning',()=>{pitch();taste()});
+pitch();
 pick('names',names);
 pick('lesson',()=>{stopPlay();step=0;drawTune()});
 const chordSetting=()=>{chordsOff();S.chord=true;drawPads();paintStops()};   // choosing one means they want chords
