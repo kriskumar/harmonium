@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Harmonium</title>
-<meta name="claude:search" content="A playable Indian harmonium (reed organ, pump organ, baja) in the browser. Play it with touch, mouse or the computer keyboard, pump the bellows, pull reed, coupler, tremolo and drone stops, transpose, record, and follow guided scales and tunes. A teak instrument with a red bellows and brass knobs on a marigold ground.">
+<meta name="claude:search" content="A playable Indian harmonium (reed organ, pump organ, baja) in the browser. Play it with touch, mouse or the computer keyboard, pump the bellows, choose one to four reed sets and a mellow, bright, nasal or old sound, pull stops and drones, transpose, record, and follow guided scales and tunes. A teak instrument with a red bellows and brass knobs on a marigold ground.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap">
 <style>
@@ -38,7 +38,8 @@ p{margin:0}
 #keys small{font-weight:400;font-size:13px;opacity:.72}
 #keys .next{background:#ffc531;color:#35101a}
 #keys .on{background:#e8234f;color:#fff;box-shadow:inset 0 -2px #8d0c30}
-#stops{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:14px clamp(8px,2vw,24px) 16px;border-radius:0 0 12px 12px;background:repeating-linear-gradient(91deg,#7a3817 0 17px,#84401c 17px 29px,#733313 29px 46px);box-shadow:inset 0 3px #b0622f}
+[hidden]{display:none!important}
+#stops{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:6px;padding:14px clamp(8px,2vw,24px) 16px;border-radius:0 0 12px 12px;background:repeating-linear-gradient(91deg,#7a3817 0 17px,#84401c 17px 29px,#733313 29px 46px);box-shadow:inset 0 3px #b0622f}
 #stops button{border:0;background:none;color:#ffe9c2;font:600 14px/1.2 Mukta,system-ui,sans-serif;padding:4px 0;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:7px;touch-action:manipulation}
 #stops button::before{content:"";width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#8f7a52,#5d4722 70%);box-shadow:0 0 0 4px #2a0d06}
 #stops [aria-pressed=true]::before{background:radial-gradient(circle at 36% 28%,#fff6cf,#f3bf45 45%,#a86c10);box-shadow:0 0 0 4px #2a0d06,0 7px 5px 3px #0007;transform:translateY(-3px) scale(1.08)}
@@ -46,7 +47,6 @@ p{margin:0}
 
 #hint{min-height:28px;margin:26px 0 14px;font-weight:600}
 #shift{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
-#shift[hidden]{display:none}
 .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 48px;padding-bottom:48px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 label{display:grid;gap:3px;font-weight:600;font-size:15px;flex:1 1 130px}
@@ -62,7 +62,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 .note{font-size:15px;margin-top:12px;max-width:66ch}
 kbd{font:inherit;font-weight:700}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){#stops{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}#plate{width:56%}}
+@media(max-width:560px){#stops{grid-template-columns:repeat(var(--p,4),minmax(0,1fr));row-gap:12px}#plate{width:56%}}
 </style>
 </head>
 <body>
@@ -88,6 +88,19 @@ kbd{font:inherit;font-weight:700}
     <p class="note">Press the yellow key. The tune waits for you, so take your time.</p>
   </section>
   <section>
+    <h2>Reeds and sound</h2>
+    <div class="row">
+      <label>Reeds per key<select id="reeds"><option value="1">1 reed</option><option value="2">2 reeds</option><option value="3">3 reeds</option><option value="4">4 reeds</option></select></label>
+      <label>Sound<select id="sound"></select></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label>Brightness<input type="range" id="bright" min="0" max="100"></label>
+      <label>Shimmer<input type="range" id="shimmer" min="0" max="100"></label>
+      <label>Echo<input type="range" id="echo" min="0" max="100"></label>
+    </div>
+    <p class="note">More reeds sound fuller and use the same keys. Shimmer sets how far apart the reeds are tuned.</p>
+  </section>
+  <section>
     <h2>Set up</h2>
     <div class="row">
       <label>Sa is on key<select id="sa"></select></label>
@@ -95,7 +108,9 @@ kbd{font:inherit;font-weight:700}
       <label>Key names<select id="names"><option value="s">Sargam</option><option value="w">C D E</option><option value="n">None</option></select></label>
       <label>Volume<input type="range" id="vol" min="0" max="100" value="75"></label>
     </div>
-    <h2 style="margin-top:22px">Record</h2>
+  </section>
+  <section>
+    <h2>Record</h2>
     <div class="row"><button class="btn go" id="rec">Record</button><button class="btn" id="play" disabled>Play back</button></div>
   </section>
   <p class="note" style="margin:0;grid-column:1/-1">In sargam, small letters are the lower form of a note (r g d n) and capitals the higher; m is the natural Ma and M the sharp one. Turn off Auto bellows to pump yourself: drag the red bellows or tap <kbd>Space</kbd>. <kbd>Esc</kbd> silences everything. No sound on an iPhone? Switch off silent mode.</p>
@@ -114,7 +129,18 @@ const CODES={};                                      // physical key -> midi not
 const CAP={};
 for(const c in CODES)CAP[CODES[c]]=c.replace(/Key|Digit/,'').replace('BracketLeft','[').replace('BracketRight',']').replace('Equal','=');
 
-const STOPS=[['bass','Bass reed'],['male','Male reed'],['female','Female reed'],['coupler','Coupler'],['trem','Tremolo'],['dSa','Sa drone'],['dPa','Pa drone'],['auto','Auto bellows']];
+const STOPS=[['bass','Bass reed'],['male','Male reed'],['male2','Second male'],['female','Female reed'],['coupler','Coupler'],['trem','Tremolo'],['dSa','Sa drone'],['dPa','Pa drone'],['auto','Auto bellows']];
+const FITTED={1:['male'],2:['bass','male'],3:['bass','male','female'],4:['bass','male','male2','female']};
+const REEDS=FITTED[4];
+// tilt: how fast the upper partials fade; bump and at: strength and place of the reedy partials;
+// wood and nose: dB of body and nasal resonance. The last three are the slider positions.
+const SOUNDS={
+ classic:{name:'Classic',tilt:1.05,bump:1,at:4,wood:4,nose:3,bright:50,shimmer:25,echo:35},
+ mellow:{name:'Mellow',tilt:1.55,bump:.4,at:2,wood:5,nose:0,bright:25,shimmer:15,echo:45},
+ bright:{name:'Bright',tilt:.85,bump:1,at:6,wood:1,nose:5,bright:80,shimmer:20,echo:30},
+ nasal:{name:'Nasal',tilt:1,bump:2.6,at:5,wood:0,nose:9,bright:55,shimmer:20,echo:25},
+ old:{name:'Well worn',tilt:1.15,bump:1.4,at:4,wood:3,nose:4,bright:40,shimmer:85,echo:20},
+};
 // Notes are semitones above Sa; [note, beats] where a note is not one beat long.
 const LESSONS=[
  ['Bilawal (major) scale',[0,2,4,5,7,9,11,[12,2],12,11,9,7,5,4,2,[0,2]]],
@@ -128,37 +154,44 @@ const LESSONS=[
 ].map(([name,n])=>({name,notes:n.map(x=>Array.isArray(x)?x:[x,1])}));
 
 // ---------- saved settings (this browser only) ----------
-const S={bass:false,male:true,female:true,coupler:false,trem:false,dSa:false,dPa:false,auto:true,sa:0,trans:0,names:'s',vol:75,lesson:0,take:[]};
+const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,dSa:false,dPa:false,auto:true,sa:0,trans:0,names:'s',vol:75,lesson:0,take:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('harmonium')||'{}'))}catch{}
 S.dSa=S.dPa=false;                                   // never open with a drone sounding
+if(!SOUNDS[S.sound])S.sound='classic';
+if(!FITTED[S.reeds])S.reeds=3;
 if(!LESSONS[S.lesson])S.lesson=0;
 if(!Array.isArray(S.take))S.take=[];
 const save=()=>{try{localStorage.setItem('harmonium',JSON.stringify(S))}catch{}};
 
 // ---------- sound ----------
-let ctx,bus,wind,tone,tremGain,vol,waves;
+let ctx,bus,wind,tone,wood,nose,wet,tremGain,vol,waves;
+function voicing(){                                 // apply the chosen sound to the running instrument
+  if(!ctx)return;
+  const v=SOUNDS[S.sound],t=ctx.currentTime;
+  const reed=k=>{const re=new Float32Array(33),im=new Float32Array(33);
+    for(let n=1;n<33;n++)im[n]=(1+v.bump*k*Math.exp(-((n-v.at)**2)/5))/n**v.tilt*(n%2?1:.85);
+    return ctx.createPeriodicWave(re,im)};
+  waves={bass:reed(.5),male:reed(1),female:reed(.35)};
+  wood.gain.setTargetAtTime(v.wood,t,.03);nose.gain.setTargetAtTime(v.nose,t,.03);
+  wet.gain.setTargetAtTime(S.echo/175,t,.03);
+}
 function audio(){
   if(!ctx){
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC)return null;
     ctx=new AC({latencyHint:'interactive'});
-    // A brass free reed: strong upper partials, with a nasal bump around the 3rd to 6th.
-    const reed=bump=>{const re=new Float32Array(33),im=new Float32Array(33);
-      for(let n=1;n<33;n++)im[n]=(1+bump*Math.exp(-((n-4)**2)/5))/n**1.05*(n%2?1:.85);
-      return ctx.createPeriodicWave(re,im)};
-    waves={bass:reed(.5),male:reed(1),female:reed(.35)};
     bus=ctx.createGain();bus.gain.value=.16;
     wind=ctx.createGain();wind.gain.value=0;
     tone=ctx.createBiquadFilter();tone.type='lowpass';tone.frequency.value=2500;tone.Q.value=.4;
-    const wood=ctx.createBiquadFilter();wood.type='peaking';wood.frequency.value=480;wood.gain.value=4;wood.Q.value=.9;
-    const nose=ctx.createBiquadFilter();nose.type='peaking';nose.frequency.value=1500;nose.gain.value=3;nose.Q.value=1.1;
+    wood=ctx.createBiquadFilter();wood.type='peaking';wood.frequency.value=480;wood.Q.value=.9;
+    nose=ctx.createBiquadFilter();nose.type='peaking';nose.frequency.value=1500;nose.Q.value=1.1;
     tremGain=ctx.createGain();
     const lfo=ctx.createOscillator();lfo.frequency.value=5.6;
     lfoDepth=ctx.createGain();lfoDepth.gain.value=0;lfo.connect(lfoDepth).connect(tremGain.gain);lfo.start();
     const room=ctx.createConvolver(),len=ctx.sampleRate*1.1|0,ir=ctx.createBuffer(2,len,ctx.sampleRate);
     for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len)**3.5}
     room.buffer=ir;
-    const wet=ctx.createGain();wet.gain.value=.2;
+    wet=ctx.createGain();
     const comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=8;
     vol=ctx.createGain();vol.gain.value=(S.vol/100)**2*1.4;
     bus.connect(wind).connect(tone).connect(wood).connect(nose).connect(tremGain);
@@ -167,7 +200,7 @@ function audio(){
     const pre=ctx.createGain(),cap=ctx.createWaveShaper();pre.gain.value=.25;
     cap.curve=Float32Array.from({length:4097},(_,i)=>.95*Math.tanh((i/2048-1)*4));
     comp.connect(vol).connect(pre).connect(cap).connect(ctx.destination);
-    applyTrem();
+    applyTrem();voicing();
   }
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
   return ctx;
@@ -183,7 +216,7 @@ function startVoice(name,midi,drone){
   out.gain.setTargetAtTime(drone?.45:1,t,drone?.12:.022);
   out.connect(bus);
   const add=(wave,shift,level,cents)=>{
-    const o=ctx.createOscillator(),g=ctx.createGain(),f=440*2**((midi+shift+S.trans-69)/12);
+    const o=ctx.createOscillator(),g=ctx.createGain(),f=440*2**((midi+shift+S.trans-69)/12);cents*=S.shimmer/25;
     o.setPeriodicWave(waves[wave]);
     o.frequency.value=f;
     o.detune.setValueAtTime(cents-14,t);o.detune.setTargetAtTime(cents,t,.03);   // reed settles into pitch
@@ -191,7 +224,8 @@ function startVoice(name,midi,drone){
   if(drone){add('male',0,.8,0);add('male',0,.5,3)}
   else for(const [oct,k] of S.coupler?[[0,1],[-12,.6]]:[[0,1]]){
     if(S.bass)add('bass',oct-12,.85*k,-2);
-    if(S.male){add('male',oct,.75*k,0);add('male',oct,.35*k,4)}
+    if(S.male)add('male',oct,.95*k,1);
+    if(S.male2)add('male',oct,.7*k,-5);
     if(S.female)add('female',oct+12,.38*k,2);
   }
   voices.set(name,{out,oscs});
@@ -223,12 +257,12 @@ function press(m,src){
   if(set.has(src))return;
   const first=!set.size;set.add(src);
   if(first){startVoice(m,m);keyEl[m].classList.add('on')}
-  if(src!=='play'){if(recording)recording.push([performance.now(),m,1]);follow(m)}
+  if(src!=='play'&&src!=='taste'){if(recording)recording.push([performance.now(),m,1]);follow(m)}
   hint();
 }
 function release(m,src){
   const set=sounding.get(m);if(!set||!set.delete(src))return;
-  if(src!=='play'&&recording)recording.push([performance.now(),m,0]);
+  if(src!=='play'&&src!=='taste'&&recording)recording.push([performance.now(),m,0]);
   if(!set.size){sounding.delete(m);stopVoice(m);keyEl[m].classList.remove('on')}
 }
 function releaseAll(){
@@ -342,7 +376,7 @@ function frame(now){
   else air=Math.max(0,air-dt*(load?.1+.035*load:.012));
   if(ctx){
     wind.gain.setTargetAtTime(air<.02?0:air**.8,ctx.currentTime,.05);
-    tone.frequency.setTargetAtTime(1100+3600*air,ctx.currentTime,.06);
+    tone.frequency.setTargetAtTime((1100+3600*air)*2**((S.bright-50)/25),ctx.currentTime,.06);
   }
   const H=$('bellows').clientHeight,s=.35+.65*open;
   $('folds').style.transform=`scaleY(${s.toFixed(3)})`;
@@ -355,7 +389,11 @@ let low=false;
 
 // ---------- stops ----------
 $('stops').innerHTML=STOPS.map(([id,n])=>`<button id="${id}">${n}</button>`).join('');
-const paintStops=()=>{for(const [id] of STOPS)$(id).setAttribute('aria-pressed',!!S[id]);hint()};
+const paintStops=()=>{for(const [id] of STOPS)$(id).setAttribute('aria-pressed',!!S[id]);
+  const n=STOPS.length-REEDS.length+S.reeds;          // knobs on this instrument
+  for(const id of REEDS)$(id).hidden=!FITTED[S.reeds].includes(id);
+  $('stops').style.setProperty('--n',n);$('stops').style.setProperty('--p',n%3?4:3);
+  hint()};
 for(const [id] of STOPS)$(id).onclick=()=>{
   S[id]=!S[id];audio();
   if(id==='dSa'||id==='dPa')drones();else if(id==='trem')applyTrem();else if(id!=='auto')revoice();
@@ -363,7 +401,7 @@ for(const [id] of STOPS)$(id).onclick=()=>{
 };
 function hint(){
   let t='';
-  if(!S.bass&&!S.male&&!S.female)t='The keys are silent: pull out a Bass, Male or Female reed.';
+  if(!REEDS.some(id=>S[id]))t='The keys are silent: pull out a reed stop.';
   else if(low&&!S.auto)t='Out of air. Drag the red bellows or tap Space to pump.';
   else if(recording)t='Recording. Press Stop when you finish.';
   if($('hint').textContent!==t)$('hint').textContent=t;
@@ -419,14 +457,27 @@ $('rec').onclick=()=>{
 };
 
 // ---------- set up ----------
+$('sound').innerHTML=Object.entries(SOUNDS).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
 $('sa').innerHTML=WEST.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
 $('trans').innerHTML=Array.from({length:13},(_,i)=>6-i).map(n=>`<option value="${n}">${n>0?'+'+n:n<0?'−'+-n:'0 (normal)'}</option>`).join('');
-for(const id of ['sa','trans','names','lesson','vol'])$(id).value=S[id];
-const pick=(id,fn)=>$(id).addEventListener('change',e=>{S[id]=id==='names'?e.target.value:+e.target.value;fn();save();e.target.blur()});
+for(const id of ['sa','trans','names','lesson','vol','reeds','sound','bright','shimmer','echo'])$(id).value=S[id];
+const pick=(id,fn)=>$(id).addEventListener('change',e=>{S[id]=id==='names'||id==='sound'?e.target.value:+e.target.value;fn();save();e.target.blur()});
 pick('sa',()=>{stopPlay();names();drones()});
 pick('trans',revoice);
 pick('names',names);
 pick('lesson',()=>{stopPlay();step=0;drawTune()});
+let sample;
+function taste(){                                    // let a new choice be heard, unless something is already playing
+  revoice();
+  if(sounding.size||playing)return;
+  const m=saBase();clearTimeout(sample);press(m,'taste');sample=setTimeout(()=>release(m,'taste'),900);
+}
+pick('reeds',()=>{for(const id of REEDS)S[id]=FITTED[S.reeds].includes(id);paintStops();taste()});
+pick('sound',()=>{for(const id of ['bright','shimmer','echo'])$(id).value=S[id]=SOUNDS[S.sound][id];voicing();taste()});
+for(const id of ['bright','shimmer','echo']){
+  $(id).addEventListener('input',e=>{S[id]=+e.target.value;if(id==='echo')voicing();save()});
+  $(id).addEventListener('change',e=>{taste();e.target.blur()});
+}
 $('vol').addEventListener('input',e=>{S.vol=+e.target.value;if(ctx)vol.gain.setTargetAtTime((S.vol/100)**2*1.4,ctx.currentTime,.03);save()});
 $('vol').addEventListener('change',e=>e.target.blur());
 $('play').disabled=!S.take.length;

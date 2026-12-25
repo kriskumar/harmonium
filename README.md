@@ -5,7 +5,8 @@ open `index.html`.
 
 - **Keys:** touch, mouse, or typing. `Z`–`M` is the lower octave, `Q`–`]` the upper; sharps are on the row above each.
 - **Bellows:** automatic by default. Turn off "Auto bellows" and pump by dragging the red bellows or tapping `Space`.
-- **Stops:** bass, male and female reeds, coupler, tremolo, Sa and Pa drones.
+- **Reeds:** one to four sets; each has its own stop, beside the coupler, tremolo, and Sa and Pa drones.
+- **Sound:** classic, mellow, bright, nasal or old, with brightness, shimmer and echo sliders.
 - **Also:** choose which key is Sa, transpose, record and play back, and follow guided scales and tunes.
 
 The sound is synthesized with the Web Audio API; there are no samples.
