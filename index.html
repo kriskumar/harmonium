@@ -52,6 +52,11 @@ p{margin:0}
 #keys .w.out{background:linear-gradient(#a99b80,#c4b698 30%);box-shadow:inset 0 -7px #9f9071}
 #keys .out span,#keys .out small{opacity:.55}
 #keys .next{background:#ffc531;color:#35101a}
+#map{position:relative;height:52px;background:#2a0d06;border:solid #7a3817;border-width:3px clamp(8px,1.6vw,18px) 0;overflow:hidden;pointer-events:none}
+#map i{position:absolute;top:0;font:600 12px/1 Mukta,system-ui,sans-serif;display:flex;justify-content:center;align-items:flex-end;color:transparent;white-space:nowrap}
+#map .w{height:100%;background:#b9ab8c;border-inline:.5px solid #6d5b40;padding-bottom:4px}#map .w.seen{background:#fffaf0}
+#map .b{height:62%;z-index:2;background:#211a1b;padding-bottom:3px}
+#map i.on.on{background:#e8234f;color:#fff}#map .b.on{z-index:3;box-shadow:0 0 0 1px #fff}
 #keys .on{background:#e8234f;color:#fff;box-shadow:inset 0 -2px #8d0c30}
 [hidden]{display:none!important}
 #stops{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:6px;padding:14px clamp(8px,2vw,24px) 16px;border-radius:0 0 12px 12px;background:repeating-linear-gradient(91deg,#7a3817 0 17px,#84401c 17px 29px,#733313 29px 46px);box-shadow:inset 0 3px #b0622f}
@@ -106,10 +111,11 @@ kbd{font:inherit;font-weight:700}
   nav{flex:none}nav a{padding:0 16px}
   #choose{flex-wrap:nowrap}#choose label{display:flex;align-items:center;gap:8px;white-space:nowrap}
   #bellows{height:44px}#keys{height:max(150px,50vh);border-top:4px solid #7a3817}
+  #map{height:36px}#keys:has(+#map:not([hidden])){height:max(118px,calc(50vh - 36px))}
   #pads{padding-block:8px;--p:var(--n)}#pads button{min-height:48px;gap:0}
   #box{filter:none}
 }
-@media(orientation:landscape) and (max-height:350px){#bellows{height:28px}#keys{height:140px}header{padding-block:4px 2px}}
+@media(orientation:landscape) and (max-height:350px){#bellows{height:28px}#keys{height:140px}#keys:has(+#map:not([hidden])){height:104px}header{padding-block:4px 2px}}
 /* key letters only matter when someone types */
 @media(hover:none) and (pointer:coarse){:root:not(.typing) :is(#keys small,#pads small:last-child){display:none}}
 </style>
@@ -126,6 +132,7 @@ kbd{font:inherit;font-weight:700}
   <div id="bellows" title="Drag up and down to pump"><div id="folds"></div><div id="back"></div></div>
   <div id="lid"><div class="grille"></div><div id="plate">Air in the bellows<div id="air"><i></i></div></div><div class="grille"></div></div>
   <div id="keys" role="group" aria-label="Harmonium keys"></div>
+  <div id="map" aria-hidden="true" hidden></div>
   <div id="pads" role="group" aria-label="Chords" hidden></div>
   <div id="stops" role="group" aria-label="Stops"></div>
 </div>
@@ -210,6 +217,7 @@ kbd{font:inherit;font-weight:700}
   <section><h2>Chord mode</h2>
     <p>Each brass pad plays a whole chord. For a raga, the pads are the major, minor and diminished chords that its notes can form; a note with none of those may get a suspended or augmented chord. For a thaat, each pad stacks every other note of the scale. With no raga chosen, the pads use Bilawal.</p>
     <p>Pads show the sargam notes, the Western name if there is one, and the key to type. The first ten can be typed. Notes in each sets the size of the chord, and Chord lasts can hold a chord until you press the next one.</p>
+    <p>The keys of a chord turn red while it sounds. On a small screen, where the whole keyboard doesn’t fit, a small copy of it appears above the pads and shows every key that is down. Its lighter part is the stretch you see on the big keyboard.</p>
     <p>Ragas are traditionally played as single notes over a drone. The chords are worked out from the notes, not taken from tradition, so let your ear decide which ones suit the song.</p>
   </section>
   <section><h2>The brass knobs</h2>
@@ -525,7 +533,7 @@ function press(m,src){
   if(!set)sounding.set(m,set=new Set());
   if(set.has(src))return;
   const first=!set.size;set.add(src);
-  if(first){startVoice(m,m);if(ctx&&ctx.state!=='running'&&src[0]==='p'&&src!=='play')missed=m;keyEl[m].classList.add('on')}
+  if(first){startVoice(m,m);if(ctx&&ctx.state!=='running'&&src[0]==='p'&&src!=='play')missed=m;keyEl[m].classList.add('on');mapEl[m].classList.add('on')}
   if(mine(src)){
     if(recording&&[...set].filter(mine).length===1)recording.push([performance.now(),m,1]);
     if(!src.startsWith('chord'))follow(m);
@@ -535,7 +543,7 @@ function press(m,src){
 function release(m,src){
   const set=sounding.get(m);if(!set||!set.delete(src))return;
   if(recording&&mine(src)&&![...set].some(mine))recording.push([performance.now(),m,0]);
-  if(!set.size){sounding.delete(m);stopVoice(m);keyEl[m].classList.remove('on')}
+  if(!set.size){sounding.delete(m);stopVoice(m);keyEl[m].classList.remove('on');mapEl[m].classList.remove('on')}
 }
 function releaseAll(){
   for(const [m,set] of [...sounding])for(const s of [...set])if(s!=='play')release(m,s);
@@ -543,7 +551,7 @@ function releaseAll(){
 }
 
 // ---------- keys ----------
-const keyEl={},whites=[];
+const keyEl={},mapEl={},whites=[];                  // mapEl: the small full keyboard shown with chords
 for(let m=LO;m<=HI;m++){
   const b=document.createElement('button');
   b.className=isBlack(m)?'b':'w';b.dataset.m=m;b.tabIndex=-1;
@@ -552,6 +560,7 @@ for(let m=LO;m<=HI;m++){
   b.lastChild.textContent=CAP[m]||'';
   if(!isBlack(m))whites.push(m);
   $('keys').append(b);keyEl[m]=b;
+  $('map').append(mapEl[m]=document.createElement('i'));mapEl[m].className=b.className;
 }
 let first=0,shown=22;
 function layout(){
@@ -564,7 +573,11 @@ function layout(){
     const s=keyEl[m].style;
     if(!isBlack(m)){i++;s.left=(i-first)*u+'%';s.width=u+'%'}
     else{s.left=(i+1-first-.31)*u+'%';s.width=.62*u+'%'}
+    const t=mapEl[m].style,v=100/whites.length;
+    if(isBlack(m)){t.left=(i+.67)*v+'%';t.width=.66*v+'%'}
+    else{t.left=i*v+'%';t.width=v+'%';mapEl[m].classList.toggle('seen',i>=first&&i<first+shown)}
   }
+  $('map').hidden=!S.chord||shown===whites.length;
   $('shift').hidden=shown===whites.length;
   $('lower').disabled=first===0;$('higher').disabled=first===whites.length-shown;
 }
@@ -578,7 +591,7 @@ function noteName(m){
   return SARGAM[(d%12+12)%12]+(o>0?'\u0307':o<0?'\u0323':'');
 }
 function names(){
-  for(const m in keyEl)keyEl[m].firstChild.textContent=S.names==='n'?'':noteName(+m);
+  for(const m in keyEl)keyEl[m].firstChild.textContent=mapEl[m].textContent=S.names==='n'?'':noteName(+m);
   paintRaga();drawPads();drawTune();
 }
 
@@ -690,7 +703,7 @@ function chordOff(i,by){                             // without "by", stop it wh
 const chordsOff=()=>{for(const i of [...chords.keys()])chordOff(i)};
 function paintPads(){[...$('pads').children].forEach((b,i)=>b.classList.toggle('on',chords.has(i)))}
 function drawPads(){
-  $('pads').hidden=!S.chord;
+  $('pads').hidden=!S.chord;$('map').hidden=!S.chord||shown===whites.length;
   const list=chordList();
   const n=list.length,cols=(most,per)=>n>most?Math.ceil(n/Math.ceil(n/per)):n;   // big sets wrap into even rows
   $('pads').style.setProperty('--n',cols(10,10));$('pads').style.setProperty('--p',cols(7,5));
