@@ -71,9 +71,19 @@ p{margin:0}
 #pads .on{background:#e8234f;color:#fff;box-shadow:none;transform:translateY(3px)}
 #pads :focus-visible{outline-color:#fff}
 
-#about{grid-column:1/-1}
-#about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0;font-size:18px}
+#ragas{padding:14px 0 48px}#noraga{font-size:18px}
+#about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0 0 20px;font-size:18px}
 #about dt{font-weight:600}#about dd{margin:0;font-weight:700;overflow-wrap:break-word;word-spacing:4px}
+#phrases{list-style:none;margin:0;padding:0;max-width:840px}
+#phrases li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 0;border-top:2px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+#phrases h3{margin:0;font-size:20px;grid-column:1/-1}
+#phrases .line{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+#phrases .line span{display:flex;flex-wrap:wrap;gap:4px}
+#phrases i{font-style:normal;font-weight:700;font-size:24px;line-height:1.2;min-width:34px;padding:3px 4px 2px;border-radius:7px;text-align:center;display:grid}
+#phrases i small{font-size:13px;font-weight:500;line-height:1.1}
+#phrases i.on{background:#e8234f;color:#fff}
+#phrases .do{display:flex;gap:8px}#phrases .sub{grid-column:1/-1;margin:0;font-size:15px}
+@media(max-width:560px){#phrases li{grid-template-columns:minmax(0,1fr)}}
 
 nav{flex:1 0 100%;display:flex;gap:6px}
 nav a{min-height:44px;display:grid;place-items:center;padding:0 22px;border-radius:8px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--field)}
@@ -122,7 +132,7 @@ kbd{font:inherit;font-weight:700}
 </head>
 <body>
 <header>
-  <nav aria-label="Pages"><a href="#play" id="tabPlay">Play</a><a href="#help" id="tabHelp">Help</a></nav>
+  <nav aria-label="Pages"><a href="#play" id="tabPlay">Play</a><a href="#raga" id="tabRaga">Raga</a><a href="#help" id="tabHelp">Help</a></nav>
   <div style="flex:1 1 300px"><h1>Harmonium</h1><p>Choose a raga and play the marked keys, by touch, mouse or typing.</p></div>
   <div class="row" id="choose" style="flex:1 1 330px"><label style="flex:2 1 170px">Raga<select id="raga"></select></label><label>Sa starts on<select id="sa"></select></label></div>
 </header>
@@ -139,7 +149,6 @@ kbd{font:inherit;font-weight:700}
 <div id="shift" hidden><button class="btn" id="lower">‹ Lower keys</button><button class="btn" id="higher">Higher keys ›</button></div>
 <p id="hint" role="status"></p>
 <div class="cols">
-  <section id="about" hidden><h2></h2><dl></dl><p class="note"></p></section>
   <section>
     <h2>Learn a tune</h2>
     <div class="row">
@@ -148,6 +157,7 @@ kbd{font:inherit;font-weight:700}
       <button class="btn" id="restart">Start again</button>
     </div>
     <ol id="tune"></ol>
+    <p class="note" id="more" hidden>The pakad and sapat taan of <a href="#raga"></a> are in the Raga tab.</p>
     <p class="note">Press the yellow key. The tune waits for you, so take your time.</p>
   </section>
   <section>
@@ -189,6 +199,10 @@ kbd{font:inherit;font-weight:700}
   <p class="note" style="margin:0">Small letters are the lower form of a note (r g d n); m is the natural Ma and M the sharp one. <kbd>Esc</kbd> silences everything. No sound on an iPhone? Switch off silent mode. The <a href="#help">Help tab</a> explains every control.</p>
 </div>
 </div>
+<div id="ragas" hidden>
+  <p id="noraga">Choose a raga at the top to see its aaroha, avaroha, pakad and sapat taan, and to hear or learn each one.</p>
+  <section id="about" hidden><h2></h2><dl></dl><ul id="phrases"></ul><p class="note"></p></section>
+</div>
 <div id="guide" hidden>
   <section><h2>Start here</h2>
     <ol><li>Choose a raga at the top, and the key that Sa starts on.</li><li>Play the keys marked in gold. Red is Sa, your home note.</li><li>Follow the yellow key to walk up and down the raga, or press Hear it to listen first.</li><li>Pull out Chord mode when you want chords under the melody.</li></ol>
@@ -213,7 +227,7 @@ kbd{font:inherit;font-weight:700}
     <p>A dot above a letter means the octave above, and a dot below means the octave below. To see C D E on the keys instead, change Key names.</p>
   </section>
   <section><h2>Ragas and thaats</h2>
-    <p>A raga is more than a scale: it has its own way of going up and coming down, and notes it dwells on. The page shows these as Going up (aroha), Coming down (avaroha) and Leading notes (vadi, then samvadi). The phrases here are simplified; a teacher or recordings will show you how each raga really moves.</p>
+    <p>A raga is more than a scale: it has its own way of going up and coming down, and notes it dwells on. The Raga tab shows its aaroha (going up), avaroha (coming down), pakad (the phrase people know it by) and sapat taan (a fast straight run), with leading notes (vadi, then samvadi). Press Hear to listen, or Learn to follow the yellow keys on the Play tab. The phrases here are simplified; a teacher or recordings will show you how each raga really moves.</p>
     <p>Thaats are the ten parent scales used to group Hindustani ragas. They are at the end of the raga menu.</p>
   </section>
   <section><h2>Chord mode</h2>
@@ -244,9 +258,10 @@ kbd{font:inherit;font-weight:700}
     <p>Your settings and latest take stay in this browser. The page has no accounts and no tracking; it fetches only its lettering, from Google Fonts.</p>
   </section>
   <section><h2>Sources and accuracy</h2>
-    <p>The ragas were first written from general knowledge, then compared in December 2026 with web search extracts from the sites listed here, not with textbooks or full pages. The set of notes for all 77 agrees with at least one source. Where versions differ, this page uses a common one.</p>
+    <p>The ragas were first written from general knowledge, then compared in December 2026 with web search extracts from the sites listed here, not with textbooks or full pages. The set of notes for all of them, bar Mishra Shivranjani, agrees with at least one source. Where versions differ, this page uses a common one.</p>
     <p><b>Notes, phrases and leading notes compared:</b> <span id="checked"></span>.</p>
     <p><b>Only the set of notes compared:</b> <span id="notesonly"></span>.</p>
+    <p><b>Pakads</b> come from search extracts of the same sites, with long ones shortened. Sources often give different phrases for one raga, so treat each as one good version; octave marks are the likeliest slips. No agreed pakad was found for Jansammohini, which shows sample phrases, and none at all for Bhupeshwari. Mishra Shivranjani follows a teaching sheet for the bhajan Nandalala. The app makes every other sapat taan itself by running straight through the raga’s notes. Where a raga has two forms of a note, the run uses one of them. Treat these as finger exercises: ragas that wind their way down, such as Darbari Kanada, are not sung as straight runs.</p>
     <p>Some choices to know about: Bibhas is the Bhairav form, Desi uses shuddha Dha, and Pilu and Pahadi show their basic notes, though players freely add others. The notes for Vachaspati come from its Carnatic form. Leading notes are left out for Bhupeshwari, Charukeshi, Jansammohini, Kaunsi Kanada and Kirwani, where no clear source was found.</p>
     <p>Schools (gharanas) differ, and sources disagree about the leading notes of ragas such as Ahir Bhairav, Darbari Kanada, Durga, Hamsadhwani, Jog, Kafi, Sohini and Tilak Kamod. If your teacher plays one differently, follow your teacher.</p>
     <ul style="margin-top:10px" id="sources"></ul>
@@ -328,6 +343,7 @@ Malkauns|S g m d n S'|S' n d m g S|m S
 Maru Bihag|,N S m G M P N S'|S' N D P M G R S|G N
 Marwa|S r G M D N D S'|S' N D M G r S|r D
 Megh|S R m P n S'|S' n P m R S|S P
+Mishra Shivranjani|S R g P D S'|S' D P g R G g R S|
 Miyan ki Malhar|S R m R P n D N S'|S' n P m P g m R S|m S
 Multani|,N S g M P N S'|S' N d P M g r S|P S
 Nat Bhairav|S R G m P d N S'|S' N d P m G R S|m S
@@ -353,11 +369,105 @@ Yaman|,N R G M D N S'|S' N D P M G R S|G N`.trim().split('\n').map(l=>{
   const [name,up,down,lead]=l.split('|');
   const read=t=>t.split(' ').map(x=>SARGAM.indexOf(x.replace(/[,']/,''))+(x[0]===','?-12:x[1]==="'"?12:0));
   return [name,{up:read(up),down:read(down),lead:lead.split(' ').filter(Boolean).map(x=>SARGAM.indexOf(x))}]}));
+// Pakad: the phrase that identifies a raga, from the sources in Help. "/" separates phrases; an optional last field is its own sapat taan.
+const PAKADS=`
+Abhogi|S R ,D S / R g m / g m R S
+Adana|m P d n S' / S' d n P / m P / g m R S
+Ahir Bhairav|S / r G m / G m r / ,n ,D ,n r S
+Alhaiya Bilawal|G R G P D n D P
+Asavari|m P d m P g R S
+Bageshri|S ,n ,D ,n S m / m g R S
+Bahar|S m / P m g m / n P m / m n D N S'
+Bairagi|m P n P m r / ,n r S
+Basant Mukhari|,n S G m P / n d P m G / G r S
+Basant|M d r' S' / N S' r' N d P / G M d N M G
+Bhairavi|,n S g m d P g m g r S
+Bhairav|G m d d P / G m r r S
+Bhimpalasi|,n S m / m g / P m g R S
+Bhupali|G / R / S ,D / S R G / P G / D P G / R S
+Bibhas|r G r G / P d S' / d P G r S
+Bihag|,N S G m P M P G m G R S
+Bilaskhani Todi|S r ,n ,d S / S r g / r g P / P d n d
+Brindavani Sarang|,N S R m R P m R ,N S
+Chandrakauns|m d N d / m g m g S
+Charukeshi|G m R S / ,n ,d ,n S
+Chhayanat|P R R / R G m P / G m R S
+Darbari Kanada|,n S R g m R S / ,n S R ,d ,n ,P
+Deshkar|S R G P D / D G P / S' D / P D G P
+Desh|D m G R / G ,N S / R m P N / S' R' n D P
+Desi|S' P D m P R g S R ,n S
+Dhani|,n S g / S g m P g / n P g S
+Durga|R m P D / m P D / m R
+Gorakh Kalyan|S R m n D / R m R S ,n
+Gujari Todi|M d N d / M g r / r g r S
+Gunkali|P d P / d P m r S
+Hamir|P / G m N D / D P / G m P G m R S
+Hamsadhwani|G P N S' N P G
+Hemant|G m D N D / G m G R S
+Hindol|D D N M D S' / D M G / S ,D ,D S
+Jaijaiwanti|R g R S / ,n ,D ,P / R / G m / R g R S
+Jansammohini*|G P G R / G P n D
+Jaunpuri|m P n d P / m P g / R m P
+Jhinjhoti|,D S R m G R G S R ,n ,D ,P ,D S
+Jogiya|S r m / m P d m / P d m r S
+Jog|G m P n P / P n P m G m / G m g S
+Kafi|m P D / m P g R
+Kalavati|S G P D / P D n D / D P
+Kamod|S m R P / M P D P / G m P G m R S
+Kaunsi Kanada|g m d P / m g R / g m S
+Kedar|S m / m P / M P M P / D P m / R S
+Khamaj|n D m P D m G
+Kirwani|m P N S' N d / N d P g R
+Lalit|,N r G m M m G r S
+Madhmad Sarang|,n S R / m R / P m R / n P m R / P m R S
+Madhuvanti|,N S M g M P / M g S R S
+Malkauns|g m d m g m g S
+Maru Bihag|M G / M G R S / S ,N S / m G P
+Marwa|D M G r / G M G / r / S
+Megh|R R S ,n S m R P m R ,n S
+Mishra Shivranjani|S R g P D P / D P G g / g R S ,D S|S R g P D S' R' G' R' S' D P g R S
+Miyan ki Malhar|R P g m R S / ,n ,D ,N S
+Multani|,N S M g M P M g M g r S
+Nat Bhairav|S R G m d P / G m R S / R ,N ,d S
+Pahadi|S ,D ,P ,D ,m ,G ,P ,D S
+Patdeep|,N S g m P / m g / m g R S / g m P N S' D P
+Pilu|S g R g S R ,N S / G m n P g S
+Poorvi|S r G M G m G M d P
+Puriya Dhanashree|,N r G M P / P M G M r G P
+Puriya|G M D N / N M G / G M D / G M G
+Rageshri|G m D n S' / S' n D m G m R S
+Ramkali|M P d n d P / M P G m r S|S G m P d N S' r' G' r' S' N d P m G r S
+Saraswati|R M P D n D / P M D P / M R M P
+Shivranjani|R g P / D P g R / g S R ,D S
+Shree|S / r r P / P M G r / r r S
+Shuddh Sarang|R M P m R / S ,N ,P ,N ,D S ,N R S|S R M P N S' R' S' N D P m R S
+Shuddha Kalyan|G R G / R S / ,N ,D ,P / G R S / G R G
+Sohini|S' N D / G M D G M G
+Tilak Kamod|,P ,N S R G S R P m G S ,N
+Tilang|m P N S' n P G m G S
+Todi|g M d / M d N d N d P / M d M g
+Vachaspati|,n S G M / P D P / M G R S / R ,n S
+Yaman|,N R G R S / P M G R S`.trim().split('\n');
+const read=t=>t.split(' ').map(x=>SARGAM.indexOf(x.replace(/[,']/,''))+(x[0]===','?-12:x[1]==="'"?12:0));
+// A star marks phrases a source gives as typical, not as the pakad.
+for(const l of PAKADS){const [star,text,taan]=l.split('|'),name=star.replace('*','');RAGAS[name].loose=star!==name;RAGAS[name].pakad=text.split(' / ').map(read);if(taan)RAGAS[name].taan=read(taan)}
+// Sapat taan: one fast straight run up past the high Sa and back, made from the notes going up and coming down.
+// Where a raga has two forms of a note, the run keeps one, so it never slides through both.
+function sapat({up,down}){
+  const tidy=(list,rising)=>{const h=new Set(list),drop=(a,b)=>{if(h.has(a)&&h.has(b))h.delete(b)};
+    if(h.has(1))drop(6,5);else drop(5,6);
+    if(rising){drop(11,10);drop(4,3)}else{drop(10,11);drop(3,4)}
+    return[...h].sort((a,b)=>a-b)};
+  let rise=tidy(up.filter(n=>n<=12),true);if(rise.includes(0))rise=rise.filter(n=>n>=0);
+  const high=rise.filter(n=>n>0&&n<6).slice(0,2).map(n=>n+12),top=high.at(-1)??12;
+  const fall=tidy(down.filter(n=>n>=0&&n<12),false);
+  return[...rise,...high,...fall.filter(n=>n+12<top&&n>0&&top>12).map(n=>n+12).reverse(),...(top>12?[12]:[]),...fall.reverse()];
+}
 // Every raga's set of notes was compared with a source. For these, the phrases and leading notes were not.
 const NOTESONLY=new Set(['Abhogi','Ahir Bhairav','Bageshri','Bilaskhani Todi','Charukeshi','Darbari Kanada','Gunkali','Kalavati','Khamaj','Kirwani','Lalit','Maru Bihag','Marwa','Miyan ki Malhar','Multani','Puriya','Puriya Dhanashree','Rageshri','Shree','Sohini','Tilang']);
 const SOURCES=[['Ragajunglism: Hindustani raga index','https://ragajunglism.org/raga_index/'],['Wikipedia: list of Hindustani ragas','https://en.wikipedia.org/wiki/List_of_ragas_in_Hindustani_classical_music'],
  ['Tanarang','https://tanarang.com/'],['Artium Academy: ragas','https://artiumacademy.com/music-theory/hindustani-classical/ragas'],['Darbar','https://darbar.org/'],['Swarganga','https://www.swarganga.org/'],['Sangtar','https://www.sangtar.com/'],
- ['Meet Kalakar','https://meetkalakar.com/'],['Indian Classical Music','https://www.indianclassicalmusic.com/'],['Shankar Mahadevan Academy','https://shankarmahadevanacademy.com/'],['Bharatpedia: Bhoopeshwari','https://en.bharatpedia.org/wiki/Bhoopeshwari'],
+ ['Meet Kalakar','https://meetkalakar.com/'],['Sharda','https://www.sharda.org/vocal/raga-jayjayvanti-intro'],['NIOS Hindustani music practical book','https://www.nios.ac.in/media/documents/Hindustani_Music_242/hindustanimusicpracticalbook2/ch_HMB2-1.pdf'],['Indian Classical Music','https://www.indianclassicalmusic.com/'],['Shankar Mahadevan Academy','https://shankarmahadevanacademy.com/'],['Bharatpedia: Bhoopeshwari','https://en.bharatpedia.org/wiki/Bhoopeshwari'],
  ['Swarajya: ragas of the Bhairav thaat','https://swarajyamag.com/amp/story/culture%2Fthe-bhairav-thaat-unexplored-ragas-associated-with-raga-bhairav']];
 // Western names by intervals above the root; chords with no common name show their notes only.
 const QUALITY={'4,7':'','3,7':'m','3,6':'dim','4,8':'aug','5,7':'sus4','2,7':'sus2','7':'5','4,7,10':'7','4,7,11':'maj7','3,7,10':'m7','3,7,11':'m(maj7)','3,6,10':'m7♭5','3,6,9':'dim7','4,8,11':'maj7♯5'};
@@ -400,7 +510,7 @@ const lookup=v=>{const n=v.slice(2);
 let scale=lookup(String(S.raga));if(!scale)S.raga='';
 let inScale;const setScale=()=>{inScale=scale&&new Set([...scale.up,...scale.down].map(n=>(n+12)%12))};setScale();
 if(!FITTED[S.reeds])S.reeds=3;
-if(!LESSONS[S.lesson]&&!(S.lesson===-1&&scale))S.lesson=0;
+if(!LESSONS[S.lesson]&&!(scale&&S.lesson<0&&S.lesson>-6&&(S.lesson!==-4||scale.pakad)))S.lesson=scale?-1:0;
 if(!Array.isArray(S.take))S.take=[];
 const save=()=>{try{localStorage.setItem('harmonium',JSON.stringify(S))}catch{}};
 
@@ -800,16 +910,27 @@ function hint(){
 
 // ---------- lessons ----------
 let step=0;
-const tune=()=>S.lesson<0?{notes:[...scale.up.slice(0,-1).map(n=>[n,1]),[scale.up.at(-1),2],...scale.down.slice(0,-1).map(n=>[n,1]),[scale.down.at(-1),2]]}:LESSONS[S.lesson];
+const beats=(line,last=2,each=1)=>line.map((n,i)=>[n,i===line.length-1?last:each]);
+const taanOf=()=>scale.taan||sapat(scale);
+const PARTS={                                        // the parts of a raga that can be practised, by lesson number
+  '-1':['Aaroha and avaroha',()=>[...beats(scale.up),...beats(scale.down)]],
+  '-2':['Aaroha',()=>beats(scale.up)],'-3':['Avaroha',()=>beats(scale.down)],
+  '-4':['Pakad',()=>scale.pakad&&scale.pakad.flatMap(l=>beats(l))],
+  '-5':['Sapat taan',()=>beats(taanOf(),2,.5)]};
+const pakadName=()=>scale.loose?'Typical phrases':'Pakad';
+const parts=()=>scale?[-1,-2,-3,-4,-5].filter(i=>i>-4||(i===-4?scale.pakad:true)):[];
+const tune=()=>S.lesson<0?{notes:PARTS[S.lesson][1]()}:LESSONS[S.lesson];
 function lessonMenu(){
-  $('lesson').innerHTML=(scale?`<option value="-1">${scale.title}: up and down</option>`:'')+LESSONS.map((l,i)=>`<option value="${i}">${l.name}</option>`).join('');
+  $('lesson').innerHTML=(scale?`<optgroup label="${scale.title}">${parts().map(i=>`<option value="${i}">${i===-4?pakadName():PARTS[i][0]}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Scales and tunes">${LESSONS.map((l,i)=>`<option value="${i}">${l.name}</option>`).join('')}</optgroup>`;
   $('lesson').value=S.lesson;
 }
 lessonMenu();
-const target=i=>saBase()+tune().notes[i][0];
+// A phrase that runs off either end of the keyboard moves by an octave.
+const nudge=()=>{const n=tune().notes.map(x=>saBase()+x[0]);return Math.min(...n)<LO?12:Math.max(...n)>HI?-12:0};
+const target=i=>saBase()+tune().notes[i][0]+nudge();
 function drawTune(){
   const keep=S.names;if(keep==='n')S.names='s';
-  $('tune').innerHTML=tune().notes.map((n,i)=>`<li>${noteName(target(i))}</li>`).join('');
+  $('tune').innerHTML=tune().notes.map((n,i)=>`<li>${noteName(target(i)-nudge())}</li>`).join('');
   S.names=keep;mark();
 }
 function mark(){
@@ -826,16 +947,27 @@ function paintRaga(){
     const n=(k-S.sa)%12,c=keyEl[k].classList;
     c.toggle('in',!!scale&&inScale.has(n));c.toggle('out',!!scale&&!inScale.has(n));c.toggle('sa',!!scale&&n===0);
   }
-  $('about').hidden=!scale;if(!scale)return;
+  $('more').hidden=!scale;if(scale)$('more').querySelector('a').textContent=scale.title;
+  $('noraga').hidden=!!scale;$('about').hidden=!scale;if(!scale)return;
   const say=n=>SARGAM[(n+12)%12]+(n>11?'\u0307':n<0?'\u0323':''),west=n=>WEST[(n+12+S.sa)%12];
-  const rows=[['Going up',scale.up.map(say).join(' ')],['Coming down',scale.down.map(say).join(' ')],
-    ['Keys to use',[...inScale].sort((a,b)=>a-b).map(west).join(' ')]];
-  if(scale.lead.length)rows.push(['Leading notes',scale.lead.map(n=>`${say(n)} (${west(n)})`).join(' then ')]);
   $('about').querySelector('h2').textContent=`${scale.title}, starting on ${WEST[S.sa]}`;
-  $('about').querySelector('dl').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
-  $('about').querySelector('.note').textContent='The marked keys belong to it, with Sa in red. The dimmed keys still sound, so you can add ornaments.'
+  const facts=[['Keys to use',[...inScale].sort((a,b)=>a-b).map(west).join(' ')]];
+  if(scale.lead.length)facts.push(['Leading notes',scale.lead.map(n=>`${say(n)} (${west(n)})`).join(' then ')]);
+  $('about').querySelector('dl').innerHTML=facts.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  const row=(id,name,lines,sub)=>`<li data-part="${id}"><h3>${name}</h3><p class="line">${lines.map(l=>`<span>${l.map(n=>`<i>${say(n)}<small>${west(n)}</small></i>`).join('')}</span>`).join('')}</p><div class="do"><button class="btn go" data-hear="${id}" aria-label="Hear ${name}">Hear</button><button class="btn" data-learn="${id}" aria-label="Learn ${name}">Learn</button></div><p class="sub">${sub}</p></li>`;
+  $('phrases').innerHTML=row(-2,'Aaroha',[scale.up],'Going up.')+row(-3,'Avaroha',[scale.down],'Coming down.')
+    +(scale.pakad?row(-4,pakadName(),scale.pakad,scale.loose?'Sample phrases from a source. No agreed pakad was found.':'The phrase people know it by. Other teachers may give a different one.'+(scale.pakad.flat().every(n=>inScale.has((n+12)%12))?'':' It touches a note outside the basic set.')):'')
+    +row(-5,'Sapat taan',[taanOf()],S.raga==='r:Mishra Shivranjani'?'A fast straight run, from the bhajan sheet.':'A fast straight run, made by this app from the notes above.');
+  $('phrases').insertAdjacentHTML('beforeend',scale.raga&&!scale.pakad?'<li><h3>Pakad</h3><p class="sub">No source found yet. If your teacher gave you one, use that.</p></li>':'');
+  $('about').querySelector('.note').textContent='A dot above a letter is the higher octave, a dot below the lower. On the keyboard this raga’s keys are marked, with Sa in red.'
     +(inScale.has(7)?'':' It has no Pa, so use the Sa drone without the Pa drone.');
 }
+const setLesson=n=>{stopPlay();S.lesson=n;step=0;$('lesson').value=n;drawTune();save()};
+$('phrases').addEventListener('click',e=>{
+  const {hear,learn}=e.target.closest('button')?.dataset||{};if(!hear&&!learn)return;
+  const again=hear&&playing==='hear'&&S.lesson===+hear;setLesson(+(hear||learn));if(again)return;
+  if(hear)$('hear').click();else location.hash='#play';
+});
 function chooseRaga(){
   stopPlay();chordsOff();
   scale=lookup(S.raga);setScale();
@@ -850,7 +982,9 @@ let timers=[],playing='';
 function stopPlay(){
   timers.forEach(clearTimeout);timers=[];playing='';
   for(const m of [...sounding.keys()])release(m,'play');
+  for(const i of document.querySelectorAll('#phrases .on'))i.classList.remove('on');
   $('hear').textContent='Hear it';$('play').textContent='Play back';
+  for(const b of document.querySelectorAll('#phrases [data-hear]'))b.textContent='Hear';
 }
 function run(events,which){                          // events: [ms, midi, 1|0]
   stopPlay();audio();playing=which;$(which).textContent='Stop';
@@ -862,6 +996,9 @@ $('hear').onclick=()=>{
   let t=0;const ev=[];
   tune().notes.forEach(([,b],i)=>{const d=b*430;ev.push([t,target(i),1],[t+d-55,target(i),0]);t+=d});
   run(ev,'hear');
+  const b=document.querySelector(`#phrases [data-hear="${S.lesson}"]`),marks=document.querySelectorAll(`#phrases [data-part="${S.lesson}"] i`);
+  if(!b)return;b.textContent='Stop';
+  marks.forEach((el,i)=>{timers.push(setTimeout(()=>el.classList.add('on'),ev[2*i][0]+60),setTimeout(()=>el.classList.remove('on'),ev[2*i+1][0]+60))});
 };
 $('play').onclick=()=>playing==='play'?stopPlay():run(S.take,'play');
 $('rec').onclick=()=>{
@@ -913,15 +1050,17 @@ $('vol').addEventListener('change',e=>e.target.blur());
 $('play').disabled=!S.take.length;
 // ---------- help ----------
 $('swaras').innerHTML='<tr><th>Letter</th><th>Name</th><th>On C</th></tr>'+['Sa','Komal Re','Shuddha Re','Komal Ga','Shuddha Ga','Shuddha Ma','Tivra Ma','Pa','Komal Dha','Shuddha Dha','Komal Ni','Shuddha Ni'].map((n,i)=>`<tr><td><b>${SARGAM[i]}</b></td><td>${n}</td><td>${WEST[i]}</td></tr>`).join('');
-$('checked').textContent=Object.keys(RAGAS).filter(n=>!NOTESONLY.has(n)).join(', ');
+$('checked').textContent=Object.keys(RAGAS).filter(n=>!NOTESONLY.has(n)&&n!=='Mishra Shivranjani').join(', ');
 $('notesonly').textContent=Object.keys(RAGAS).filter(n=>NOTESONLY.has(n)).join(', ');
 $('sources').innerHTML=SOURCES.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
 function tab(){
-  const help=location.hash==='#help';
+  const at={'#help':'guide','#raga':'ragas'}[location.hash]||'playing',help=at==='guide';
+  if(at!=='playing'||playing)stopPlay();
   if(help)silence();
-  $('guide').hidden=!help;$('playing').hidden=$('choose').hidden=help;
-  $('tabHelp').setAttribute('aria-current',help?'page':'false');$('tabPlay').setAttribute('aria-current',help?'false':'page');
-  if(!help)layout();
+  for(const id of ['playing','ragas','guide'])$(id).hidden=id!==at;
+  $('choose').hidden=help;
+  for(const [id,page] of [['tabPlay','playing'],['tabRaga','ragas'],['tabHelp','guide']])$(id).setAttribute('aria-current',page===at?'page':'false');
+  if(at==='playing'){layout();mark()}
 }
 if('serviceWorker' in navigator&&isSecureContext&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});

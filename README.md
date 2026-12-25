@@ -8,7 +8,7 @@ iPhone, Android and desktop, and works offline; `sw.js`, `manifest.webmanifest` 
 - **Bellows:** automatic by default. Turn off "Auto bellows" and pump by dragging the red bellows or tapping `Space`.
 - **Reeds:** one to four sets; each has its own stop, beside the coupler, tremolo, and Sa and Pa drones.
 - **Sound:** classic, mellow, bright, nasal or old, with brightness, shimmer and echo sliders.
-- **Ragas:** choose one of 77 ragas (or ten thaats) and the key Sa starts on; its keys are marked and a guide walks up and down it.
+- **Ragas:** choose one of 78 ragas (or ten thaats) and the key Sa starts on; its keys are marked and a guide walks up and down it.
 - **Chord mode:** one-touch chords that the chosen raga's notes can form, on brass pads or `Z`–`/`, with the keys free for melody.
 - **Also:** choose which key is Sa, transpose, record and play back, and follow guided scales and tunes.
 
