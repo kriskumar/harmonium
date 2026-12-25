@@ -105,7 +105,9 @@ select,.btn{min-height:44px;border:0;border-radius:8px;background:var(--field);c
 .btn{width:auto;cursor:pointer;touch-action:manipulation}
 .btn:disabled{opacity:.5;cursor:default}
 .btn[data-loop][aria-pressed=true]{background:var(--ink);color:var(--field)}
-#about [data-loop]{margin-bottom:14px}
+#about [data-loop]{margin:10px 0 14px}
+.speed{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;max-width:460px;margin-top:10px;font-weight:600}
+.speed .btn{min-width:44px;padding:0;font-size:22px}.speed output{grid-column:3/-1}
 .btn.go{background:var(--hot);color:var(--onhot)}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 #tune{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 0;padding:0;list-style:none}
@@ -163,6 +165,7 @@ kbd{font:inherit;font-weight:700}
       <button class="btn" id="restart">Start again</button>
       <button class="btn" data-loop>Loop: off</button>
     </div>
+    <div class="speed" data-speed="tune"><span>Speed</span><button class="btn" type="button" data-by="-1" aria-label="Slower">−</button><input type="range" min="30" max="240" step="5" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="1" aria-label="Faster">+</button><output></output></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="add">Add a song</button><button class="btn" id="edit" hidden>Edit this song</button></div>
     <form id="song" hidden>
       <label>Song name<input id="songname" maxlength="60" autocomplete="off"></label>
@@ -217,7 +220,7 @@ kbd{font:inherit;font-weight:700}
 </div>
 <div id="ragas" hidden>
   <p id="noraga">Choose a raga at the top to see its aaroha, avaroha, pakad and sapat taan, and to hear or learn each one.</p>
-  <section id="about" hidden><h2></h2><dl></dl><button class="btn" data-loop>Loop: off</button><ul id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
+  <section id="about" hidden><h2></h2><dl></dl><div class="speed" data-speed="raga"><span>Speed</span><button class="btn" type="button" data-by="-1" aria-label="Slower">−</button><input type="range" min="30" max="240" step="5" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="1" aria-label="Faster">+</button><output></output></div><button class="btn" data-loop>Loop: off</button><ul id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
 </div>
 <div id="guide" hidden>
   <section><h2>Start here</h2>
@@ -247,7 +250,7 @@ kbd{font:inherit;font-weight:700}
     <p>Thaats are the ten parent scales used to group Hindustani ragas. They are at the end of the raga menu.</p>
   </section>
   <section id="terms"><h2>The parts of a raga</h2>
-    <p>The Raga tab shows these for the raga you choose. Press Hear to listen, or Learn to follow the yellow keys on the Play tab. Turn on Loop and Hear repeats the part until you press Stop, so you can play or sing along. The examples are from Bhupali.</p>
+    <p>The Raga tab shows these for the raga you choose. Press Hear to listen, or Learn to follow the yellow keys on the Play tab. Turn on Loop and Hear repeats the part until you press Stop, so you can play or sing along. Speed works while it plays: start a sapat taan slowly and build up. The examples are from Bhupali.</p>
     <table>
       <tr><th>Aaroha</th><td>The way up, from Sa to the high Sa. Some ragas skip notes here that they use on the way down.<br><b>S R G P D Ṡ</b></td></tr>
       <tr><th>Avaroha</th><td>The way down, from the high Sa back to Sa. It can use different notes from the aaroha, or turn back on itself.<br><b>Ṡ D P G R S</b></td></tr>
@@ -274,7 +277,7 @@ kbd{font:inherit;font-weight:700}
     <p>These are one common set of ratios. Teachers and ragas vary, especially for komal Re and komal Ni. In pure tuning, chords built on Sa, m and P sound sweetest, while the chord R m D sounds rough, because no fixed tuning can make every chord pure.</p>
   </section>
   <section><h2>Tunes and recording</h2>
-    <p>Under Learn a tune, the next key turns yellow and waits for you. Chords never move the tune along. With Loop on, Hear it repeats until you stop it; switch Loop off while it plays and it finishes that round.</p>
+    <p>Under Learn a tune, the next key turns yellow and waits for you. Chords never move the tune along. Speed is in beats per minute (bpm): the slider moves by 5, the − and + buttons by 1, and each tune remembers its own. In scales a note is one beat; in bhajans a beat is two counts, as on the printed sheets. With Loop on, Hear it repeats until you stop it; switch Loop off while it plays and it finishes that round.</p>
     <p>Record keeps your latest take, chords included. Playback uses the reeds and sound you have chosen now, so you can hear one take in different ways.</p>
   </section>
   <section id="songs"><h2>Add your own songs</h2>
@@ -283,7 +286,7 @@ kbd{font:inherit;font-weight:700}
       <tr><th>R1 R2 G1 G2 M1 M2 D1 D2 N1 N2</th><td>The same notes as Sai Rhythms sheets print them: 1 is the lower form, 2 the higher.</td></tr>
       <tr><th>S' or S+</th><td>The higher octave.</td></tr><tr><th>,N or N-</th><td>The lower octave.</td></tr>
       <tr><th>P:2</th><td>Hold for two counts. A note on its own is one count. A dash after a space also adds a count: P - is the same as P:2.</td></tr></table>
-    <p>Sai Rhythms has <a href="https://sairhythms.sathyasai.org/song/tags/sheet-music">over a thousand bhajans with sheet music</a>. The sheets checked for this page allow non-commercial use for devotional singing, learning and teaching; the line is at the foot of each one. Copy the row of letters above the notes. If most notes are joined in pairs or fours, those are one count each; a separate filled note is then :2 and a hollow one :4.</p>
+    <p>Sai Rhythms has <a href="https://sairhythms.sathyasai.org/song/tags/sheet-music">over a thousand bhajans with sheet music</a>. The sheets checked for this page allow non-commercial use for devotional singing, learning and teaching; the line is at the foot of each one. Copy the row of letters above the notes. If most notes are joined in pairs or fours, those are one count each; a separate filled note is then :2 and a hollow one :4. Then set Speed to the number at the top of the sheet. New songs start at 90 bpm.</p>
     <p>Songs you add stay in this browser only. To move one to another device, press Edit this song, copy the text and paste it there.</p>
   </section>
   <section><h2>If something is wrong</h2>
@@ -541,11 +544,11 @@ const LESSONS=[
 ].map(([name,n])=>({name,notes:n.map(x=>Array.isArray(x)?x:[x,1])}));
 {const notes=[],words={};
  for(const [w,line] of NANDALALA){words[notes.length]=w;
-  for(const x of line.split(' ')){const [n,d=1]=x.split(':');notes.push([SARGAM.indexOf(n[0])+(n[1]?12:0),d*.8])}}
- LESSONS.push({name:'Nandalala (bhajan)',notes,words,credit:'Melody from <a href="https://sairhythms.sathyasai.org/song/nandalala-nandalala-daya-karo-bhagawan">Sai Rhythms</a> sheet music (Sai Samarpan, vol. 8), shared for non-commercial learning. For its raga, choose Mishra Shivranjani.'})}
+  for(const x of line.split(' ')){const [n,d=1]=x.split(':');notes.push([SARGAM.indexOf(n[0])+(n[1]?12:0),d/2])}}
+ LESSONS.push({name:'Nandalala (bhajan)',bpm:90,notes,words,credit:'Melody from <a href="https://sairhythms.sathyasai.org/song/nandalala-nandalala-daya-karo-bhagawan">Sai Rhythms</a> sheet music (Sai Samarpan, vol. 8), shared for non-commercial learning. For its raga, choose Mishra Shivranjani.'})}
 
 // ---------- saved settings (this browser only) ----------
-const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,loop:false,songs:[],take:[]};
+const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,loop:false,speeds:{},songs:[],take:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('harmonium')||'{}'))}catch{}
 S.dSa=S.dPa=false;                                   // never open with a drone sounding
 if(!SOUNDS[S.sound])S.sound='classic';
@@ -580,11 +583,12 @@ function readSong(text){
   }
   return{notes,words,bad};
 }
-const addOwn=o=>{const {notes,words}=readSong(o.text);if(notes.length)LESSONS[o.id]={name:safe(o.name),notes,words,own:true}};
+const addOwn=o=>{const {notes,words}=readSong(o.text);if(notes.length)LESSONS[o.id]={name:safe(o.name),bpm:90,notes:notes.map(([n,c])=>[n,c/2]),words,own:true}};
 S.songs=S.songs.filter(o=>o&&o.id>=OWN&&typeof o.name==='string'&&typeof o.text==='string');S.songs.forEach(addOwn);
 if(!LESSONS[S.lesson]&&!(scale&&S.lesson<0&&S.lesson>-6&&(S.lesson!==-4||scale.pakad)))S.lesson=scale?-1:0;
 if(!Array.isArray(S.take))S.take=[];
 if(!Array.isArray(S.songs))S.songs=[];
+if(!S.speeds||typeof S.speeds!=='object')S.speeds={};
 const save=()=>{try{localStorage.setItem('harmonium',JSON.stringify(S))}catch{}};
 
 // ---------- sound ----------
@@ -1006,7 +1010,7 @@ function drawTune(){
   const keep=S.names;if(keep==='n')S.names='s';
   const t=tune();
   $('tune').innerHTML=t.notes.map((n,i)=>(t.words?.[i]?`<li class="words">${t.words[i]}</li>`:'')+`<li>${noteName(saBase()+n[0])}</li>`).join('');
-  $('edit').hidden=!t.own;
+  $('edit').hidden=!t.own;paintSpeed();
   $('credit').hidden=!t.credit;$('credit').innerHTML=t.credit||'';
   S.names=keep;mark();
 }
@@ -1067,7 +1071,7 @@ $('add').onclick=()=>songForm(0);$('edit').onclick=()=>songForm(S.lesson);
 $('songcancel').onclick=()=>$('song').hidden=true;
 $('songdelete').onclick=()=>{
   if($('songdelete').textContent!=='Tap again to delete'){$('songdelete').textContent='Tap again to delete';return}
-  S.songs=S.songs.filter(o=>o.id!==editing);delete LESSONS[editing];S.lesson=0;lessonMenu();setLesson(0);$('song').hidden=true;
+  S.songs=S.songs.filter(o=>o.id!==editing);delete LESSONS[editing];delete S.speeds[editing];S.lesson=0;lessonMenu();setLesson(0);$('song').hidden=true;
 };
 $('song').onsubmit=e=>{
   e.preventDefault();
@@ -1093,28 +1097,47 @@ function stopPlay(){
 function run(events,which){                          // events: [ms, midi, 1|0]
   stopPlay();audio();playing=which;$(which).textContent='Stop';
   for(const [t,m,on] of events)timers.push(setTimeout(()=>on?press(m,'play'):release(m,'play'),t+60));
-  // A loop starts again right after the last note is let go, so it stays in time. Read at the end, so Loop can be switched off midway.
-  timers.push(setTimeout(()=>which==='hear'&&S.loop?hear():stopPlay(),(events.at(-1)?.[0]||0)+60));
-  awake();
+  timers.push(setTimeout(stopPlay,(events.at(-1)?.[0]||0)+200));
 }
 const paintLoop=()=>{for(const b of document.querySelectorAll('[data-loop]')){b.textContent='Loop: '+(S.loop?'on':'off');b.setAttribute('aria-pressed',!!S.loop)}};
 for(const b of document.querySelectorAll('[data-loop]'))b.onclick=()=>{S.loop=!S.loop;paintLoop();awake();save()};
 paintLoop();
 $('hear').onclick=()=>playing==='hear'?stopPlay():hear();
+// Speed is remembered for each tune, and once for all the parts of ragas. Songs count two notes to a beat, as their sheets do.
+const NORMAL=140,speedKey=()=>S.lesson<0?'raga':S.lesson;
+const normal=k=>LESSONS[k]?.bpm||NORMAL,bpm=(k=speedKey())=>Math.max(30,Math.min(240,+S.speeds[k]||normal(k)));
+function paintSpeed(){
+  for(const b of document.querySelectorAll('.speed')){
+    const k=b.dataset.speed==='raga'?'raga':speedKey(),v=bpm(k),n=normal(k);
+    b.querySelector('input').value=v;b.querySelector('output').textContent=`${v} bpm`+(v===n?'':`, normal is ${n}`);
+  }
+}
+for(const b of document.querySelectorAll('.speed')){
+  const set=v=>{const k=b.dataset.speed==='raga'?'raga':speedKey();S.speeds[k]=Math.max(30,Math.min(240,v));paintSpeed();save()};
+  const now=()=>bpm(b.dataset.speed==='raga'?'raga':speedKey());
+  b.addEventListener('input',e=>set(+e.target.value));b.addEventListener('change',e=>e.target.blur());
+  b.addEventListener('click',e=>{const by=e.target.closest('button')?.dataset.by;if(by)set(now()+ +by)});
+}
 function hear(){
-  let t=0;const ev=[];
-  tune().notes.forEach(([,b],i)=>{const d=b*430;ev.push([t,target(i),1],[t+d-55,target(i),0]);t+=d});
-  run(ev,'hear');
+  stopPlay();audio();playing='hear';$('hear').textContent='Stop';
   $('tune').classList.remove('rest');$('tune').classList.add('playing');
   const b=document.querySelector(`#phrases [data-hear="${S.lesson}"]`);if(b)b.textContent='Stop';
+  const {notes}=tune(),part=S.lesson;
   // Light each written note as it sounds, on both pages. The list scrolls along only while the person is looking at it.
   const seen=el=>{const r=el.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight};
-  const list=$('tune').querySelectorAll('li:not(.words)');
-  for(const marks of [list,document.querySelectorAll(`#phrases [data-part="${S.lesson}"] i`)])marks.forEach((el,i)=>{
-    timers.push(setTimeout(()=>{
-      el.classList.add('on');
-      if(marks===list){reveal(target(i));if(!seen(el)&&i&&seen(marks[i-1]))el.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})}
-    },ev[2*i][0]+60),setTimeout(()=>el.classList.remove('on'),ev[2*i+1][0]+60))});
+  const list=()=>$('tune').querySelectorAll('li:not(.words)'),marks=i=>[list()[i],document.querySelectorAll(`#phrases [data-part="${part}"] i`)[i]];
+  // Each note books the next, reading the speed and Loop afresh, so both can change midway. "due" keeps time from drifting.
+  let due=performance.now()+60;
+  const wait=(f,t)=>setTimeout(f,Math.max(0,t-performance.now()));
+  const sound=i=>{
+    if(performance.now()-due>300)due=performance.now();   // the page was asleep
+    const m=target(i),long=notes[i][1]*60000/bpm(),all=list(),li=all[i];
+    press(m,'play');for(const el of marks(i))el?.classList.add('on');
+    reveal(m);if(li&&i&&!seen(li)&&seen(all[i-1]))li.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'});
+    timers=[wait(()=>{release(m,'play');for(const el of marks(i))el?.classList.remove('on')},due+long-Math.min(55,long/4))];
+    due+=long;timers.push(wait(()=>i+1<notes.length?sound(i+1):S.loop?sound(0):stopPlay(),due));
+  };
+  timers=[wait(()=>sound(0),due)];awake();
 }
 $('play').onclick=()=>playing==='play'?stopPlay():run(S.take,'play');
 $('rec').onclick=()=>{
