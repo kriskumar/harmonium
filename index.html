@@ -4,15 +4,26 @@
 <meta charset="utf-8">
 <title>Harmonium</title>
 <meta name="claude:search" content="A playable Indian harmonium (reed organ, pump organ, baja) in the browser. Play it with touch, mouse or the computer keyboard, pump the bellows, choose one to four reed sets and a mellow, bright, nasal or old sound, pull stops and drones, transpose, choose an Indian raga (raag) and starting key to see its notes marked, play the chords that fit it, record, follow guided scales and tunes. A Help tab explains it all. A teak instrument with a red bellows and brass knobs on a marigold ground.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Harmonium">
+<meta name="theme-color" content="#f4ac1c" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#2b0d1c" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4ac1c,#2b0d1c);--ink:light-dark(#35101a,#ffe3b0);--field:light-dark(#fff3d6,#451a2e);--hot:light-dark(#b3123f,#ff6f91);--onhot:light-dark(#fff,#2b0d1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){           /* iPhones before iOS 17.5 */
+  :root{--bg:#f4ac1c;--ink:#35101a;--field:#fff3d6;--hot:#b3123f;--onhot:#fff}
+  @media(prefers-color-scheme:dark){:root{--bg:#2b0d1c;--ink:#ffe3b0;--field:#451a2e;--hot:#ff6f91;--onhot:#2b0d1c}}
+}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(display-mode:standalone){html{overscroll-behavior:none}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
-header,main{max-width:1240px;margin:auto;padding:0 16px}
-header{display:flex;flex-wrap:wrap;align-items:end;gap:8px 24px;padding-block:18px 10px}
+header,main{max-width:1240px;margin:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+header{display:flex;flex-wrap:wrap;align-items:end;gap:8px 24px;padding-block:max(18px,env(safe-area-inset-top,0px)) 10px}
 h1{font:400 clamp(32px,5vw,46px)/1.05 "Yatra One",Georgia,serif;margin:0}
 h2{font:400 24px/1.2 "Yatra One",Georgia,serif;margin:0 0 10px}
 p{margin:0}
@@ -20,7 +31,7 @@ p{margin:0}
 
 /* the instrument */
 #box{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;filter:drop-shadow(0 14px 0 #0003)}
-#bellows{position:relative;height:clamp(92px,17vw,150px);margin:0 3%;cursor:grab;touch-action:none}
+#bellows{position:relative;height:clamp(80px,min(17vw,19vh),150px);margin:0 3%;cursor:grab;touch-action:none}
 #bellows:active{cursor:grabbing}
 #folds{position:absolute;inset:14px 1.5% 0;transform-origin:bottom;background:repeating-linear-gradient(#d61f4b 0 9px,#a70f37 9px 15px,#6d0724 15px 18px,#f2c14e 18px 20px)}
 #folds::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0006,#0000 8%,#fff2 40%,#0000 70%,#0006)}
@@ -31,7 +42,7 @@ p{margin:0}
 #plate{flex:none;width:min(210px,44%);padding:6px 14px 10px;border-radius:6px;background:linear-gradient(160deg,#ffe7a0,#cf9427);color:#3a1408;font-weight:600;font-size:14px;box-shadow:0 2px 0 #0005}
 #air{height:10px;border-radius:5px;background:#3a1408;overflow:hidden}
 #air i{display:block;height:100%;background:#e8234f;transform-origin:left}
-#keys{position:relative;height:clamp(180px,27vw,270px);background:#2a0d06;border-inline:clamp(8px,1.6vw,18px) solid #7a3817;overflow:hidden;touch-action:none;box-shadow:inset 0 8px 0 #b3123f}
+#keys{position:relative;height:clamp(170px,min(27vw,34vh),270px);background:#2a0d06;border-inline:clamp(8px,1.6vw,18px) solid #7a3817;overflow:hidden;touch-action:none;box-shadow:inset 0 8px 0 #b3123f}
 #keys button{position:absolute;top:8px;border:0;padding:0 0 8px;font:600 15px/1.2 Mukta,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;cursor:pointer;touch-action:none}
 #keys .w{height:calc(100% - 12px);background:linear-gradient(#e7dcc2,#fffaf0 30%);color:#35101a;border-inline:1px solid #8d7858;border-radius:0 0 6px 6px;box-shadow:inset 0 -7px #d9c9a4}
 #keys .b{height:60%;z-index:2;background:linear-gradient(90deg,#000,#463b3c 25%,#211a1b 75%,#000);color:#fff;border-radius:0 0 5px 5px;box-shadow:inset 0 -9px #0d090a,2px 4px 3px #0006;font-size:13px;padding-bottom:13px}
@@ -88,6 +99,19 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 kbd{font:inherit;font-weight:700}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){#pads{gap:6px 4px;grid-template-columns:repeat(var(--p,7),minmax(0,1fr))}#pads button{font-size:14px;word-spacing:-1px;padding-inline:0}#stops{grid-template-columns:repeat(var(--p,4),minmax(0,1fr));row-gap:12px}#plate{width:56%}}
+/* phone on its side: selectors, bellows, keys and chords on one screen */
+@media(orientation:landscape) and (max-height:500px){
+  header{flex-wrap:nowrap;align-items:center;padding-block:8px 4px}
+  header>div:first-of-type,#lid{display:none}
+  nav{flex:none}nav a{padding:0 16px}
+  #choose{flex-wrap:nowrap}#choose label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  #bellows{height:44px}#keys{height:max(150px,50vh);border-top:4px solid #7a3817}
+  #pads{padding-block:8px;--p:var(--n)}#pads button{min-height:48px;gap:0}
+  #box{filter:none}
+}
+@media(orientation:landscape) and (max-height:350px){#bellows{height:28px}#keys{height:140px}header{padding-block:4px 2px}}
+/* key letters only matter when someone types */
+@media(hover:none) and (pointer:coarse){:root:not(.typing) :is(#keys small,#pads small:last-child){display:none}}
 </style>
 </head>
 <body>
@@ -159,6 +183,13 @@ kbd{font:inherit;font-weight:700}
   <section><h2>Start here</h2>
     <ol><li>Choose a raga at the top, and the key that Sa starts on.</li><li>Play the keys marked in gold. Red is Sa, your home note.</li><li>Follow the yellow key to walk up and down the raga, or press Hear it to listen first.</li><li>Pull out Chord mode when you want chords under the melody.</li></ol>
   </section>
+  <section><h2>Install it as an app</h2>
+    <p>First open <a href="https://kriskumar.github.io/harmonium/">kriskumar.github.io/harmonium</a> in your browser.</p>
+    <table><tr><th>iPhone, iPad</th><td>In Safari, tap Share, then Add to Home Screen.</td></tr>
+    <tr><th>Android</th><td>In Chrome, open the menu and choose Install app or Add to Home screen.</td></tr>
+    <tr><th>Windows, Mac, Linux</th><td>In Chrome or Edge, use the install button in the address bar. In Safari on a Mac, choose File, then Add to Dock.</td></tr></table>
+    <p>It opens in its own window and works without internet after the first visit. Turn a phone sideways for more keys. The installed app may keep its own settings and recording, separate from the browser’s.</p>
+  </section>
   <section><h2>Ways to play</h2>
     <table><tr><th>Touch</th><td>Press several keys at once, or slide across them. On a small screen, Lower keys and Higher keys move the keyboard.</td></tr>
     <tr><th>Mouse</th><td>Click and hold a key, or drag across keys.</td></tr>
@@ -192,7 +223,7 @@ kbd{font:inherit;font-weight:700}
     <p>Record keeps your latest take, chords included. Playback uses the reeds and sound you have chosen now, so you can hear one take in different ways.</p>
   </section>
   <section><h2>If something is wrong</h2>
-    <ul><li>No sound: check the volume, that a reed knob is pulled out, and that there is air in the bellows. On an iPhone, switch off silent mode.</li><li>A note is stuck: press Esc, or push the drone knobs in.</li><li>Some typed chords drop a note: many computer keyboards can only sense a few keys at once. Use the chord pads.</li></ul>
+    <ul><li>No sound: check the volume, that a reed knob is pulled out, and that there is air in the bellows. On an iPhone, tap the screen once, and switch off silent mode if it is still quiet.</li><li>A note is stuck: press Esc, or push the drone knobs in.</li><li>Some typed chords drop a note: many computer keyboards can only sense a few keys at once. Use the chord pads.</li></ul>
   </section>
   <section><h2>How the sound is made</h2>
     <p>There are no recordings. Your browser builds each reed from 32 overtones, then adds the wooden body, the room and the air pressure. Tuning is equal temperament with A at 440 Hz, so it won’t have the finer shrutis a singer uses.</p>
@@ -371,6 +402,7 @@ function voicing(){                                 // apply the chosen sound to
 }
 function audio(){
   if(!ctx){
+    try{navigator.audioSession.type='playback'}catch{}  // newer iPhones: sound even in silent mode
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC)return null;
     ctx=new AC({latencyHint:'interactive'});
@@ -451,7 +483,7 @@ function press(m,src){
   if(!set)sounding.set(m,set=new Set());
   if(set.has(src))return;
   const first=!set.size;set.add(src);
-  if(first){startVoice(m,m);keyEl[m].classList.add('on')}
+  if(first){startVoice(m,m);if(ctx&&ctx.state!=='running'&&src[0]==='p'&&src!=='play')missed=m;keyEl[m].classList.add('on')}
   if(mine(src)){
     if(recording&&[...set].filter(mine).length===1)recording.push([performance.now(),m,1]);
     if(!src.startsWith('chord'))follow(m);
@@ -536,14 +568,32 @@ addEventListener('keydown',e=>{
   if(e.code==='Space'){if(e.target.closest?.('button'))return;e.preventDefault();if(!e.repeat)stroke();return}
   const pad=S.chord?ROW.indexOf(e.code):-1,m=CODES[e.code];if(m==null&&pad<0)return;
   e.preventDefault();if(e.repeat||typed.has(e.code))return;
-  typed.add(e.code);
+  typed.add(e.code);document.documentElement.classList.add('typing');
   if(pad>=0)chordOn(pad,e.code);
   else if(!S.chord||!LOWER.has(e.code))press(m,e.code);
 });
 addEventListener('keyup',e=>{if(typed.delete(e.code)){release(CODES[e.code],e.code);chordOff(ROW.indexOf(e.code),e.code)}});
 addEventListener('blur',releaseAll);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAll()});
-for(const ev of ['pointerup','touchend','click'])addEventListener(ev,()=>{if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
+// iPhones allow sound only once a finger lifts, and stop it for calls. Any tap wakes it, and a first
+// note that was pressed too early to be heard is played then.
+let missed=null;
+const wake=()=>{
+  if(!audio()||ctx.state==='running'){missed=null;return}
+  ctx.resume().then(()=>{const m=missed;missed=null;if(m!=null&&!sounding.size){press(m,'taste');setTimeout(()=>release(m,'taste'),450)}}).catch(()=>{});
+};
+for(const ev of ['pointerup','touchend','click'])addEventListener(ev,wake);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
+// Keep the screen on while a drone sounds, so the phone doesn't sleep in the middle of a song.
+let lock=null;
+async function awake(){
+  const want=(S.dSa||S.dPa)&&!document.hidden;
+  try{
+    if(want&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);if(!(S.dSa||S.dPa))lock.release()}
+    else if(!want&&lock)await lock.release();
+  }catch{lock=null}
+}
+document.addEventListener('visibilitychange',awake);
 // After a mouse or touch click, hand the keyboard back to the instrument.
 addEventListener('click',e=>{if(e.detail)e.target.closest?.('button')?.blur()});
 function silence(){releaseAll();stopPlay();S.dSa=S.dPa=false;drones();paintStops()}
@@ -661,7 +711,8 @@ let low=false;
 
 // ---------- stops ----------
 $('stops').innerHTML=STOPS.map(([id,n])=>`<button id="${id}">${n}</button>`).join('');
-const paintStops=()=>{for(const [id] of STOPS)$(id).setAttribute('aria-pressed',!!S[id]);
+const paintStops=()=>{awake();
+  for(const [id] of STOPS)$(id).setAttribute('aria-pressed',!!S[id]);
   const n=STOPS.length-REEDS.length+S.reeds;          // knobs on this instrument
   for(const id of REEDS)$(id).hidden=!FITTED[S.reeds].includes(id);
   $('stops').style.setProperty('--n',n);$('stops').style.setProperty('--p',n%5?n%4&&!(n%3)?3:4:5);
@@ -798,6 +849,7 @@ function tab(){
   $('tabHelp').setAttribute('aria-current',help?'page':'false');$('tabPlay').setAttribute('aria-current',help?'false':'page');
   if(!help)layout();
 }
+if('serviceWorker' in navigator&&isSecureContext&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
 layout();names();paintStops();tab();requestAnimationFrame(frame);
 }

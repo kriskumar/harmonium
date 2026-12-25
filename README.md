@@ -1,7 +1,8 @@
 # Harmonium
 
-A harmonium you can play in the browser. It is a single file with no build step:
-open `index.html`.
+A harmonium you can play in the browser. There is no build step:
+open `index.html`. Served over HTTPS (such as GitHub Pages) it also installs as an app on
+iPhone, Android and desktop, and works offline; `sw.js`, `manifest.webmanifest` and `icons/` are for that.
 
 - **Keys:** touch, mouse, or typing. `Z`–`M` is the lower octave, `Q`–`]` the upper; sharps are on the row above each.
 - **Bellows:** automatic by default. Turn off "Auto bellows" and pump by dragging the red bellows or tapping `Space`.
