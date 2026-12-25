@@ -104,6 +104,8 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px;flex:1 1 130px}
 select,.btn{min-height:44px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:600 16px Mukta,system-ui,sans-serif;padding:0 14px;width:100%}
 .btn{width:auto;cursor:pointer;touch-action:manipulation}
 .btn:disabled{opacity:.5;cursor:default}
+.btn[data-loop][aria-pressed=true]{background:var(--ink);color:var(--field)}
+#about [data-loop]{margin-bottom:14px}
 .btn.go{background:var(--hot);color:var(--onhot)}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 #tune{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 0;padding:0;list-style:none}
@@ -156,6 +158,7 @@ kbd{font:inherit;font-weight:700}
       <label>Scale or tune<select id="lesson"></select></label>
       <button class="btn go" id="hear">Hear it</button>
       <button class="btn" id="restart">Start again</button>
+      <button class="btn" data-loop>Loop: off</button>
     </div>
     <ol id="tune"></ol>
     <p class="note" id="credit" hidden></p>
@@ -203,7 +206,7 @@ kbd{font:inherit;font-weight:700}
 </div>
 <div id="ragas" hidden>
   <p id="noraga">Choose a raga at the top to see its aaroha, avaroha, pakad and sapat taan, and to hear or learn each one.</p>
-  <section id="about" hidden><h2></h2><dl></dl><ul id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
+  <section id="about" hidden><h2></h2><dl></dl><button class="btn" data-loop>Loop: off</button><ul id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
 </div>
 <div id="guide" hidden>
   <section><h2>Start here</h2>
@@ -233,7 +236,7 @@ kbd{font:inherit;font-weight:700}
     <p>Thaats are the ten parent scales used to group Hindustani ragas. They are at the end of the raga menu.</p>
   </section>
   <section id="terms"><h2>The parts of a raga</h2>
-    <p>The Raga tab shows these for the raga you choose. Press Hear to listen, or Learn to follow the yellow keys on the Play tab. The examples are from Bhupali.</p>
+    <p>The Raga tab shows these for the raga you choose. Press Hear to listen, or Learn to follow the yellow keys on the Play tab. Turn on Loop and Hear repeats the part until you press Stop, so you can play or sing along. The examples are from Bhupali.</p>
     <table>
       <tr><th>Aaroha</th><td>The way up, from Sa to the high Sa. Some ragas skip notes here that they use on the way down.<br><b>S R G P D Ṡ</b></td></tr>
       <tr><th>Avaroha</th><td>The way down, from the high Sa back to Sa. It can use different notes from the aaroha, or turn back on itself.<br><b>Ṡ D P G R S</b></td></tr>
@@ -260,7 +263,7 @@ kbd{font:inherit;font-weight:700}
     <p>These are one common set of ratios. Teachers and ragas vary, especially for komal Re and komal Ni. In pure tuning, chords built on Sa, m and P sound sweetest, while the chord R m D sounds rough, because no fixed tuning can make every chord pure.</p>
   </section>
   <section><h2>Tunes and recording</h2>
-    <p>Under Learn a tune, the next key turns yellow and waits for you. Chords never move the tune along.</p>
+    <p>Under Learn a tune, the next key turns yellow and waits for you. Chords never move the tune along. With Loop on, Hear it repeats until you stop it; switch Loop off while it plays and it finishes that round.</p>
     <p>Record keeps your latest take, chords included. Playback uses the reeds and sound you have chosen now, so you can hear one take in different ways.</p>
   </section>
   <section><h2>If something is wrong</h2>
@@ -522,7 +525,7 @@ const LESSONS=[
  LESSONS.push({name:'Nandalala (bhajan)',notes,words,credit:'Melody from <a href="https://sairhythms.sathyasai.org/song/nandalala-nandalala-daya-karo-bhagawan">Sai Rhythms</a> sheet music (Sai Samarpan, vol. 8), shared for non-commercial learning. For its raga, choose Mishra Shivranjani.'})}
 
 // ---------- saved settings (this browser only) ----------
-const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,take:[]};
+const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,loop:false,take:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('harmonium')||'{}'))}catch{}
 S.dSa=S.dPa=false;                                   // never open with a drone sounding
 if(!SOUNDS[S.sound])S.sound='classic';
@@ -790,9 +793,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.
 // Keep the screen on while a drone sounds, so the phone doesn't sleep in the middle of a song.
 let lock=null;
 async function awake(){
-  const want=(S.dSa||S.dPa)&&!document.hidden;
+  const needed=()=>(S.dSa||S.dPa||S.loop&&playing==='hear')&&!document.hidden,want=needed();
   try{
-    if(want&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);if(!(S.dSa||S.dPa))lock.release()}
+    if(want&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);if(!needed())lock.release()}
     else if(!want&&lock)await lock.release();
   }catch{lock=null}
 }
@@ -1015,21 +1018,27 @@ function stopPlay(){
   for(const i of document.querySelectorAll('#phrases .on'))i.classList.remove('on');
   $('hear').textContent='Hear it';$('play').textContent='Play back';
   for(const b of document.querySelectorAll('#phrases [data-hear]'))b.textContent='Hear';
+  awake();
 }
 function run(events,which){                          // events: [ms, midi, 1|0]
   stopPlay();audio();playing=which;$(which).textContent='Stop';
   for(const [t,m,on] of events)timers.push(setTimeout(()=>on?press(m,'play'):release(m,'play'),t+60));
-  timers.push(setTimeout(stopPlay,(events.at(-1)?.[0]||0)+200));
+  // A loop starts again right after the last note is let go, so it stays in time. Read at the end, so Loop can be switched off midway.
+  timers.push(setTimeout(()=>which==='hear'&&S.loop?hear():stopPlay(),(events.at(-1)?.[0]||0)+60));
+  awake();
 }
-$('hear').onclick=()=>{
-  if(playing==='hear')return stopPlay();
+const paintLoop=()=>{for(const b of document.querySelectorAll('[data-loop]')){b.textContent='Loop: '+(S.loop?'on':'off');b.setAttribute('aria-pressed',!!S.loop)}};
+for(const b of document.querySelectorAll('[data-loop]'))b.onclick=()=>{S.loop=!S.loop;paintLoop();awake();save()};
+paintLoop();
+$('hear').onclick=()=>playing==='hear'?stopPlay():hear();
+function hear(){
   let t=0;const ev=[];
   tune().notes.forEach(([,b],i)=>{const d=b*430;ev.push([t,target(i),1],[t+d-55,target(i),0]);t+=d});
   run(ev,'hear');
   const b=document.querySelector(`#phrases [data-hear="${S.lesson}"]`),marks=document.querySelectorAll(`#phrases [data-part="${S.lesson}"] i`);
   if(!b)return;b.textContent='Stop';
   marks.forEach((el,i)=>{timers.push(setTimeout(()=>el.classList.add('on'),ev[2*i][0]+60),setTimeout(()=>el.classList.remove('on'),ev[2*i+1][0]+60))});
-};
+}
 $('play').onclick=()=>playing==='play'?stopPlay():run(S.take,'play');
 $('rec').onclick=()=>{
   if(!recording){stopPlay();recording=[];$('rec').textContent='Stop';$('play').disabled=true}
