@@ -161,30 +161,82 @@ const THAATS={Bilawal:[0,2,4,5,7,9,11],Khamaj:[0,2,4,5,7,9,10],Kafi:[0,2,3,5,7,9
 // Hindustani ragas: going up, coming down, vadi and samvadi (the two leading notes).
 // ",N" is the octave below and "S'" the octave above.
 const RAGAS=Object.fromEntries(`
+Abhogi|S R g m D S'|S' D m g R S|m S
+Adana|S R m P d n S'|S' d n P m P g m R S|S P
 Ahir Bhairav|S r G m P D n S'|S' n D P m G r S|m S
+Alhaiya Bilawal|S R G P D N S'|S' N D n D P m G R S|D G
 Asavari|S R m P d S'|S' n d P m g R S|d g
 Bageshri|S g m D n S'|S' n D m P D m g R S|m S
+Bahar|S m P g m n D N S'|S' n P m P g m R S|m S
+Bairagi|S r m P n S'|S' n P m r S|m S
+Basant|S G M d N S'|S' N d P M G M G r S|S P
+Basant Mukhari|S r G m P d n S'|S' n d P m G r S|d r
 Bhairav|S r G m P d N S'|S' N d P m G r S|d r
 Bhairavi|S r g m P d n S'|S' n d P m g r S|m S
 Bhimpalasi|,n S g m P n S'|S' n D P m g R S|m S
 Bhupali|S R G P D S'|S' D P G R S|G D
+Bhupeshwari|S R G P d S'|S' d P G R S|
+Bibhas|S r G P d S'|S' d P G r S|d r
 Bihag|,N S G m P N S'|S' N D P M P G m G R S|G N
+Bilaskhani Todi|S r g P d S'|S' n d m g r S|d g
 Brindavani Sarang|,N S R m P N S'|S' n P m R S|R P
+Chandrakauns|S g m d N S'|S' N d m g S|m S
 Charukeshi|S R G m P d n S'|S' n d P m G R S|
+Chhayanat|S R G m P D N S'|S' N D P M P D P G m R S|P R
 Darbari Kanada|S R g m P d n S'|S' d n P m P g m R S|R P
 Desh|S R m P N S'|S' n D P m G R G S|R P
+Deshkar|S R G P D S'|S' D P G P D P G R S|D G
+Desi|S R m P n S'|S' n d P m g R S|P R
+Dhani|S g m P n S'|S' n P m g S|g n
 Durga|S R m P D S'|S' D P m R S|m S
+Gorakh Kalyan|S R m D n D S'|S' n D m R S|m S
+Gujari Todi|S r g M d N S'|S' N d M g r S|d r
+Gunkali|S r m P d S'|S' d P m r S|d r
+Hamir|S R S G m D N S'|S' N D P M P D P G m R S|D G
 Hamsadhwani|S R G P N S'|S' N P G R S|S P
+Hemant|S G m D N S'|S' N D P m G R S|m S
+Hindol|S G M D N D S'|S' N D M G S|D G
+Jaijaiwanti|S R G m P N S'|S' n D P m G R g R S|R P
+Jansammohini|S G P D n S'|S' n D P G R S|
 Jaunpuri|S R m P d n S'|S' n d P m g R S|d g
+Jhinjhoti|S R m G m P D n S'|S' n D P m G R S|G n
+Jog|S G m P n S'|S' n P m G m g S|P S
+Jogiya|S r m P d S'|S' N d P d m r S|m S
 Kafi|S R g m P D n S'|S' n D P m g R S|P S
+Kalavati|S G P D n S'|S' n D P G S|P S
+Kamod|S m R P M P D N S'|S' N D P M P G m P G m R S|P R
+Kaunsi Kanada|S g m d n S'|S' n d P m g m R S|m S
+Kedar|S m G P M P D N S'|S' N D P M P D P m R S|m S
 Khamaj|S G m P D N S'|S' n D P m G R S|G N
 Kirwani|S R g m P d N S'|S' N d P m g R S|
+Lalit|,N r G m M m G M d N S'|S' N d M d M m G r S|m S
+Madhmad Sarang|S R m P n S'|S' n P m R S|R P
+Madhuvanti|,N S g M P N S'|S' N D P M g R S|P S
 Malkauns|S g m d n S'|S' n d m g S|m S
+Maru Bihag|,N S m G M P N S'|S' N D P M G R S|G N
 Marwa|S r G M D N D S'|S' N D M G r S|r D
+Megh|S R m P n S'|S' n P m R S|S P
+Miyan ki Malhar|S R m R P n D N S'|S' n P m P g m R S|m S
 Multani|,N S g M P N S'|S' N d P M g r S|P S
+Nat Bhairav|S R G m P d N S'|S' N d P m G R S|m S
+Pahadi|S R G P D S'|S' N D P G m G R S|
+Patdeep|,N S g m P N S'|S' N D P m g R S|P S
+Pilu|,N S G m P N S'|S' n D P d P m g R S|g N
+Poorvi|,N r G M d N S'|S' N d P M G m G r S|G N
+Puriya|,N r G M D N S'|S' N D M G r S|G N
 Puriya Dhanashree|,N r G M P d N S'|S' N d P M G r S|P r
+Rageshri|S G m D n S'|S' n D m G R S|m S
+Ramkali|S r G m P d N S'|S' N d P M P d n d P m G r S|P S
+Saraswati|S R M P D n S'|S' n D P M R S|
 Shivranjani|S R g P D S'|S' D P g R S|P S
+Shree|S r M P N S'|S' N d P M G r S|r P
+Shuddh Sarang|,N S R m P M P N S'|S' N D P M P m R S|R P
+Shuddha Kalyan|S R G P D S'|S' N D P M G R S|G D
+Sohini|S G M D N S'|S' N D M G r S|D G
+Tilak Kamod|,P ,N S R G S R m P N S'|S' P D m G R G S|R P
+Tilang|S G m P N S'|S' n P m G S|G N
 Todi|S r g M d N S'|S' N d P M g r S|d g
+Vachaspati|S R G M P D n S'|S' n D P M G R S|
 Yaman|,N R G M D N S'|S' N D P M G R S|G N`.trim().split('\n').map(l=>{
   const [name,up,down,lead]=l.split('|');
   const read=t=>t.split(' ').map(x=>SARGAM.indexOf(x.replace(/[,']/,''))+(x[0]===','?-12:x[1]==="'"?12:0));
@@ -477,7 +529,8 @@ function paintPads(){[...$('pads').children].forEach((b,i)=>b.classList.toggle('
 function drawPads(){
   $('pads').hidden=!S.chord;
   const list=chordList();
-  $('pads').style.setProperty('--n',list.length);$('pads').style.setProperty('--p',list.length>7?Math.ceil(list.length/2):list.length);
+  const n=list.length,cols=(most,per)=>n>most?Math.ceil(n/Math.ceil(n/per)):n;   // big sets wrap into even rows
+  $('pads').style.setProperty('--n',cols(10,10));$('pads').style.setProperty('--p',cols(7,5));
   $('pads').innerHTML=list.map((n,i)=>{
     const q=QUALITY[n.slice(1).map(x=>x-n[0])],low=n.map(x=>(x+S.sa)%12);
     const label=n.map((x,k)=>S.names==='w'?WEST[low[k]]:SARGAM[x%12]).join(' ');
