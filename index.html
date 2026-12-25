@@ -88,6 +88,14 @@ p{margin:0}
 nav{flex:1 0 100%;display:flex;gap:6px}
 nav a{min-height:44px;display:grid;place-items:center;padding:0 22px;border-radius:8px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--field)}
 nav a[aria-current=page]{background:var(--hot);color:var(--onhot)}
+nav a.live::after{content:"";width:8px;height:8px;border-radius:50%;background:#e8234f;box-shadow:0 0 0 2px #fff}nav a.live{grid-auto-flow:column;gap:7px}
+@media(max-width:560px){nav a{padding:0 15px}}
+#taals{padding:14px 0 48px}#taals .row{max-width:460px}.loud{max-width:460px;margin-top:10px}
+#beats{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px 28px;max-width:900px}
+#beats.pairs{grid-template-columns:1fr 1fr;gap:16px;max-width:560px}#beats b{display:block;font-size:15px;margin-bottom:5px}
+#beats div{display:grid;grid-template-columns:repeat(var(--v),minmax(0,1fr));gap:6px}
+#beats i{font-style:normal;font-weight:700;font-size:20px;line-height:1.2;min-height:62px;display:grid;align-content:center;justify-items:center;border-radius:8px;background:var(--field);color:var(--ink)}
+#beats i.long{font-size:15px}#beats small{font-size:13px;font-weight:500}#beats i.on{background:#e8234f;color:#fff}
 #guide{columns:2 340px;column-gap:48px;padding:14px 0 48px}
 #guide section{break-inside:avoid;padding-bottom:28px}
 #guide p,#guide li{max-width:66ch}#guide p+p,#guide table+p,#guide ul+p{margin-top:10px}
@@ -104,8 +112,8 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px;flex:1 1 130px}
 select,.btn{min-height:44px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:600 16px Mukta,system-ui,sans-serif;padding:0 14px;width:100%}
 .btn{width:auto;cursor:pointer;touch-action:manipulation}
 .btn:disabled{opacity:.5;cursor:default}
-.btn[data-loop][aria-pressed=true]{background:var(--ink);color:var(--field)}
-#about [data-loop]{margin:10px 0 14px}
+.btn:is([data-loop],[data-tabla])[aria-pressed=true]{background:var(--ink);color:var(--field)}
+#about .row{margin:10px 0 14px}
 .speed{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;max-width:460px;margin-top:10px;font-weight:600}
 .speed .btn{min-width:44px;padding:0;font-size:22px}.speed output{grid-column:3/-1}
 .btn.go{background:var(--hot);color:var(--onhot)}
@@ -140,7 +148,7 @@ kbd{font:inherit;font-weight:700}
 </head>
 <body>
 <header>
-  <nav aria-label="Pages"><a href="#play" id="tabPlay">Play</a><a href="#raga" id="tabRaga">Raga</a><a href="#help" id="tabHelp">Help</a></nav>
+  <nav aria-label="Pages"><a href="#play" id="tabPlay">Play</a><a href="#raga" id="tabRaga">Raga</a><a href="#tabla" id="tabTabla">Tabla</a><a href="#help" id="tabHelp">Help</a></nav>
   <div style="flex:1 1 300px"><h1>Harmonium</h1><p>Choose a raga and play the marked keys, by touch, mouse or typing.</p></div>
   <div class="row" id="choose" style="flex:1 1 330px"><label style="flex:2 1 170px">Raga<select id="raga"></select></label><label>Sa starts on<select id="sa"></select></label></div>
 </header>
@@ -163,7 +171,7 @@ kbd{font:inherit;font-weight:700}
       <label>Scale or tune<select id="lesson"></select></label>
       <button class="btn go" id="hear">Hear it</button>
       <button class="btn" id="restart">Start again</button>
-      <button class="btn" data-loop>Loop: off</button>
+      <button class="btn" data-loop>Loop: off</button><button class="btn" data-tabla>Tabla: off</button>
     </div>
     <div class="speed" data-speed="tune"><span>Speed</span><button class="btn" type="button" data-by="-1" aria-label="Slower">−</button><input type="range" min="30" max="240" step="5" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="1" aria-label="Faster">+</button><output></output></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="add">Add a song</button><button class="btn" id="edit" hidden>Edit this song</button></div>
@@ -220,8 +228,16 @@ kbd{font:inherit;font-weight:700}
 </div>
 <div id="ragas" hidden>
   <p id="noraga">Choose a raga at the top to see its aaroha, avaroha, pakad and sapat taan, and to hear or learn each one.</p>
-  <section id="about" hidden><h2></h2><dl></dl><div class="speed" data-speed="raga"><span>Speed</span><button class="btn" type="button" data-by="-1" aria-label="Slower">−</button><input type="range" min="30" max="240" step="5" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="1" aria-label="Faster">+</button><output></output></div><button class="btn" data-loop>Loop: off</button><ul id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
+  <section id="about" hidden><h2></h2><dl></dl><div class="speed" data-speed="raga"><span>Speed</span><button class="btn" type="button" data-by="-1" aria-label="Slower">−</button><input type="range" min="30" max="240" step="5" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="1" aria-label="Faster">+</button><output></output></div><div class="row"><button class="btn" data-loop>Loop: off</button><button class="btn" data-tabla>Tabla: off</button></div><ul id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
 </div>
+<section id="taals" hidden>
+  <h2>Tabla</h2>
+  <div class="row"><label>Taal (beat)<select id="taal"></select></label><button class="btn go" id="tabla">Start tabla</button></div>
+  <div class="speed" data-speed="taal"><span>Speed</span><button class="btn" type="button" data-by="-1" aria-label="Slower">−</button><input type="range" min="30" max="480" step="5" aria-label="Tabla speed in beats per minute"><button class="btn" type="button" data-by="1" aria-label="Faster">+</button><output></output></div>
+  <label class="loud">Tabla volume<input type="range" id="tvol" min="0" max="100"></label>
+  <ol id="beats"></ol>
+  <p class="note">The tabla keeps playing while you use the other tabs. It is tuned to your Sa. Press Hear on a tune and the two start together, at the tune’s speed.</p>
+</section>
 <div id="guide" hidden>
   <section><h2>Start here</h2>
     <ol><li>Choose a raga at the top, and the key that Sa starts on.</li><li>Play the keys marked in gold. Red is Sa, your home note.</li><li>Follow the yellow key to walk up and down the raga, or press Hear it to listen first.</li><li>Pull out Chord mode when you want chords under the melody.</li></ol>
@@ -279,6 +295,12 @@ kbd{font:inherit;font-weight:700}
   <section><h2>Tunes and recording</h2>
     <p>Under Learn a tune, the next key turns yellow and waits for you. Chords never move the tune along. Speed is in beats per minute (bpm): the slider moves by 5, the − and + buttons by 1, and each tune remembers its own. In scales a note is one beat; in bhajans a beat is two counts, as on the printed sheets. With Loop on, Hear it repeats until you stop it; switch Loop off while it plays and it finishes that round.</p>
     <p>Record keeps your latest take, chords included. Playback uses the reeds and sound you have chosen now, so you can hear one take in different ways.</p>
+  </section>
+  <section id="taal-help"><h2>Tabla</h2>
+    <p>On the Tabla tab, choose a taal and press Start tabla. Each beat lights up as it plays. The tabla carries on in every tab, so you can play the harmonium over it; the Tabla buttons on the Play and Raga tabs switch it on and off, and a red dot marks the tab while it plays. Esc stops everything.</p>
+    <table><tr><th>Taal</th><td>A repeating cycle of beats.</td></tr><tr><th>Theka</th><td>The basic pattern of strokes that marks out a taal.</td></tr><tr><th>Sam</th><td>Beat 1, where the tune and tabla meet.</td></tr><tr><th>Clap and wave</th><td>How singers count by hand. X is the clap on sam, 2, 3 and 4 are the other claps, and 0 is the wave (khali), a lighter section. Rupak is unusual: its sam is a wave.</td></tr></table>
+    <p>With the tabla on, Hear starts a tune and the taal together at the tune’s speed, and changing one speed changes both. When a tune loops it waits for the cycle to come round. One tabla beat is one note of a scale, or one count of a bhajan, so a bhajan at 90 bpm sets the tabla to 180. Nandalala has 8 counts to a bar, so try Keherwa or Bhajani with it.</p>
+    <p>Good starting points: Keherwa and Bhajani for bhajans, Dadra for light songs in threes, Teental and Ektal for classical pieces. Teachers differ on the exact strokes, above all in Bhajani and Addha, so treat these as common versions. The strokes are built by your browser, not recorded, and they are not part of your own recordings.</p>
   </section>
   <section id="songs"><h2>Add your own songs</h2>
     <p>Under Learn a tune, press Add a song. Give it a name, then type a line of words and its notes on the line below. Words are optional. Save it, and you can hear it, loop it and follow the yellow keys, starting from any Sa.</p>
@@ -504,8 +526,21 @@ function sapat({up,down}){
 }
 // Every raga's set of notes was compared with a source. For these, the phrases and leading notes were not.
 const NOTESONLY=new Set(['Abhogi','Ahir Bhairav','Bageshri','Bilaskhani Todi','Charukeshi','Darbari Kanada','Gunkali','Kalavati','Khamaj','Kirwani','Lalit','Maru Bihag','Marwa','Miyan ki Malhar','Multani','Puriya','Puriya Dhanashree','Rageshri','Shree','Sohini','Tilang']);
+// Taals: normal speed; marks and sizes of the sections (a number is a clap, 0 the wave); the theka, beat by beat.
+// "Na.Dhin" shares one beat and "-" is a rest. Spellings and small details differ between teachers.
+const TAALS=Object.fromEntries(`Keherwa|160|X4 04|Dha Ge Na Ti Na Ke Dhi Na
+Bhajani|140|X4 04|Dhin Dhin.Na -.Ke Tin Tin Tin.Na -.Ke Dhin
+Dadra|150|X3 03|Dha Dhin Na Dha Tu Na
+Rupak|110|03 12 22|Tin Tin Na Dhin Na Dhin Na
+Jhaptal|110|X2 23 02 33|Dhi Na Dhi Dhi Na Ti Na Dhi Dhi Na
+Ektal|140|X2 02 22 02 32 42|Dhin Dhin Dha.Ge Ti.Ra.Ki.Ta Tu Na Kat Ta Dha.Ge Ti.Ra.Ki.Ta Dhin Na
+Deepchandi|160|X3 24 03 34|Dha Dhin - Dha Dha Tin - Ta Tin - Dha Dha Dhin -
+Addha|180|X4 24 04 34|Dha Dhin - Dha Dha Dhin - Dha Dha Tin - Ta Ta Dhin - Dha
+Teental|180|X4 24 04 34|Dha Dhin Dhin Dha Dha Dhin Dhin Dha Dha Tin Tin Ta Ta Dhin Dhin Dha`.split('\n').map(l=>{
+  const [name,bpm,parts,theka]=l.split('|');let at=0;
+  return [name,{bpm:+bpm,beats:theka.split(' ').map(x=>x.split('.')),groups:parts.split(' ').map(([mark,size])=>{const g={mark,size:+size,at};at+=g.size;return g})}]}));
 const SOURCES=[['Ragajunglism: Hindustani raga index','https://ragajunglism.org/raga_index/'],['Wikipedia: list of Hindustani ragas','https://en.wikipedia.org/wiki/List_of_ragas_in_Hindustani_classical_music'],
- ['Tanarang','https://tanarang.com/'],['Artium Academy: ragas','https://artiumacademy.com/music-theory/hindustani-classical/ragas'],['Darbar','https://darbar.org/'],['Swarganga','https://www.swarganga.org/'],['Sangtar','https://www.sangtar.com/'],
+ ['Tanarang','https://tanarang.com/'],['Wikipedia: Teental','https://en.wikipedia.org/wiki/Teental'],['Wikipedia: Jhaptal','https://en.wikipedia.org/wiki/Jhaptal'],['Wikipedia: Ektal','https://en.wikipedia.org/wiki/Ektal'],['Wikipedia: Rupak Tala','https://en.wikipedia.org/wiki/Rupak_Tala'],['Wikipedia: Dadra','https://en.wikipedia.org/wiki/Dadra'],['Wikipedia: Kaharwa (Keherwa)','https://en.wikipedia.org/wiki/Kaharwa'],['University of Washington: thekas (Bhajani, Deepchandi)','https://sites.math.washington.edu/~gangolli/Music428Thekas.html'],['Sahapedia: tala in semi-classical music (Addha)','https://www.sahapedia.org/sites/default/files/The%20Concept%20of%20Tala%20in%20Semi-Classical%20Music.pdf'],['Artium Academy: ragas','https://artiumacademy.com/music-theory/hindustani-classical/ragas'],['Darbar','https://darbar.org/'],['Swarganga','https://www.swarganga.org/'],['Sangtar','https://www.sangtar.com/'],
  ['Meet Kalakar','https://meetkalakar.com/'],['Sharda','https://www.sharda.org/vocal/raga-jayjayvanti-intro'],['NIOS Hindustani music practical book','https://www.nios.ac.in/media/documents/Hindustani_Music_242/hindustanimusicpracticalbook2/ch_HMB2-1.pdf'],['Indian Classical Music','https://www.indianclassicalmusic.com/'],['Shankar Mahadevan Academy','https://shankarmahadevanacademy.com/'],['Bharatpedia: Bhoopeshwari','https://en.bharatpedia.org/wiki/Bhoopeshwari'],
  ['Swarajya: ragas of the Bhairav thaat','https://swarajyamag.com/amp/story/culture%2Fthe-bhairav-thaat-unexplored-ragas-associated-with-raga-bhairav']];
 // Western names by intervals above the root; chords with no common name show their notes only.
@@ -545,10 +580,10 @@ const LESSONS=[
 {const notes=[],words={};
  for(const [w,line] of NANDALALA){words[notes.length]=w;
   for(const x of line.split(' ')){const [n,d=1]=x.split(':');notes.push([SARGAM.indexOf(n[0])+(n[1]?12:0),d/2])}}
- LESSONS.push({name:'Nandalala (bhajan)',bpm:90,notes,words,credit:'Melody from <a href="https://sairhythms.sathyasai.org/song/nandalala-nandalala-daya-karo-bhagawan">Sai Rhythms</a> sheet music (Sai Samarpan, vol. 8), shared for non-commercial learning. For its raga, choose Mishra Shivranjani.'})}
+ LESSONS.push({name:'Nandalala (bhajan)',bpm:90,pickup:2,notes,words,credit:'Melody from <a href="https://sairhythms.sathyasai.org/song/nandalala-nandalala-daya-karo-bhagawan">Sai Rhythms</a> sheet music (Sai Samarpan, vol. 8), shared for non-commercial learning. For its raga, choose Mishra Shivranjani.'})}
 
 // ---------- saved settings (this browser only) ----------
-const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,loop:false,speeds:{},songs:[],take:[]};
+const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,loop:false,taal:'Keherwa',beats:{},tvol:70,speeds:{},songs:[],take:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('harmonium')||'{}'))}catch{}
 S.dSa=S.dPa=false;                                   // never open with a drone sounding
 if(!SOUNDS[S.sound])S.sound='classic';
@@ -589,6 +624,7 @@ if(!LESSONS[S.lesson]&&!(scale&&S.lesson<0&&S.lesson>-6&&(S.lesson!==-4||scale.p
 if(!Array.isArray(S.take))S.take=[];
 if(!Array.isArray(S.songs))S.songs=[];
 if(!S.speeds||typeof S.speeds!=='object')S.speeds={};
+if(!S.beats||typeof S.beats!=='object')S.beats={};
 const save=()=>{try{localStorage.setItem('harmonium',JSON.stringify(S))}catch{}};
 
 // ---------- sound ----------
@@ -646,7 +682,7 @@ function audio(){
     const leak=ctx.createBufferSource(),band=ctx.createBiquadFilter();leak.buffer=noise;leak.loop=true;
     band.type='bandpass';band.frequency.value=1900;band.Q.value=.45;
     hiss=ctx.createGain();hiss.gain.value=0;leak.connect(band).connect(hiss).connect(box[0]);leak.start();
-    tremGain.connect(comp);tremGain.connect(room).connect(wet).connect(comp);
+    roomIn=room;tremGain.connect(comp);tremGain.connect(room).connect(wet).connect(comp);
     // Soft ceiling, so big chords with every stop out never clip. Input is scaled to -4..4.
     const pre=ctx.createGain(),cap=ctx.createWaveShaper();pre.gain.value=.25;
     cap.curve=Float32Array.from({length:4097},(_,i)=>.95*Math.tanh((i/2048-1)*4));
@@ -656,7 +692,7 @@ function audio(){
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
   return ctx;
 }
-let lfoDepth;
+let lfoDepth,roomIn;
 const applyTrem=()=>{if(ctx)lfoDepth.gain.setTargetAtTime(S.trem?.28:0,ctx.currentTime,.05)};
 
 // Pure tuning: each swara as a simple ratio to Sa. Sa itself keeps its usual pitch.
@@ -840,7 +876,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.
 // Keep the screen on while a drone sounds, so the phone doesn't sleep in the middle of a song.
 let lock=null;
 async function awake(){
-  const needed=()=>(S.dSa||S.dPa||S.loop&&playing==='hear')&&!document.hidden,want=needed();
+  const needed=()=>(S.dSa||S.dPa||tabla||S.loop&&playing==='hear')&&!document.hidden,want=needed();
   try{
     if(want&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);if(!needed())lock.release()}
     else if(!want&&lock)await lock.release();
@@ -849,7 +885,7 @@ async function awake(){
 document.addEventListener('visibilitychange',awake);
 // After a mouse or touch click, hand the keyboard back to the instrument.
 addEventListener('click',e=>{if(e.detail)e.target.closest?.('button')?.blur()});
-function silence(){releaseAll();stopPlay();S.dSa=S.dPa=false;drones();paintStops()}
+function silence(){releaseAll();stopPlay();stopTabla();S.dSa=S.dPa=false;drones();paintStops()}
 
 // ---------- chords ----------
 const chords=new Map();                              // pad -> {notes, by: Set of fingers or keys}
@@ -1106,39 +1142,155 @@ $('hear').onclick=()=>playing==='hear'?stopPlay():hear();
 // Speed is remembered for each tune, and once for all the parts of ragas. Songs count two notes to a beat, as their sheets do.
 const NORMAL=140,speedKey=()=>S.lesson<0?'raga':S.lesson;
 const normal=k=>LESSONS[k]?.bpm||NORMAL,bpm=(k=speedKey())=>Math.max(30,Math.min(240,+S.speeds[k]||normal(k)));
+// The speed the shared clock runs at, in counts a minute: a bhajan has two counts to a beat, everything else one.
+const counts=()=>{const t=tune();return t.words||t.own?2:1};
+const taalBpm=()=>Math.max(30,Math.min(480,+S.beats[S.taal]||TAALS[S.taal].bpm));
+const DIAL={
+  tune:{get:()=>bpm(),normal:()=>normal(speedKey()),set:v=>S.speeds[speedKey()]=v,max:240},
+  raga:{get:()=>bpm('raga'),normal:()=>NORMAL,set:v=>S.speeds.raga=v,max:240},
+  // While a tune plays, the tabla's speed is the tune's.
+  taal:{get:taalBpm,normal:()=>TAALS[S.taal].bpm,set:v=>{if(playing==='hear')S.speeds[speedKey()]=Math.max(30,Math.min(240,v/counts()));else S.beats[S.taal]=v},max:480}};
 function paintSpeed(){
   for(const b of document.querySelectorAll('.speed')){
-    const k=b.dataset.speed==='raga'?'raga':speedKey(),v=bpm(k),n=normal(k);
-    b.querySelector('input').value=v;b.querySelector('output').textContent=`${v} bpm`+(v===n?'':`, normal is ${n}`);
+    const d=DIAL[b.dataset.speed],v=d.get(),n=d.normal();
+    b.querySelector('input').value=v;b.querySelector('output').textContent=`${Math.round(v)} bpm`+(v===n?'':`, normal is ${n}`);
   }
 }
 for(const b of document.querySelectorAll('.speed')){
-  const set=v=>{const k=b.dataset.speed==='raga'?'raga':speedKey();S.speeds[k]=Math.max(30,Math.min(240,v));paintSpeed();save()};
-  const now=()=>bpm(b.dataset.speed==='raga'?'raga':speedKey());
+  const d=DIAL[b.dataset.speed],set=v=>{d.set(Math.max(30,Math.min(d.max,v)));retime();paintSpeed();save()};
   b.addEventListener('input',e=>set(+e.target.value));b.addEventListener('change',e=>e.target.blur());
-  b.addEventListener('click',e=>{const by=e.target.closest('button')?.dataset.by;if(by)set(now()+ +by)});
+  b.addEventListener('click',e=>{const by=e.target.closest('button')?.dataset.by;if(by)set(d.get()+ +by*(b.dataset.speed==='taal'&&playing==='hear'?counts():1))});
+}
+// ---------- one clock for tunes and tabla ----------
+// Places are counts from the start; the current stretch says when each falls, and a change of speed begins a new stretch.
+let stretch=null,ahead=0,seenAt=0;
+function clock(){                                    // ctx.currentTime moves in steps; this fills in between them
+  const p=performance.now()/1000,c=ctx.currentTime;ahead-=(p-seenAt)*2e-4;seenAt=p;
+  if(c>p+ahead||p+ahead-c>.08)ahead=c-p;
+  return p+ahead;
+}
+const timeOf=(n,z=stretch)=>n<z.n&&z.old?timeOf(n,z.old):z.t+(n-z.n)*60/z.rate;
+const placeAt=(t,z=stretch)=>t<z.t&&z.old?placeAt(t,z.old):z.n+(t-z.t)*z.rate/60;
+function begin(n,rate,wait){stretch={n,t:clock()+wait,rate}}
+function retime(){
+  if(playing==='hear'&&tabla)S.beats[S.taal]=bpm()*counts();
+  if(!stretch||!tabla&&playing!=='hear')return;
+  const rate=playing==='hear'?bpm()*counts():taalBpm();if(rate===stretch.rate)return;
+  const n=Math.max(placeAt(clock()),tabla?tabla.next:-1e9);   // strokes already booked keep their time
+  stretch={n,t:timeOf(n),rate,old:{...stretch,old:null}};
 }
 function hear(){
-  stopPlay();audio();playing='hear';$('hear').textContent='Stop';
+  stopPlay();if(!audio())return;playing='hear';$('hear').textContent='Stop';
   $('tune').classList.remove('rest');$('tune').classList.add('playing');
   const b=document.querySelector(`#phrases [data-hear="${S.lesson}"]`);if(b)b.textContent='Stop';
-  const {notes}=tune(),part=S.lesson;
+  const {notes,pickup=0}=tune(),part=S.lesson,per=counts();
   // Light each written note as it sounds, on both pages. The list scrolls along only while the person is looking at it.
   const seen=el=>{const r=el.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight};
   const list=()=>$('tune').querySelectorAll('li:not(.words)'),marks=i=>[list()[i],document.querySelectorAll(`#phrases [data-part="${part}"] i`)[i]];
-  // Each note books the next, reading the speed and Loop afresh, so both can change midway. "due" keeps time from drifting.
-  let due=performance.now()+60;
-  const wait=(f,t)=>setTimeout(f,Math.max(0,t-performance.now()));
+  // Look at the clock again every few ms, so a change of speed counts at once.
+  const at=(slot,n,early,f)=>{const go=()=>{const d=(timeOf(n)-early()-clock())*1000;if(d<1)f();else timers[slot]=setTimeout(go,Math.min(d,40))};go()};
+  let place=-pickup,off=null;
   const sound=i=>{
-    if(performance.now()-due>300)due=performance.now();   // the page was asleep
-    const m=target(i),long=notes[i][1]*60000/bpm(),all=list(),li=all[i];
+    off?.();
+    if(clock()-timeOf(place)>.3){                       // the page was asleep
+      if(!tabla)begin(place,stretch.rate,0);
+      else while(i<notes.length-1&&timeOf(place+notes[i][1]*per)<clock())place+=notes[i++][1]*per;
+    }
+    const m=target(i),end=place+notes[i][1]*per,from=place,all=list(),li=all[i];
     press(m,'play');for(const el of marks(i))el?.classList.add('on');
+    off=()=>{clearTimeout(timers[0]);off=null;release(m,'play');for(const el of marks(i))el?.classList.remove('on')};
     reveal(m);if(li&&i&&!seen(li)&&seen(all[i-1]))li.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'});
-    timers=[wait(()=>{release(m,'play');for(const el of marks(i))el?.classList.remove('on')},due+long-Math.min(55,long/4))];
-    due+=long;timers.push(wait(()=>i+1<notes.length?sound(i+1):S.loop?sound(0):stopPlay(),due));
+    at(0,end,()=>{const long=timeOf(end)-timeOf(from);return Math.min(.055,long/4)},()=>off?.());
+    place=end;
+    if(i+1===notes.length&&S.loop&&tabla){const c=TAALS[S.taal].beats.length;place+=((-pickup-place)%c+c)%c}   // come in again with the cycle
+    at(1,place,()=>0,()=>i+1<notes.length?sound(i+1):S.loop?sound(0):stopPlay());
   };
-  timers=[wait(()=>sound(0),due)];awake();
+  begin(place,bpm()*per,.08);
+  if(tabla){hush();tabla.next=place;S.beats[S.taal]=stretch.rate;paintSpeed();drum()}
+  at(1,place,()=>0,()=>sound(0));awake();
 }
+// ---------- tabla ----------
+// Strokes are built once, for middle C, then played faster or slower to suit the Sa.
+let strokes=null,tablaOut=null;
+const C4=261.63;
+function makeStrokes(){
+  const rate=ctx.sampleRate,make=(secs,f)=>{const b=ctx.createBuffer(1,secs*rate|0,rate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=f(i/rate)*Math.min(1,i/rate/.0008)*Math.min(1,(d.length-i)/rate/.02);return b};
+  // The loaded right-hand skin rings close to whole-number overtones. [overtone, loudness, seconds to fade]
+  const ring=(t,list)=>list.reduce((a,[k,g,d])=>a+g*Math.exp(-t/d)*Math.sin(6.2832*C4*k*t),0);
+  const slap=(cut,len)=>{let y=0,z=0;return t=>{const x=(Math.random()*2-1);y+=cut*(x-y);z+=.06*(y-z);return (y-z)*Math.exp(-t/len)}};
+  const n1=slap(.8,.004),n2=slap(.5,.006),n3=slap(.4,.018),n4=slap(.34,.014),n5=slap(.16,.03),n6=slap(.3,.007);
+  // The left-hand bass drum slides up a little as the wrist presses. Its overtones let small speakers hint at the bass.
+  const bass=t=>{const a=6.2832*88*(t+.17*(t-.11*(1-Math.exp(-t/.11)))),e=Math.exp(-t/.26);return e*(Math.sin(a)+.42*Math.sin(2*a)*Math.exp(-t/.2)+.2*Math.sin(3*a)*Math.exp(-t/.1))};
+  strokes={
+    na:make(.8,t=>.5*n1(t)+ring(t,[[1,.05,.05],[2,.2,.16],[3,.3,.15],[4,.13,.09],[5,.07,.06]])),
+    tin:make(1.1,t=>.25*n2(t)+ring(t,[[1.01,.16,.2],[2,.32,.26],[3,.1,.14],[4,.04,.08]])),
+    tun:make(1.2,t=>.2*n2(t)+ring(t,[[1.02,.5,.3],[2,.1,.12],[3,.04,.08]])),
+    te:make(.12,t=>1.1*n3(t)+ring(t,[[1.6,.12,.018]])),
+    re:make(.12,t=>1*n4(t)+ring(t,[[1.35,.14,.02]])),
+    ge:make(1.1,t=>.35*n6(t)+.5*bass(t)),
+    ke:make(.16,t=>1.7*n5(t)+.18*Math.exp(-t/.02)*Math.sin(6.2832*130*t))};
+}
+const BOLS={Dha:['na','ge'],Dhin:['tin','ge'],Dhi:['tin','ge'],Na:['na'],Ta:['na'],Tin:['tin'],Ti:['tin'],Tu:['tun'],Ge:['ge'],Ke:['ke'],Kat:['ke','te']};
+const FAST={Ti:['te'],Ra:['re'],Ki:['ke'],Ta:['te']};   // the light closed strokes of TiRaKiTa
+let tabla=null;                                      // {next: the next count to book, timer, live: sources, marks: timers}
+function hit(name,t,level){
+  const src=ctx.createBufferSource(),g=ctx.createGain(),sa=(f=>f>430?f/2:f)(hertz(60+S.sa))/C4;
+  src.buffer=strokes[name];src.playbackRate.value=(name==='ge'||name==='ke'?Math.sqrt(sa):sa)*(1+(Math.random()-.5)*.008);
+  g.gain.value=level*(.9+.2*Math.random());src.connect(g).connect(tablaOut);src.start(Math.max(t,ctx.currentTime));
+  tabla.live.add(src);src.onended=()=>{g.disconnect();tabla?.live.delete(src)};
+}
+function drum(){                                     // book the strokes that fall soon; further ahead when timers are slowed
+  if(!tabla)return;
+  const far=document.hidden?2.5:.12,now=clock();
+  if(timeOf(tabla.next)<now-.15)tabla.next=Math.ceil(placeAt(now));
+  while(timeOf(tabla.next)<now+far){
+    const n=tabla.next++,{beats,groups}=TAALS[S.taal],i=(n%beats.length+beats.length)%beats.length,bits=beats[i],t=timeOf(n),len=timeOf(n+1)-t;
+    const strong=i===0?1.15:groups.some(g=>g.at===i)?1:.85;
+    bits.forEach((x,k)=>{for(const h of (bits.length===4?FAST:BOLS)[x]||[])hit(h,t+len*k/bits.length,(k?.8:strong)*(bits.length===4?.7:1))});
+    const id=setTimeout(()=>{tabla?.marks.delete(id);const all=$('beats').querySelectorAll('i');all.forEach((el,k)=>el.classList.toggle('on',k===i))},Math.max(0,(t-now)*1000));
+    tabla.marks.add(id);
+  }
+}
+function hush(){                                     // drop what is booked but keep going
+  for(const x of tabla.live)try{x.stop()}catch{}
+  tabla.live.clear();tabla.marks.forEach(clearTimeout);tabla.marks.clear();
+}
+function startTabla(){
+  if(tabla||!audio())return;
+  if(!strokes){makeStrokes();tablaOut=ctx.createGain();loud();tablaOut.connect(vol);tablaOut.connect(tablaRoom())}
+  tabla={next:0,live:new Set(),marks:new Set()};
+  if(playing==='hear'){tabla.next=Math.ceil(placeAt(clock()));S.beats[S.taal]=stretch.rate}else begin(0,taalBpm(),.08);   // join a tune in step
+  tabla.timer=setInterval(drum,25);drum();paintTabla();awake();
+}
+function stopTabla(){
+  if(!tabla)return;
+  clearInterval(tabla.timer);hush();tabla=null;
+  for(const el of document.querySelectorAll('#beats .on'))el.classList.remove('on');
+  paintTabla();awake();
+}
+const loud=()=>{if(tablaOut)tablaOut.gain.setTargetAtTime((S.tvol/100)**2*1.6,ctx.currentTime,.03)};
+function tablaRoom(){const g=ctx.createGain();g.gain.value=.12;g.connect(roomIn);return g}
+function paintTabla(){
+  $('tabla').textContent=tabla?'Stop tabla':'Start tabla';$('tabTabla').classList.toggle('live',!!tabla);
+  for(const b of document.querySelectorAll('[data-tabla]')){b.textContent='Tabla: '+(tabla?'on':'off');b.setAttribute('aria-pressed',!!tabla)}
+  paintSpeed();
+}
+function drawTaal(){
+  const {beats,groups}=TAALS[S.taal];
+  const most=Math.max(...groups.map(g=>g.size));$('beats').classList.toggle('pairs',most<3);
+  $('beats').innerHTML=groups.map(g=>`<li><b>${g.mark==='0'?'0 Wave':g.mark+' Clap'}${g.at?'':', sam'}</b><div style="--v:${most<3?2:4}">${beats.slice(g.at,g.at+g.size).map((x,k)=>`<i${x.length>2?' class="long"':''}><span>${x.length>2?x.join(''):x.map(y=>y==='-'?'–':y).join(' ')}</span><small>${g.at+k+1}</small></i>`).join('')}</div></li>`).join('');
+}
+$('taal').innerHTML=Object.entries(TAALS).map(([k,t])=>`<option value="${k}">${k}, ${t.beats.length} beats</option>`).join('');
+if(!TAALS[S.taal])S.taal='Keherwa';
+$('taal').value=S.taal;$('tvol').value=S.tvol;drawTaal();paintTabla();
+$('taal').onchange=e=>{
+  const on=!!tabla;S.taal=e.target.value;save();drawTaal();e.target.blur();
+  if(on&&playing!=='hear'){stopTabla();startTabla()}else if(on)S.beats[S.taal]=stretch.rate;
+  paintSpeed();
+};
+$('tvol').oninput=e=>{S.tvol=+e.target.value;loud();save()};$('tvol').onchange=e=>e.target.blur();
+$('tabla').onclick=()=>tabla?stopTabla():startTabla();
+for(const b of document.querySelectorAll('[data-tabla]'))b.onclick=$('tabla').onclick;
 $('play').onclick=()=>playing==='play'?stopPlay():run(S.take,'play');
 $('rec').onclick=()=>{
   if(!recording){stopPlay();recording=[];$('rec').textContent='Stop';$('play').disabled=true}
@@ -1193,12 +1345,12 @@ $('checked').textContent=Object.keys(RAGAS).filter(n=>!NOTESONLY.has(n)&&n!=='Mi
 $('notesonly').textContent=Object.keys(RAGAS).filter(n=>NOTESONLY.has(n)).join(', ');
 $('sources').innerHTML=SOURCES.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
 function tab(){
-  const at={'#help':'guide','#terms':'guide','#songs':'guide','#raga':'ragas'}[location.hash]||'playing',help=at==='guide';
+  const at={'#help':'guide','#terms':'guide','#songs':'guide','#raga':'ragas','#tabla':'taals'}[location.hash]||'playing',help=at==='guide';
   if(at!=='playing'||playing)stopPlay();
-  if(help)silence();
-  for(const id of ['playing','ragas','guide'])$(id).hidden=id!==at;
+  if(help){releaseAll();stopPlay();S.dSa=S.dPa=false;drones();paintStops()}
+  for(const id of ['playing','ragas','taals','guide'])$(id).hidden=id!==at;
   $('choose').hidden=help;
-  for(const [id,page] of [['tabPlay','playing'],['tabRaga','ragas'],['tabHelp','guide']])$(id).setAttribute('aria-current',page===at?'page':'false');
+  for(const [id,page] of [['tabPlay','playing'],['tabRaga','ragas'],['tabTabla','taals'],['tabHelp','guide']])$(id).setAttribute('aria-current',page===at?'page':'false');
   if(at==='playing'){layout();mark()}
 }
 if('serviceWorker' in navigator&&isSecureContext&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
