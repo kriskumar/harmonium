@@ -290,3 +290,47 @@ def test_the_record_button_fits_the_bar(app, size):
     app.evaluate("location.hash='#chords'")
     assert app.evaluate("[...document.querySelectorAll('#cstep button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.width>=44})")
     assert app.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+def test_the_voice_starts_well_above_a_chord(app):
+    app.evaluate("window.micLoud=.05")                       # a quiet singer
+    app.evaluate("location.hash='#chords'")
+    app.click("#cnext")
+    app.click("#crec")
+    app.wait_for_function("/0:0[2-9]/.test(document.querySelector('#crec').textContent)")
+    app.click("#crec")
+    app.wait_for_selector("#takes li")
+    got = app.evaluate("levels(0)")
+    assert got["mic"] > 2 * got["music"], got
+
+
+def test_each_part_has_its_own_level_in_the_recording(app):
+    app.evaluate("window.micLoud=0")
+    key(app)
+    app.click("#vrec")
+    app.wait_for_timeout(1300)
+    was, heard = app.evaluate("[toneIn(mixed,261.63),toneIn(speaker,261.63)]")
+    app.fill("#rharm", "100")
+    app.wait_for_timeout(1000)
+    louder, still = app.evaluate("[toneIn(mixed,261.63),toneIn(speaker,261.63)]")
+    assert louder > 2.5 * was and .7 < still / heard < 1.4
+    app.fill("#rharm", "0")
+    app.wait_for_timeout(1000)
+    assert app.evaluate("toneIn(mixed,261.63)") < was / 10
+    app.reload()
+    assert app.input_value("#rharm") == "0"
+
+
+def test_the_volume_you_hear_does_not_change_the_recording(app):
+    app.evaluate("()=>{const v=document.querySelector('#vol');v.value=0;v.dispatchEvent(new Event('input',{bubbles:true}))}")
+    take(app)
+    assert app.evaluate("levels(0)")["music"] > .005
+
+
+def test_listening_through_a_speaker_removes_the_echo(app):
+    app.select_option("#hear2", "speaker")
+    app.click("#vrec")
+    app.wait_for_function("asked.length===1")
+    assert app.evaluate("asked[0].audio.echoCancellation") is True
+    app.reload()
+    assert app.input_value("#hear2") == "speaker"

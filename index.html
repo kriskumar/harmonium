@@ -95,7 +95,7 @@ nav a.live::after{content:"";width:8px;height:8px;border-radius:50%;background:#
 body:is([data-at=learning],[data-at=chording]) #hint{margin:8px 0}body:is([data-at=learning],[data-at=chording]) #hint:empty{min-height:0}
 body:is([data-at=learning],[data-at=chording]) #stops,body:is([data-at=learning],[data-at=chording]).pumped :is(#bellows,#lid){display:none}
 #chording{padding-top:16px}#chording section+section{margin-top:32px}#tapping{margin:12px 0;padding:14px;border-radius:12px;background:var(--field)}#tapping p{margin:0 0 12px;font-weight:600}#taphere{width:100%;min-height:96px;font-size:24px;margin-bottom:10px;white-space:normal}#chording{padding-bottom:110px}@media(hover:none),(pointer:coarse){#ckeys{display:none}}
-kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#crec b{color:#c4123f}#crec.live{background:#c4123f;color:#fff}#crec.live b{color:#fff}#chording #voicerec{scroll-margin-top:260px}#vmeter{width:100%;max-width:460px;height:18px;display:block;margin-top:6px}#voicerec label[hidden]{display:none}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#cquick{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:12px}#cquick>div{display:grid;grid-template-columns:minmax(0,142px) 48px 64px 48px;gap:6px;align-items:center}#cquick output{text-align:center;font-weight:600;white-space:nowrap}#cquick .btn{padding:0 8px}#cquick[hidden]{display:none}#cquick .btn{width:auto}#bshow{margin:8px 0 12px;width:auto}
+kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#crec b{color:#c4123f}#crec.live{background:#c4123f;color:#fff}#crec.live b{color:#fff}#chording #voicerec{scroll-margin-top:260px}#mixh{font-size:19px;margin:18px 0 4px}#mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px 16px;margin-bottom:10px}#vmeter{width:100%;max-width:460px;height:18px;display:block;margin-top:6px}#voicerec label[hidden]{display:none}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#cquick{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:12px}#cquick>div{display:grid;grid-template-columns:minmax(0,142px) 48px 64px 48px;gap:6px;align-items:center}#cquick output{text-align:center;font-weight:600;white-space:nowrap}#cquick .btn{padding:0 8px}#cquick[hidden]{display:none}#cquick .btn{width:auto}#bshow{margin:8px 0 12px;width:auto}
 #ckeys{line-height:2;margin-bottom:14px}
 body[data-at=chording] #stage{position:sticky;top:0;z-index:3;background:var(--bg);box-shadow:0 8px 0 var(--bg),-12px 0 0 var(--bg),12px 0 0 var(--bg),0 10px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}body[data-at=chording] #shift{display:none}
 #cstep{position:fixed;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:minmax(52px,.45fr) 1fr 1.5fr minmax(60px,.5fr);gap:8px;padding:10px max(14px,env(safe-area-inset-right),50vw - 380px) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left),50vw - 380px);background:var(--bg);box-shadow:0 -2px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}
@@ -222,9 +222,11 @@ kbd{font:inherit;font-weight:700}
     <div class="row"><button class="btn go" id="vrec">Record voice and music</button><button class="btn" id="vrecmusic">Record music only</button><span id="vrectime" role="timer" aria-label="Recording time"></span></div>
     <label hidden>Your voice<meter id="vmeter" min="0" max="1" value="0"></meter></label>
     <p class="note" id="vrecsays" role="status"></p>
-    <div class="row"><label>Microphone level<input type="range" id="miclevel" min="0" max="100"></label><label><span>Move voice earlier: <span id="earlysays"></span></span><input type="range" id="early" min="0" max="400" step="10"></label></div>
     <ol id="takes"></ol>
-    <p class="note">Wear headphones, or the microphone hears the music too. Recordings stay on this page and are never uploaded. They are lost when you close or reload it, unless you download them. <a href="#voice-help">More help</a></p>
+    <h3 id="mixh">How loud in the recording</h3>
+    <div id="mix" role="group" aria-labelledby="mixh"><label>Voice<input type="range" id="miclevel" min="0" max="100"></label><label>Harmonium and chords<input type="range" id="rharm" min="0" max="100"></label><label>Drums<input type="range" id="rdrum" min="0" max="100"></label><label>Tanpura and swarmandal<input type="range" id="rstr" min="0" max="100"></label></div>
+    <div class="row"><label>You listen through<select id="hear2"><option value="phones">Headphones</option><option value="speaker">Speaker</option></select></label><label><span>Move voice earlier: <span id="earlysays"></span></span><input type="range" id="early" min="0" max="400" step="10"></label></div>
+    <p class="note">These change only the recording, not what you hear, and you can move them while you record. Wear headphones, or the microphone hears the music too. Recordings stay on this page and are never uploaded. They are lost when you close or reload it, unless you download them. <a href="#voice-help">More help</a></p>
   </section>
   <section id="keysrec">
     <h2>Keys only</h2>
@@ -471,7 +473,7 @@ kbd{font:inherit;font-weight:700}
   </section>
   <section id="voice-help"><h2>Recording your voice</h2>
     <p>On the Play and Chords tabs, Record voice and music asks for your microphone, then records you together with everything the page plays: harmonium, drums, tanpura and swarmandal. Record music only leaves the microphone off. The other Record button keeps only the harmonium keys you press.</p>
-    <p>While you record, the Your voice bar moves when the microphone hears you; if it stays still, a message says so. On a phone, Save or share opens the share sheet, where Save to Files keeps the recording. Wear headphones. Your voice is not played back to you while you sing. Make a short test first: if your voice is too quiet or too loud, change Microphone level. The main Volume changes how loud the music is, for you and in the recording.</p>
+    <p>While you record, the Your voice bar moves when the microphone hears you; if it stays still, a message says so. On a phone, Save or share opens the share sheet, where Save to Files keeps the recording. Wear headphones. Your voice is not played back to you while you sing. Make a short test first: if your voice is lost under the chords, lower Harmonium and chords or raise Voice, and try again. These sliders, and those for drums and strings, change only the recording. The main Volume changes only what you hear. Without headphones, choose Speaker and turn the Volume down: the phone then tries to remove the music from the microphone, though the voice may sound thinner.</p>
     <p>Your voice reaches the recording a little after the music, because sound takes time to get to your ears and back in through the microphone. With wires this is usually too short to notice; with Bluetooth it can be a fifth of a second or more. If your voice sounds late, raise Move voice earlier and record again. It holds back the music in the recording by that much, not in your ears. It can’t change a recording you already made.</p>
     <p>Keep this page open and in front while you record; a phone may stop the sound otherwise. Stop all ends the recording and keeps it. Download the ones you want, because closing or reloading the page removes them.</p>
   </section>
@@ -907,6 +909,7 @@ if(!S.ctimes||typeof S.ctimes!=='object')S.ctimes={};
 const save=()=>{try{localStorage.setItem('harmonium',JSON.stringify(S))}catch{}};
 
 // ---------- sound ----------
+const parts4rec={};                                  // what a recording mixes by itself, before the main Volume: harmonium, drums, strings
 let ctx,bus,sag,hiss,noise,wind,tone,wood,nose,wet,tremGain,vol,waves;
 // A fixed 'random' number, 0 to 1: each key keeps its own small flaws, as real reeds do.
 const quirk=n=>{const x=Math.sin(n*127.1+11.7)*43758.5453;return x-Math.floor(x)};
@@ -965,7 +968,7 @@ function audio(){
     // Soft ceiling, so big chords with every stop out never clip. Input is scaled to -4..4.
     const pre=ctx.createGain(),cap=ctx.createWaveShaper();pre.gain.value=.25;
     cap.curve=Float32Array.from({length:4097},(_,i)=>.95*Math.tanh((i/2048-1)*4));
-    comp.connect(vol).connect(pre).connect(cap).connect(ctx.destination);mixOut=cap;
+    comp.connect(vol).connect(pre).connect(cap).connect(ctx.destination);parts4rec.rharm=[comp];
     makeOuts();applyTrem();voicing();
   }
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
@@ -1805,12 +1808,13 @@ $('strumup').onclick=$('strum').onclick=()=>strum(true);$('strumdown').onclick=(
 const outs={},pans={};                                       // one volume for each instrument, all under the main Volume
 const loudness=id=>(S[id]/100)**2*{tvol:1.6,dvol:1.8,mvol:1.3,pvol:3.6,pvolb:3.6,svol:2.4}[id];
 function makeOuts(){
+  parts4rec.rdrum=[];parts4rec.rstr=[];
   const room=ctx.createGain();room.gain.value=.14;room.connect(roomIn);
   for(const id of ['tvol','dvol','mvol','pvol','pvolb','svol']){
     let end=outs[id]=ctx.createGain();end.gain.value=loudness(id);
     const side={pvol:'pan',pvolb:'panb'}[id];
     if(side&&ctx.createStereoPanner){end=pans[side]=ctx.createStereoPanner();end.pan.value=S[side]/100;outs[id].connect(end)}
-    end.connect(vol);end.connect(room);
+    end.connect(vol);end.connect(room);parts4rec[id[0]==='p'||id==='svol'?'rstr':'rdrum'].push(end);
   }
 }
 const BACK={tabla:['Tabla',()=>on.tabla,()=>toggleBeat('tabla')],dholak:['Dholak',()=>on.dholak,()=>toggleBeat('dholak')],manjira:['Manjira',()=>on.manjira,()=>toggleBeat('manjira')],
@@ -1869,8 +1873,10 @@ $('rec').onclick=()=>{
 };
 
 // ---------- recording the voice with the music ----------
-let mixOut,voice=null,takeNo=0;                      // mixOut: the last node before the speakers. voice: the recording being made
+let voice=null,takeNo=0;                             // the recording being made
 const MICSAYS={NotAllowedError:'The microphone is not allowed. Allow it in your browser’s settings for this page, or record the music only.',NotFoundError:'No microphone was found. Connect one, or record the music only.'};
+// With a voice, the music starts well below it. By itself it is as loud as at the normal Volume.
+const MIX={rharm:.22,rdrum:.35,rstr:.3},partGain=(id,mic)=>(S[id]/50)**2*(mic?MIX[id]:.79);
 const micGain=()=>(S.miclevel/50)**2,mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const voiceSays=t=>{$('vrecsays').textContent=t;if(t&&!voice)showTakes()};
 const quietTakes=()=>{for(const a of document.querySelectorAll('#takes audio'))a.pause()};
@@ -1905,7 +1911,7 @@ async function recordVoice(me,mic){
   if(mic){
     voiceSays('Allow the microphone if your browser asks.');
     try{navigator.audioSession.type='play-and-record'}catch{}   // iPhones give no microphone sound under 'playback'
-    try{me.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+    try{me.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:S.hear==='speaker',noiseSuppression:false,autoGainControl:false}})}
     catch(e){if(voice===me){stopVoiceRec();voiceSays(MICSAYS[e.name]||'The microphone could not be used. Another app may have it. You can still record the music only.')}return}
     if(voice!==me)return closeMic(me);                 // cancelled while the browser was asking
   }
@@ -1916,11 +1922,15 @@ async function recordVoice(me,mic){
   late.delayTime.value=mic?S.early/1000:0;sum.gain.value=.25;
   // Unchanged up to .8, then a soft ceiling below 1. Input is scaled to -4..4.
   cap.curve=Float32Array.from({length:4097},(_,i)=>{const x=(i/2048-1)*4,a=Math.abs(x);return a<.8?x:Math.sign(x)*(.8+.2*Math.tanh((a-.8)/.2))});
-  mixOut.connect(late).connect(sum).connect(cap).connect(out);
+  late.connect(sum).connect(cap).connect(out);
+  me.parts={};for(const id in MIX){const g=me.parts[id]=ctx.createGain();g.gain.value=partGain(id,mic);g.connect(late);nodes.push(g);for(const n of parts4rec[id])n.connect(g)}
   if(mic){
     const src=ctx.createMediaStreamSource(me.stream);me.gain=ctx.createGain();me.gain.gain.value=micGain();
     const ear=me.ear=ctx.createAnalyser();ear.fftSize=16384;
-    src.connect(me.gain).connect(sum);src.connect(ear);nodes.push(src,me.gain,ear);
+    // Even out the voice, so that soft words are heard over a chord: less rumble, then a compressor, which also lifts the whole.
+    const low=ctx.createBiquadFilter(),even=ctx.createDynamicsCompressor();low.type='highpass';low.frequency.value=80;
+    even.threshold.value=-34;even.ratio.value=4;even.knee.value=12;even.attack.value=.005;even.release.value=.2;
+    src.connect(low).connect(even).connect(me.gain).connect(sum);src.connect(ear);nodes.push(src,low,even,me.gain,ear);
     me.stream.getTracks()[0].addEventListener('ended',()=>{if(voice===me){stopVoiceRec();voiceSays('The microphone stopped, so the recording ended.')}});
   }
   // MP4 first: it opens on the most devices.
@@ -1930,7 +1940,8 @@ async function recordVoice(me,mic){
   rec.ondataavailable=e=>parts.push(e.data);
   rec.onstop=()=>{
     if(voice===me)stopVoiceRec();
-    mixOut.disconnect(late);for(const n of nodes)n.disconnect();
+    for(const id in MIX)for(const n of parts4rec[id])n.disconnect(me.parts[id]);
+    for(const n of nodes)n.disconnect();
     if(mic)playbackAgain();
     const blob=new Blob(parts,{type:rec.mimeType});
     if(!blob.size)return voiceSays('Nothing was recorded. Close other apps that use sound, then try again.');
@@ -1971,15 +1982,17 @@ function addTake(blob,length){
   };
   $('takes').prepend(li);showTakes();
 }
+if(S.hear!=='speaker')S.hear='phones';$('hear2').value=S.hear;$('hear2').onchange=e=>{S.hear=e.target.value;save();e.target.blur()};
 $('vrec').onclick=()=>voice?stopVoiceRec():startVoiceRec(true);
 $('crec').onclick=()=>$('vrec').click();
 const showTakes=()=>{if(here==='chording')$('voicerec').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'})};   // the recording, or why there is none
 $('vrecmusic').onclick=()=>startVoiceRec(false);
-for(const [id,normal] of [['miclevel',50],['early',0]]){
+for(const [id,normal] of [['miclevel',50],['early',0],['rharm',50],['rdrum',50],['rstr',50]]){
   if(!Number.isFinite(S[id]))S[id]=normal;
   const show=()=>$('earlysays').textContent=S.early+' ms';
   $(id).value=S[id];S[id]=+$(id).value;show();$(id).onchange=e=>e.target.blur();
-  $(id).oninput=e=>{S[id]=+e.target.value;show();voice?.gain?.gain.setTargetAtTime(micGain(),ctx.currentTime,.03);save()};
+  $(id).oninput=e=>{S[id]=+e.target.value;show();voice?.gain?.gain.setTargetAtTime(micGain(),ctx.currentTime,.03);
+    if(MIX[id])voice?.parts?.[id].gain.setTargetAtTime(partGain(id,voice.mic),ctx.currentTime,.03);save()};
 }
 // ---------- large beat display ----------
 let drums={...SILENT,tabla:true};                    // what Start brings back
