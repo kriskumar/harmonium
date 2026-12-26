@@ -10,6 +10,7 @@ iPhone, Android and desktop, and works offline; `sw.js`, `manifest.webmanifest` 
 - **Sound:** classic, mellow, bright, nasal or old, with brightness, shimmer and echo sliders.
 - **Ragas:** choose one of 78 ragas (or ten thaats) and the key Sa starts on; its keys are marked and a guide walks up and down it.
 - **Chord mode:** one-touch chords that the chosen raga's notes can form, on brass pads or `Z`–`/`, with the keys free for melody.
+- **Chords tab:** 30 bhajans with their words and chords, moved to any Sa, to step through or play along with the taal.
 - **Backing:** tabla, dholak and manjira in 15 taals, in step with the tunes, with patterns such as laggi, fills and an ending on sam; two tanpuras tuned to the raga; and a swarmandal to strum.
 - **Speed:** tap it, halve or double it, or let the taal speed up on sam every few cycles.
 - **Tuning:** fine tuning in cents, and a tuner that listens and can set Sa.
@@ -22,6 +23,8 @@ The sound is synthesized with the Web Audio API, except the drums. Tabla: real s
 The Help tab explains every control and lists the sources for the ragas.
 
 Bhajan melodies come from [Sai Rhythms](https://sairhythms.sathyasai.org/) sheet music (Sai Samarpan), which allows non-commercial use for devotional singing, learning and teaching, and from the book *The Gift of Love and Song*. Each song shows its source.
+
+The words and chords of the Chords tab come from *Bhajan: Canto Devozionale*, a chord book for beginners (Mother Sai Publications), pages 40 to 54. Its play-along timing was made for this app.
 
 ## Tests
 
