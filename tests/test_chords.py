@@ -215,6 +215,7 @@ def test_quick_presses_all_count(tab):
 @pytest.mark.parametrize("size", [(390, 844), (320, 568), (740, 360), (1280, 800)])
 def test_the_keys_and_the_line_stay_in_view(tab, size):
     tab.set_viewport_size({"width": size[0], "height": size[1]})
+    tab.select_option("#bhajan", "13")                       # with its raga's buttons
     tab.emulate_media(reduced_motion="reduce")
     for _ in range(tab.locator("#sheet button").count()):
         tab.click("#cnext")
@@ -282,7 +283,7 @@ def test_unusual_chords(tab):
 
 def test_the_pakad_and_sapat_taan_of_the_bhajans_raga(tab):
     tab.select_option("#bhajan", "13")                       # Malkauns
-    assert tab.evaluate("[...document.querySelectorAll('#cquick button')].map(b=>b.textContent)") == ["▸ Pakad", "▸ Sapat taan"]
+    assert tab.evaluate("[...document.querySelectorAll('#cquick [data-hear]')].map(b=>b.textContent)") == ["▸ Pakad", "▸ Sapat taan"]
     for part in ["-4", "-5"]:
         b = tab.locator(f"#cquick [data-hear='{part}']")
         b.click()
@@ -308,3 +309,64 @@ def test_a_crowded_line_plays_every_chord(tab):
     tab.click("#cplay")
     tab.wait_for_function("document.querySelector('#cplay').textContent!=='Stop'", timeout=20000)
     assert tab.evaluate("seen") == tab.evaluate("[...document.querySelectorAll('#sheet button')].map(b=>b.dataset.line+'.'+b.dataset.c)")
+
+
+def test_chord_position(tab):
+    tab.select_option("#bhajan", "17")                       # C, F, E, G on C
+    tab.locator("#chordset button").nth(0).click()
+    assert lit(tab) == [55, 60, 64]
+    keys = {}
+    for where in ["low", "high", "rise"]:
+        tab.select_option("#cpos", where)
+        keys[where] = []
+        for i in [0, 1, 3]:
+            tab.click("#quiet") if tab.locator("#quiet").is_visible() else None
+            tab.locator("#chordset button").nth(i).click()
+            keys[where].append(lit(tab))
+    assert keys["low"] == [[55, 60, 64], [53, 57, 60], [55, 59, 62]]
+    assert keys["high"] == [[k + 12 for k in c] for c in keys["low"]]
+    assert keys["rise"] == [[60, 64, 67], [65, 69, 72], [67, 71, 74]]
+
+
+def test_a_held_chord_moves_and_the_place_is_kept(tab):
+    tab.click("#cnext")
+    tab.click("#cnext")
+    was = tab.inner_text("#cnext")
+    tab.select_option("#cpos", "high")
+    assert lit(tab) == [67, 71, 74]
+    assert tab.inner_text("#cnext") == was
+    tab.reload()
+    assert tab.input_value("#cpos") == "high"
+
+
+@pytest.mark.parametrize("where", ["low", "high", "rise"])
+def test_the_whole_chord_shows_on_a_phone_in_every_position(tab, where):
+    tab.set_viewport_size({"width": 320, "height": 568})
+    tab.select_option("#cpos", where)
+    for sa in ["0", "6", "7", "11"]:
+        tab.select_option("#sa", sa)
+        for i in range(tab.locator("#chordset button").count()):
+            tab.locator("#chordset button").nth(i).click()
+            assert len(lit(tab)) == 3
+            assert tab.evaluate("""[...document.querySelectorAll('#keys .on')].every(k=>{const r=k.getBoundingClientRect(),b=document.querySelector('#keys').getBoundingClientRect();
+              return r.left>=b.left-1&&r.right<=b.right+1&&r.width>0})"""), (sa, i)
+
+
+def test_pakad_and_sapat_taan_have_their_own_speeds(tab):
+    tab.select_option("#bhajan", "13")
+    says = "[...document.querySelectorAll('#cquick output')].map(o=>o.textContent)"
+    assert tab.evaluate(says) == ["140 bpm", "140 bpm"]
+    tab.click("[aria-label='Sapat taan slower by 5'] >> nth=0")
+    tab.click("#cquick [aria-label='Pakad faster by 5']")
+    tab.click("#cquick [aria-label='Pakad faster by 5']")
+    assert tab.evaluate(says) == ["150 bpm", "135 bpm"]
+    assert tab.locator("#cragas .speed[data-speed=taan] output").inner_text().startswith("135 bpm")
+    assert tab.locator("#cragas .speed[data-speed=raga] output").inner_text().startswith("150 bpm")
+    tab.reload()
+    assert tab.evaluate(says) == ["150 bpm", "135 bpm"]
+
+
+def test_an_older_save_keeps_the_sapat_taans_speed(tab):
+    tab.evaluate("()=>{const s=JSON.parse(localStorage.harmonium||'{}');s.speeds={raga:90};s.raga='r:Yaman';localStorage.harmonium=JSON.stringify(s)}")
+    tab.reload()
+    assert tab.evaluate("[...document.querySelectorAll('#cquick output')].map(o=>o.textContent)") == ["90 bpm", "90 bpm"]

@@ -95,7 +95,7 @@ nav a.live::after{content:"";width:8px;height:8px;border-radius:50%;background:#
 body:is([data-at=learning],[data-at=chording]) #hint{margin:8px 0}body:is([data-at=learning],[data-at=chording]) #hint:empty{min-height:0}
 body:is([data-at=learning],[data-at=chording]) #stops,body:is([data-at=learning],[data-at=chording]).pumped :is(#bellows,#lid){display:none}
 #chording{padding-top:16px}#chording section+section{margin-top:32px}#tapping{margin:12px 0;padding:14px;border-radius:12px;background:var(--field)}#tapping p{margin:0 0 12px;font-weight:600}#taphere{width:100%;min-height:96px;font-size:24px;margin-bottom:10px;white-space:normal}#chording{padding-bottom:110px}@media(hover:none),(pointer:coarse){#ckeys{display:none}}
-kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#cquick{display:flex;gap:8px;margin-bottom:12px}#cquick[hidden]{display:none}#cquick .btn{width:auto}#bshow{margin:8px 0 12px;width:auto}
+kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#cquick{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:12px}#cquick>div{display:grid;grid-template-columns:minmax(0,142px) 48px 64px 48px;gap:6px;align-items:center}#cquick output{text-align:center;font-weight:600;white-space:nowrap}#cquick .btn{padding:0 8px}#cquick[hidden]{display:none}#cquick .btn{width:auto}#bshow{margin:8px 0 12px;width:auto}
 #ckeys{line-height:2;margin-bottom:14px}
 body[data-at=chording] #stage{position:sticky;top:0;z-index:3;background:var(--bg);box-shadow:0 8px 0 var(--bg),-12px 0 0 var(--bg),12px 0 0 var(--bg),0 10px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}body[data-at=chording] #shift{display:none}
 #cstep{position:fixed;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:minmax(64px,.5fr) 1fr 1.6fr;gap:8px;padding:10px max(14px,env(safe-area-inset-right),50vw - 380px) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left),50vw - 380px);background:var(--bg);box-shadow:0 -2px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}
@@ -139,7 +139,7 @@ select,.btn,input[type=number],input[type=search]{min-height:44px;border:0;borde
 .btn:is([data-loop],[data-back])[aria-pressed=true]{background:var(--ink);color:var(--field)}
 #about .row{margin:10px 0 14px}
 .speed{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;max-width:460px;margin-top:10px;font-weight:600}
-.speed .btn{min-width:52px;padding:0;font-size:18px}.speed output{grid-column:3/-1}.speed>div{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.speed>div .btn{font-size:16px}.speed .btn:disabled{opacity:.45}
+.speed .wide{grid-column:1/-1}.speed .wide~input{grid-column:span 2}.speed .wide~output{grid-column:2/-1}.speed .btn{min-width:52px;padding:0;font-size:18px}.speed output{grid-column:3/-1}.speed>div{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.speed>div .btn{font-size:16px}.speed .btn:disabled{opacity:.45}
 #fine{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:4px 10px;align-items:end;margin-top:12px;font-weight:600}#fine .btn{padding:0}#fine output{grid-column:2/-1}#fine label:last-child{grid-column:1/-1;max-width:150px}
 #sahz{width:100%;min-height:44px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:600 16px Mukta,system-ui,sans-serif;padding:0 14px}
 #reading{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;font-weight:600}#heard{font-size:44px;line-height:1.1;min-width:1.4em}#micsays{font-weight:700}#micsays:empty{display:none}
@@ -289,7 +289,7 @@ kbd{font:inherit;font-weight:700}
     <ol id="chordset" aria-label="Chords in this bhajan"></ol>
     <ol id="sheet"></ol>
     <p class="note" id="alsotry" hidden></p>
-    <div class="row"><label>Chords to play<select id="bset"><option value="all">All chords</option><option value="few">Fewer chords</option><option value="drone">Drone only</option></select></label></div>
+    <div class="row"><label>Chords to play<select id="bset"><option value="all">All chords</option><option value="few">Fewer chords</option><option value="drone">Drone only</option></select></label><label>Chord position<select id="cpos"><option value="low">Low</option><option value="high">High</option><option value="rise">Rising</option></select></label></div>
     <p class="note" style="margin:0 0 12px">Sing, and press Next as you reach each chord. It holds until the next one. Tap any chord or line to jump there.</p>
     <p class="note" id="ckeys">On this computer: <kbd>Space</kbd> or <kbd>→</kbd> next chord, <kbd>←</kbd> back, <kbd>↓</kbd> <kbd>↑</kbd> next or previous line, <kbd>Home</kbd> start again, <kbd>Esc</kbd> stop.</p>
   </section>
@@ -305,7 +305,7 @@ kbd{font:inherit;font-weight:700}
   </section>
   <section id="cragas" hidden><h2></h2>
     <p class="note" style="margin:0 0 12px">Phrases of the raga at the top, to hear before you sing or between verses. Loop repeats them.</p>
-    <div class="speed" data-speed="raga"><span>Speed</span><button class="btn" type="button" data-by="-5" aria-label="Slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Faster by 5">+5</button><output></output></div>
+    <div class="speed" data-speed="raga"><span class="wide">Speed of the other phrases</span><button class="btn" type="button" data-by="-5" aria-label="Slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Faster by 5">+5</button><output></output></div><div class="speed" data-speed="taan"><span class="wide">Sapat taan speed, two notes to a beat</span><button class="btn" type="button" data-by="-5" aria-label="Sapat taan slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Sapat taan speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Sapat taan faster by 5">+5</button><output></output></div>
     <ul id="cphrases" class="phrases"></ul>
   </section>
   <section>
@@ -318,7 +318,7 @@ kbd{font:inherit;font-weight:700}
 </div>
 <div id="ragas" hidden>
   <p id="noraga">Choose a raga at the top to see its aaroha, avaroha, pakad and sapat taan, and to hear or learn each one.</p>
-  <section id="about" hidden><h2></h2><dl></dl><div class="speed" data-speed="raga"><span>Speed</span><button class="btn" type="button" data-by="-5" aria-label="Slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Faster by 5">+5</button><output></output></div><div class="row"><button class="btn" data-loop>Loop: off</button><button class="btn" data-back="tabla"></button><button class="btn" data-back="dholak"></button></div><ul class="phrases" id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
+  <section id="about" hidden><h2></h2><dl></dl><div class="speed" data-speed="raga"><span class="wide">Speed of the other phrases</span><button class="btn" type="button" data-by="-5" aria-label="Slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Faster by 5">+5</button><output></output></div><div class="speed" data-speed="taan"><span class="wide">Sapat taan speed, two notes to a beat</span><button class="btn" type="button" data-by="-5" aria-label="Sapat taan slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Sapat taan speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Sapat taan faster by 5">+5</button><output></output></div><div class="row"><button class="btn" data-loop>Loop: off</button><button class="btn" data-back="tabla"></button><button class="btn" data-back="dholak"></button></div><ul class="phrases" id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
 </div>
 <div id="backing" hidden>
 <section>
@@ -498,8 +498,9 @@ kbd{font:inherit;font-weight:700}
   </section>
   <section id="chords-help"><h2>Bhajan chords</h2>
     <p>The Chords tab has 399 bhajans with their chords above the words. Choose one, sing, and tap a chord when you reach its word. The keys stay at the top while the words scroll, and the large buttons at the bottom show the chord behind and the chord ahead. On a computer, Space or the right arrow is next, the left arrow is back, down and up move by a line, and Home starts again. Tap a line to jump to its first chord.</p>
+    <p>Chord position sets where the chords are played. Low keeps the hand in one place, from the F below middle C to the E above it. High is the same an octave up. Rising starts each chord on its own root, so the chords climb with the scale from Sa.</p>
     <p>Under the bhajan is the raga it is based on, as Sai Rhythms lists it. Choosing a bhajan puts that raga at the top, so its keys are marked. To go the other way, press Only this raga and choose a raga at the top: the list then shows only the bhajans in it. Close to and mixed mean the tune does not keep strictly to the raga. A bhajan can be sung to more than one tune, so yours may differ.</p>
-    <p>The Pakad and Sapat taan buttons beside it play those phrases of the raga at the top on your Sa, and light the keys. All its phrases, with their notes and speed, are further down the page. The sapat taan is made by this app from the raga’s notes, and neither phrase is taken from the bhajan’s own tune.</p>
+    <p>The Pakad and Sapat taan buttons beside it play those phrases of the raga at the top on your Sa, and light the keys. −5 and +5 set how fast each plays, and the sapat taan has a speed of its own, with two notes to a beat. All the raga’s phrases, with their notes, are further down the page. The sapat taan is made by this app from the raga’s notes, and neither phrase is taken from the bhajan’s own tune.</p>
     <table><tr><th>Sa</th><td>The chords move to the Sa you choose at the top. Use the book’s key brings back the printed one.</td></tr>
       <tr><th>All chords</th><td>Every chord the book prints.</td></tr>
       <tr><th>Fewer chords</th><td>Leaves out chords the book puts in brackets, which it says may be omitted.</td></tr>
@@ -855,7 +856,7 @@ Sathya Sai charanam pranamamyaham = S':.5 R':.5 S' D P | P P P g | R:.5 R:.5 g:2
 }
 
 // ---------- saved settings (this browser only) ----------
-const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,bhajan:9,ctimes:{},bonly:false,bset:'all',blen:2,brep:0,loop:false,taal:'Keherwa',beats:{},climb:0,climbEvery:4,climbTo:240,tvol:70,dvol:70,mvol:50,mstyle:'claps',pvol:60,svol:60,tone1:'auto',tone2:'',tpitch:0,tround:50,swhen:'15',speeds:{},songs:[],take:[],pan:0,tone1b:'auto',tone2b:'',tpitchb:0,troundb:55,pvolb:60,panb:0,miclevel:50,early:0,cents:0,presets:[],preset:0,playlists:[],playlist:0,style:{}};
+const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,bhajan:9,ctimes:{},bonly:false,cpos:'low',bset:'all',blen:2,brep:0,loop:false,taal:'Keherwa',beats:{},climb:0,climbEvery:4,climbTo:240,tvol:70,dvol:70,mvol:50,mstyle:'claps',pvol:60,svol:60,tone1:'auto',tone2:'',tpitch:0,tround:50,swhen:'15',speeds:{},songs:[],take:[],pan:0,tone1b:'auto',tone2b:'',tpitchb:0,troundb:55,pvolb:60,panb:0,miclevel:50,early:0,cents:0,presets:[],preset:0,playlists:[],playlist:0,style:{}};
 const DEFAULTS=JSON.parse(JSON.stringify(S));       // what each setting looks like, to check a saved setup against
 try{Object.assign(S,JSON.parse(localStorage.getItem('harmonium')||'{}'))}catch{}
 S.dSa=S.dPa=false;                                   // never open with a drone sounding
@@ -898,6 +899,7 @@ if(!Number.isInteger(S.cents)||Math.abs(S.cents)>50)S.cents=0;
 if(!Array.isArray(S.take))S.take=[];
 if(!Array.isArray(S.songs))S.songs=[];
 if(!S.speeds||typeof S.speeds!=='object')S.speeds={};
+if(S.speeds.taan==null&&S.speeds.raga)S.speeds.taan=S.speeds.raga;   // the sapat taan once shared the raga's speed
 if(!S.beats||typeof S.beats!=='object')S.beats={};
 if(!S.ctimes||typeof S.ctimes!=='object')S.ctimes={};
 const save=()=>{try{localStorage.setItem('harmonium',JSON.stringify(S))}catch{}};
@@ -1365,11 +1367,13 @@ function paintRaga(){
     +row(-5,'Sapat taan',[taanOf()],S.raga==='r:Mishra Shivranjani'?'A fast straight run, from the bhajan sheet.':'A fast straight run, made by this app from the notes above.');
   $('phrases').insertAdjacentHTML('beforeend',scale.raga&&!scale.pakad?'<li><h3>Pakad</h3><p class="sub">No source found yet. If your teacher gave you one, use that.</p></li>':'');
   $('cphrases').innerHTML=$('phrases').innerHTML;$('cragas').querySelector('h2').textContent=scale.title;
-  $('cquick').innerHTML=parts().filter(i=>i<-3).map(i=>{const n=i===-4?pakadName():PARTS[i][0];return`<button class="btn" data-hear="${i}" data-say="\u25b8 ${n}">\u25b8 ${n}</button>`}).join('');
+  $('cquick').innerHTML=parts().filter(i=>i<-3).map(i=>{const n=i===-4?pakadName():PARTS[i][0],of=i===-4?'raga':'taan',by=(v,t,say)=>`<button class="btn" data-of="${of}" data-by="${v}" aria-label="${n} ${say} by 5">${t}</button>`;
+    return`<div><button class="btn" data-hear="${i}" data-say="\u25b8 ${n}">\u25b8 ${n}</button>${by(-5,'\u22125','slower')}<output data-of="${of}">${Math.round(DIAL[of].get())} bpm</output>${by(5,'+5','faster')}</div>`}).join('');
   $('about').querySelector('.note').textContent='A dot above a letter is the higher octave, a dot below the lower. On the keyboard this raga’s keys are marked, with Sa in red.'
     +(inScale.has(7)?'':' It has no Pa, so use the Sa drone without the Pa drone.');
 }
 const setLesson=n=>{stopPlay();S.lesson=n;step=0;$('lesson').value=n;drawTune();save()};
+$('cquick').addEventListener('click',e=>{const {of,by}=e.target.closest('button')?.dataset||{};if(by)setSpeed(DIAL[of],DIAL[of].get()+ +by)});
 for(const id of ['phrases','cphrases','cquick'])$(id).addEventListener('click',e=>{
   const {hear,learn}=e.target.closest('button')?.dataset||{};if(!hear&&!learn)return;
   const again=hear&&playing==='hear'&&S.lesson===+hear;setLesson(+(hear||learn));if(again)return;
@@ -1427,7 +1431,7 @@ for(const b of document.querySelectorAll('[data-loop]'))b.onclick=()=>{S.loop=!S
 paintLoop();
 $('hear').onclick=()=>playing==='hear'?stopPlay():hear();
 // Speed is remembered for each tune, and once for all the parts of ragas. Songs count two notes to a beat, as their sheets do.
-const NORMAL=140,speedKey=()=>S.lesson<0?'raga':S.lesson;
+const NORMAL=140,speedKey=()=>S.lesson===-5?'taan':S.lesson<0?'raga':S.lesson;
 const normal=k=>LESSONS[k]?.bpm||NORMAL,bpm=(k=speedKey())=>Math.max(30,Math.min(240,+S.speeds[k]||normal(k)));
 // The speed the shared clock runs at, in counts a minute: a bhajan has two counts to a beat, everything else one.
 const counts=()=>{const t=tune();return t.words||t.own?2:1};
@@ -1435,10 +1439,13 @@ const taalBpm=()=>Math.max(30,Math.min(480,+S.beats[S.taal]||TAALS[S.taal].bpm))
 const DIAL={
   tune:{get:()=>bpm(),normal:()=>normal(speedKey()),set:v=>S.speeds[speedKey()]=v,max:240},
   raga:{get:()=>bpm('raga'),normal:()=>NORMAL,set:v=>S.speeds.raga=v,max:240},
+  taan:{get:()=>bpm('taan'),normal:()=>NORMAL,set:v=>S.speeds.taan=v,max:240},
   // While a tune plays, the tabla's speed is the tune's.
   get chords(){return this.taal},
   taal:{get:taalBpm,normal:()=>TAALS[S.taal].bpm,set:v=>{if(playing==='hear')S.speeds[speedKey()]=Math.max(30,Math.min(240,v/counts()));else S.beats[S.taal]=v},max:480}};
+function setSpeed(d,v){if(tabla)tabla.base=null;d.set(Math.max(30,Math.min(d.max,v)));retime();paintSpeed();save()}
 function paintSpeed(){
+  for(const o of document.querySelectorAll('#cquick output'))o.textContent=Math.round(DIAL[o.dataset.of].get())+' bpm';
   for(const b of document.querySelectorAll('.speed')){
     const d=DIAL[b.dataset.speed],v=d.get(),n=d.normal();
     b.querySelector('input').value=v;b.querySelector('output').textContent=`${Math.round(v)} bpm`+(v===n?'':`, normal is ${n}`);
@@ -1447,7 +1454,7 @@ function paintSpeed(){
   paintBig();
 }
 for(const b of document.querySelectorAll('.speed')){
-  const d=DIAL[b.dataset.speed],set=v=>{if(tabla)tabla.base=null;d.set(Math.max(30,Math.min(d.max,v)));retime();paintSpeed();save()};
+  const d=DIAL[b.dataset.speed],set=v=>setSpeed(d,v);
   b.addEventListener('input',e=>set(+e.target.value));b.addEventListener('change',e=>e.target.blur());
   b.addEventListener('click',e=>{const by=e.target.closest('button')?.dataset.by;if(by)set(d.get()+ +by);const x=e.target.closest('button')?.dataset.times;if(x)set(d.get()*x)});
   // Tap in time: the average of the last four gaps sets the speed; a long pause starts again.
@@ -2103,7 +2110,7 @@ const APART=['songs','ctimes','take','presets','preset','playlists','playlist','
 const BYHAND=['raga','sa','trans','tuning','names','reeds','sound','size','latch','taal','bhajan'];
 function snapshot(){
   const s=JSON.parse(JSON.stringify(S));for(const k in s)if(!(k in DEFAULTS)||APART.includes(k))delete s[k];
-  return{...s,beats:{[S.taal]:tabla?.base?.bpm??taalBpm()},speeds:{raga:bpm('raga'),[speedKey()]:bpm()},style:{[S.taal]:styleId()}};   // only the speeds in use
+  return{...s,beats:{[S.taal]:tabla?.base?.bpm??taalBpm()},speeds:{raga:bpm('raga'),taan:bpm('taan'),[speedKey()]:bpm()},style:{[S.taal]:styleId()}};   // only the speeds in use
 }
 function fits(k,v){
   const d=DEFAULTS[k],el=$(k);if(!(k in DEFAULTS)||APART.includes(k)||v==null)return false;
@@ -5732,11 +5739,15 @@ const ALSO={"5": "Other chords in the book: for “Purana Purusha Sathya Sai Nat
 "386": "Other chords in the book for “Tujhako Mera Pranam Sai Rama”: {Ab} {B} {G} {Eb}.",
 "389": "The line “Sathya Nam Sathya Nam Sathya Nam Ji Bolo” is sung as often as you like. The book gives only one count per line (sung through once)."};
 const KIND={'':['',4,7],m:['m',3,7],'5':['5',7],'\u00b0':['dim',3,6],'5b':['(\u266d5)',4,6],'5b7+':['maj7\u266d5',4,6,11],'7':['7',4,7,10],'4':['sus4',5,7],'#5':['aug',4,8],m6:['m6',3,7,9]};
-// A chord named in the book's key, moved to the person's Sa: its name here, and its keys from the F below middle C up, close together.
+// A chord named in the book's key, moved to the person's Sa: its name here, and its keys. Low: from the F below middle C up, close
+// together. High: the same an octave up. Rising: up from its own root, itself counted up from Sa.
 function chordAt(name,key){
   const read=x=>{const [,c,sign,kind]=/^([A-G])([#b]?)(.*)$/.exec(x);return[WEST.indexOf(c)+(sign==='#'?1:sign==='b'?-1:0),kind]};
   const [root,kind]=read(name),low=((root-read(key)[0]+S.sa)%12+12)%12,[label,...up]=KIND[kind];
-  return{name:WEST[low]+label,keys:[0,...up].map(x=>53+(low+x+7)%12).sort((a,b)=>a-b)};
+  const notes=[0,...up];let keys=notes.map(x=>53+(low+x+7)%12).sort((a,b)=>a-b);
+  if(S.cpos==='high')keys=keys.map(m=>m+12);
+  if(S.cpos==='rise'){const from=saBase()+((low-S.sa)%12+12)%12;keys=notes.map(x=>from+x);if(keys.at(-1)>HI)keys=keys.map(m=>m-12)}
+  return{name:WEST[low]+label,keys};
 }
 // Finding a bhajan: spelling is loose, since "Shri", "Sri" and "Śrī" are all written.
 const plainly=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/w/g,'v').replace(/aa/g,'a').replace(/ee/g,'i').replace(/oo/g,'u').replace(/ey\b/g,'e').replace(/([kgcjtdpbs])h/g,'$1').replace(/(.)\1/g,'$1');
@@ -5813,8 +5824,9 @@ function hold(x){                                    // keys that both chords sh
   const was=holding;for(const m of x.keys)press(m,'play');
   for(const m of was)if(!x.keys.includes(m))release(m,'play');
   holding=x.keys;held=x.name;
-  // On a small screen, bring all the keys that chords use into view: F below middle C up to E.
-  const at=whites.indexOf(53);if(here==='chording'&&!fingers.size&&(first>at||first+shown<at+7)&&shown<whites.length){first=at;layout()}
+  // On a small screen, bring the chord into view: all the keys that low or high chords use, or this chord when they rise.
+  const low=S.cpos==='rise'?whites.findLastIndex(m=>m<=x.keys[0]):whites.indexOf(S.cpos==='high'?65:53),top=S.cpos==='rise'?whites.findIndex(m=>m>=x.keys.at(-1)):low+6;
+  if(here==='chording'&&!fingers.size&&(first>low||first+shown<=top)&&shown<whites.length){first=first>low||top-low+1>=shown?low:top-shown+1;layout()}
 }
 function stepTo(i){                                    // by hand: any tune or play-along stops
   if(playing)stopPlay();if(!steps.length)return;
@@ -5873,7 +5885,8 @@ function chordRun(){
   const finish=()=>{const d=timeOf(round)-clock();if(S.loop)return step();if(d>.004)timers[0]=setTimeout(finish,Math.min(40,d*1000));else{stopPlay();spot=-1;paintChords()}};
   step();paintChords();awake();
 }
-for(const id of ['bset','blen','brep'])$(id).value=S[id];
+if(!['low','high','rise'].includes(S.cpos))S.cpos='low';
+for(const id of ['bset','blen','brep','cpos'])$(id).value=S[id];
 function toRaga(key){if(key===S.raga)return drawChords();S.raga=key;$('raga').value=key;chooseRaga()}
 function toBhajan(n){
   stopPlay();S.bhajan=+n;const b=BHAJANS[n],N=TAALS[S.taal].beats.length;
@@ -5927,6 +5940,10 @@ for(const [id,by] of [['cnext',1],['cback',-1]]){     // as the finger lands, so
   $(id).addEventListener('pointerdown',e=>{if(!e.button)go()});$(id).addEventListener('click',e=>{if(!e.detail)go()});
 }
 $('cagain').onclick=()=>{stopPlay();spot=-1;paintChords();$('sheet').firstChild.classList.add('now');showLine();paintChords()};
+$('cpos').onchange=e=>{                              // the place in the song is kept, and a held chord moves at once
+  S.cpos=e.target.value;const at=spot,on=!!held&&!playing,along=playing==='chords';stopPlay();drawChords();spot=at;
+  if(along)chordRun();else if(on&&steps[at])hold(steps[at]);paintChords();awake();save();e.target.blur();
+};
 $('cplay').onclick=()=>playing==='chords'?stopPlay():chordRun();
 $('cbook').onclick=()=>{$('sa').value=$('cbook').dataset.sa;$('sa').dispatchEvent(new Event('change',{bubbles:true}))};
 $('sheet').addEventListener('click',e=>{
