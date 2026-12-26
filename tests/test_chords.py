@@ -140,3 +140,85 @@ def test_the_whole_chord_shows_on_a_phone(tab):
     assert tab.evaluate("""[...document.querySelectorAll('#keys .on')].every(k=>{const r=k.getBoundingClientRect(),b=document.querySelector('#keys').getBoundingClientRect();
       return r.left>=b.left-1&&r.right<=b.right+1&&r.width>0})""")
     assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+def tap_through(page, beats, bpm=240):
+    """Tap the given counts, in time with the running tabla."""
+    page.locator('.speed[data-speed="chords"] input').evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", bpm)
+    page.click("#ctap")
+    assert page.locator("#tapping").is_visible()
+    page.evaluate("""([beats,step])=>new Promise(done=>{const t0=performance.now()+80;const go=()=>{
+      if(!beats.length)return done();
+      if(performance.now()>=t0+beats[0]*step){beats.shift();document.querySelector('#taphere').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0}))}
+      setTimeout(go,4)};go()})""", [beats, 60000 / bpm])
+
+
+def test_tapped_timing_is_kept_and_played(tab):
+    tab.select_option("#bhajan", "14")                       # three lines, one chord in all
+    assert "guess" in tab.inner_text("#cfrom")
+    tap_through(tab, [8, 14, 24, 32])
+    assert "you tapped" in tab.inner_text("#cfrom")
+    kept = json.loads(tab.evaluate("localStorage.harmonium"))["ctimes"]["14"]
+    assert kept == {"lead": 0, "cycle": 8, "lines": [[6, 0], [10], [8]]}
+    assert tab.locator("#tapping").is_hidden()
+    assert tab.evaluate("document.querySelector('#chording [data-back=tabla]').textContent") == "Tabla: off"
+    tab.click("#cforget")
+    assert "guess" in tab.inner_text("#cfrom")
+
+
+def test_a_song_that_starts_before_sam(tab):
+    tab.select_option("#bhajan", "11")
+    # chords at 0 8 10 14 | the second line's start, then its chords | ...
+    tap_through(tab, [6, 14, 16, 20, 22, 26, 30, 32, 36, 38, 42, 44, 46, 50, 54])
+    kept = json.loads(tab.evaluate("localStorage.harmonium"))["ctimes"]["11"]
+    assert kept["lead"] == -2
+    assert kept["lines"] == [[16, 0, 8, 10, 14], [16, 4, 8, 10, 14], [16, 4, 6, 8, 12]]
+    tab.click("#chording [data-back=tabla]")
+    tab.evaluate(WATCH)
+    tab.click("#cplay")
+    tab.wait_for_function("seen.filter(s=>s[1]).length>=5", timeout=9000)
+    seen = [s for s in tab.evaluate("seen") if s[1]]
+    assert [round((t - seen[0][0]) / 250) for t, _ in seen][:5] == [0, 8, 10, 14, 20]
+
+
+def test_cancelling_the_tapping_keeps_nothing(tab):
+    tab.click("#ctap")
+    tab.click("#taphere")
+    tab.click("#tapstop")
+    assert tab.locator("#tapping").is_hidden()
+    assert lit(tab) == []
+    assert "guess" in tab.inner_text("#cfrom")
+
+
+def test_computer_keys_step_by_chord_and_by_line(tab):
+    here = "[...document.querySelectorAll('#sheet button.on')].map(b=>b.dataset.line+'.'+b.dataset.c)[0]"
+    tab.select_option("#bhajan", "11")
+    tab.evaluate("document.activeElement.blur()")
+    got = []
+    for key in ["Space", "Space", "ArrowRight", "ArrowLeft", "ArrowDown", "Space", "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowDown"]:
+        tab.keyboard.press(key)
+        got.append(tab.evaluate(here))
+    assert got == ["0.0", "0.1", "0.2", "0.1", "1.0", "1.1", "1.0", "0.0", "1.0", "2.0", "0.0"]
+    tab.keyboard.press("Home")
+    assert lit(tab) == []
+    tab.click("#cnext")                                      # a click does not take the keys away
+    tab.keyboard.press("Space")
+    assert tab.evaluate(here) == "0.1"
+
+
+def test_quick_presses_all_count(tab):
+    tab.evaluate("""()=>{for(let i=0;i<9;i++)document.querySelector('#cnext').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0}));
+      for(let i=0;i<4;i++)document.querySelector('#cback').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0}))}""")
+    assert tab.evaluate("[...document.querySelectorAll('#sheet button')].findIndex(b=>b.classList.contains('on'))") == 4
+
+
+@pytest.mark.parametrize("size", [(390, 844), (320, 568), (740, 360), (1280, 800)])
+def test_the_keys_and_the_line_stay_in_view(tab, size):
+    tab.set_viewport_size({"width": size[0], "height": size[1]})
+    tab.emulate_media(reduced_motion="reduce")
+    for _ in range(tab.locator("#sheet button").count()):
+        tab.click("#cnext")
+        tab.wait_for_timeout(20)
+        assert tab.evaluate("""()=>{const q=s=>document.querySelector(s).getBoundingClientRect(),n=q('#sheet .now'),k=q('#box'),c=q('#cstep');
+          return k.top>=-20&&n.top>=k.bottom-1&&n.bottom<=c.top+1}""")
+    assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth")
