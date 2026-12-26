@@ -10,8 +10,8 @@ iPhone, Android and desktop, and works offline; `sw.js`, `manifest.webmanifest` 
 - **Sound:** classic, mellow, bright, nasal or old, with brightness, shimmer and echo sliders.
 - **Ragas:** choose one of 78 ragas (or ten thaats) and the key Sa starts on; its keys are marked and a guide walks up and down it.
 - **Chord mode:** one-touch chords that the chosen raga's notes can form, on brass pads or `Z`–`/`, with the keys free for melody.
-- **Backing:** tabla and manjira in nine taals, in step with the tunes; a tanpura tuned to the raga; and a swarmandal to strum.
+- **Backing:** tabla, dholak and manjira in nine taals, in step with the tunes; a tanpura tuned to the raga; and a swarmandal to strum.
 - **Also:** choose which key is Sa, transpose, record and play back, and follow guided scales and tunes.
 
-The sound is synthesized with the Web Audio API, except the tabla: real strokes recorded by dio_333 (Freesound, CC0), taken from the Sonic Pi sample set.
+The sound is synthesized with the Web Audio API, except the drums. Tabla: real strokes recorded by dio_333 (Freesound, CC0), taken from the Sonic Pi sample set. Dholak: real strokes from [gbajpai10/Dholak](https://github.com/gbajpai10/Dholak), used with permission.
 The Help tab explains every control and lists the sources for the ragas.
