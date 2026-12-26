@@ -215,11 +215,78 @@ def test_says_where_recordings_are_kept(app):
     words = app.inner_text("#voicerec")
     for w in ["headphones", "never uploaded", "lost when you close"]:
         assert w in words
-    assert app.inner_text("#rec") == "Record"
+    assert app.inner_text("#rec") == "Record keys only"
 
 
 @pytest.mark.parametrize("size", [(320, 700), (390, 844), (1280, 900)])
 def test_fits_the_screen(app, size):
     app.set_viewport_size({"width": size[0], "height": size[1]})
     take(app, ms=1300)
+    assert app.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+def test_the_bar_shows_the_voice(app):
+    app.click("#vrec")
+    app.wait_for_function("document.querySelector('#vmeter').value>.2")
+    app.click("#vrec")
+    assert app.locator("#vmeter").is_hidden()
+
+
+def test_says_when_the_microphone_is_silent(app):
+    app.evaluate("window.micLoud=0")
+    app.click("#vrec")
+    app.wait_for_function("document.querySelector('#vrecsays').textContent.includes('no sound yet')", timeout=6000)
+    app.click("#vrec")
+    app.wait_for_function("document.querySelector('#vrecsays').textContent.includes('no voice in it')")
+    assert app.locator("#takes li").count() == 1
+
+
+def test_sound_paused_by_the_microphone_comes_back(app):
+    app.evaluate("""()=>{const g=navigator.mediaDevices.getUserMedia;navigator.mediaDevices.getUserMedia=async c=>{const s=await g(c);await apps[0].suspend();return s}}""")
+    take(app)
+    assert app.evaluate("levels(0)")["mic"] > .01
+
+
+def test_says_why_when_the_recorder_will_not_start(app):
+    app.evaluate("()=>{MediaRecorder.prototype.start=()=>{throw new DOMException('no','NotSupportedError')}}")
+    app.click("#vrec")
+    app.wait_for_function("document.querySelector('#vrecsays').textContent.includes('could not start (NotSupportedError)')")
+    assert app.inner_text("#vrec") == "Record voice and music"
+
+
+def test_an_insecure_page_says_so(app):
+    app.evaluate("()=>{Object.defineProperty(navigator,'mediaDevices',{value:undefined});Object.defineProperty(window,'isSecureContext',{value:false})}")
+    app.click("#vrec")
+    assert "https://music.pranaapp.org" in app.inner_text("#vrecsays")
+
+
+def test_a_phone_shares_the_file(app):
+    app.evaluate("""()=>{const m=matchMedia;window.matchMedia=q=>q==='(pointer:coarse)'?{matches:true}:m(q);
+      navigator.canShare=()=>true;navigator.share=async d=>{window.shared=d.files[0]}}""")
+    take(app)
+    app.click("#takes a")
+    assert app.inner_text("#takes a") == "Save or share"
+    assert app.evaluate("[shared.size>0,/^audio.(mp4|webm)$/.test(shared.type),/harmonium.*(m4a|webm)$/.test(shared.name)]") == [True, True, True]
+
+
+def test_the_chords_tab_records_chords_and_voice(app):
+    app.evaluate("location.hash='#chords'")
+    assert "Record" in app.inner_text("#crec")
+    app.click("#cnext")                                      # C minor in the first bhajan: G, C, E flat
+    app.click("#crec")
+    app.wait_for_function("document.querySelector('#crec').classList.contains('live')&&/0:0[1-9]/.test(document.querySelector('#crec').textContent)")
+    app.wait_for_timeout(1000)
+    app.click("#crec")
+    app.wait_for_selector("#chording #takes li")
+    got = app.evaluate("levels(0)")
+    assert got["mic"] > .01 and got["music"] > .002
+    app.evaluate("location.hash=''")
+    app.wait_for_selector("#playing #takes li")
+
+
+@pytest.mark.parametrize("size", [(320, 568), (390, 844), (740, 360)])
+def test_the_record_button_fits_the_bar(app, size):
+    app.set_viewport_size({"width": size[0], "height": size[1]})
+    app.evaluate("location.hash='#chords'")
+    assert app.evaluate("[...document.querySelectorAll('#cstep button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.width>=44})")
     assert app.evaluate("document.documentElement.scrollWidth<=innerWidth")

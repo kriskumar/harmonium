@@ -95,10 +95,10 @@ nav a.live::after{content:"";width:8px;height:8px;border-radius:50%;background:#
 body:is([data-at=learning],[data-at=chording]) #hint{margin:8px 0}body:is([data-at=learning],[data-at=chording]) #hint:empty{min-height:0}
 body:is([data-at=learning],[data-at=chording]) #stops,body:is([data-at=learning],[data-at=chording]).pumped :is(#bellows,#lid){display:none}
 #chording{padding-top:16px}#chording section+section{margin-top:32px}#tapping{margin:12px 0;padding:14px;border-radius:12px;background:var(--field)}#tapping p{margin:0 0 12px;font-weight:600}#taphere{width:100%;min-height:96px;font-size:24px;margin-bottom:10px;white-space:normal}#chording{padding-bottom:110px}@media(hover:none),(pointer:coarse){#ckeys{display:none}}
-kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#cquick{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:12px}#cquick>div{display:grid;grid-template-columns:minmax(0,142px) 48px 64px 48px;gap:6px;align-items:center}#cquick output{text-align:center;font-weight:600;white-space:nowrap}#cquick .btn{padding:0 8px}#cquick[hidden]{display:none}#cquick .btn{width:auto}#bshow{margin:8px 0 12px;width:auto}
+kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#crec b{color:#c4123f}#crec.live{background:#c4123f;color:#fff}#crec.live b{color:#fff}#chording #voicerec{scroll-margin-top:260px}#vmeter{width:100%;max-width:460px;height:18px;display:block;margin-top:6px}#voicerec label[hidden]{display:none}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#cquick{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:12px}#cquick>div{display:grid;grid-template-columns:minmax(0,142px) 48px 64px 48px;gap:6px;align-items:center}#cquick output{text-align:center;font-weight:600;white-space:nowrap}#cquick .btn{padding:0 8px}#cquick[hidden]{display:none}#cquick .btn{width:auto}#bshow{margin:8px 0 12px;width:auto}
 #ckeys{line-height:2;margin-bottom:14px}
 body[data-at=chording] #stage{position:sticky;top:0;z-index:3;background:var(--bg);box-shadow:0 8px 0 var(--bg),-12px 0 0 var(--bg),12px 0 0 var(--bg),0 10px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}body[data-at=chording] #shift{display:none}
-#cstep{position:fixed;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:minmax(64px,.5fr) 1fr 1.6fr;gap:8px;padding:10px max(14px,env(safe-area-inset-right),50vw - 380px) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left),50vw - 380px);background:var(--bg);box-shadow:0 -2px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}
+#cstep{position:fixed;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:minmax(52px,.45fr) 1fr 1.5fr minmax(60px,.5fr);gap:8px;padding:10px max(14px,env(safe-area-inset-right),50vw - 380px) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left),50vw - 380px);background:var(--bg);box-shadow:0 -2px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}
 #cstep[hidden]{display:none}#cstep .btn{min-height:68px;padding:4px 8px;line-height:1.2;overflow:hidden;user-select:none;-webkit-user-select:none}#cstep b{display:block;font-size:24px}#cstep small{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sheet li{cursor:pointer}#sheet button.next{box-shadow:0 0 0 3px var(--hot)}#chording .row+.row,#chording .speed+.row{margin-top:12px}
 #chordset{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:0}#chordset .btn{min-width:74px;padding:6px 12px;line-height:1.25;font-size:19px}#chordset small{display:block;font-size:14px;font-weight:500}
@@ -217,9 +217,19 @@ kbd{font:inherit;font-weight:700}
     <div class="row"><button class="btn" data-back="tabla"></button><button class="btn" data-back="dholak"></button><button class="btn" data-back="manjira"></button><button class="btn" data-back="tanpura"></button><button class="btn" id="strum">Strum swarmandal</button></div>
     <p class="note">Choose the taal, strings and speed in <a href="#backing">Backing</a>.</p>
   </section>
-  <section>
+  <section id="voicerec">
     <h2>Record</h2>
-    <div class="row"><button class="btn go" id="rec">Record</button><button class="btn" id="play" disabled>Play back</button></div>
+    <div class="row"><button class="btn go" id="vrec">Record voice and music</button><button class="btn" id="vrecmusic">Record music only</button><span id="vrectime" role="timer" aria-label="Recording time"></span></div>
+    <label hidden>Your voice<meter id="vmeter" min="0" max="1" value="0"></meter></label>
+    <p class="note" id="vrecsays" role="status"></p>
+    <div class="row"><label>Microphone level<input type="range" id="miclevel" min="0" max="100"></label><label><span>Move voice earlier: <span id="earlysays"></span></span><input type="range" id="early" min="0" max="400" step="10"></label></div>
+    <ol id="takes"></ol>
+    <p class="note">Wear headphones, or the microphone hears the music too. Recordings stay on this page and are never uploaded. They are lost when you close or reload it, unless you download them. <a href="#voice-help">More help</a></p>
+  </section>
+  <section id="keysrec">
+    <h2>Keys only</h2>
+    <div class="row"><button class="btn" id="rec">Record keys only</button><button class="btn" id="play" disabled>Play back</button></div>
+    <p class="note">Keeps just the keys you press, for practice. It leaves out your voice, the Chords tab and the drums: for those, use Record voice and music.</p>
   </section>
   <section id="setups">
     <h2>Saved setups</h2>
@@ -236,14 +246,6 @@ kbd{font:inherit;font-weight:700}
     <div id="listBody"><div class="row"><button class="btn go" id="listPrev">‹ Previous</button><button class="btn go" id="listNext">Next ›</button></div>
     <ol id="listItems"></ol>
     <div class="row"><label>Setup to add<select id="listPick"></select></label><button class="btn" id="listAdd">Add</button></div></div>
-  <section id="voicerec">
-    <h2>Record your voice</h2>
-    <div class="row"><button class="btn go" id="vrec">Record voice and music</button><button class="btn" id="vrecmusic">Record music only</button><span id="vrectime" role="timer" aria-label="Recording time"></span></div>
-    <p class="note" id="vrecsays" role="status"></p>
-    <div class="row"><label>Microphone level<input type="range" id="miclevel" min="0" max="100"></label><label><span>Move voice earlier: <span id="earlysays"></span></span><input type="range" id="early" min="0" max="400" step="10"></label></div>
-    <ol id="takes"></ol>
-    <p class="note">Wear headphones, or the microphone hears the music too. Recordings stay on this page and are never uploaded. They are lost when you close or reload it, unless you download them. <a href="#voice-help">More help</a></p>
-  </section>
   <p class="note" style="margin:0">Small letters are the lower form of a note (r g d n); m is the natural Ma and M the sharp one. No sound on an iPhone? Switch off silent mode.</p>
 </div>
 </div>
@@ -314,7 +316,7 @@ kbd{font:inherit;font-weight:700}
     <div class="row"><button class="btn" id="cbook"></button></div>
     <p class="note" id="csource"></p>
   </section>
-  <div id="cstep" role="group" aria-label="Step through the chords"><button class="btn" id="cagain" aria-label="Start again"><b aria-hidden="true">«</b><small>Start</small></button><button class="btn" id="cback"></button><button class="btn go" id="cnext"></button></div>
+  <div id="cstep" role="group" aria-label="Step through the chords"><button class="btn" id="cagain" aria-label="Start again"><b aria-hidden="true">«</b><small>Start</small></button><button class="btn" id="cback"></button><button class="btn go" id="cnext"></button><button class="btn" id="crec" aria-label="Record voice and music"><b aria-hidden="true">●</b><small>Record</small></button></div>
 </div>
 <div id="ragas" hidden>
   <p id="noraga">Choose a raga at the top to see its aaroha, avaroha, pakad and sapat taan, and to hear or learn each one.</p>
@@ -403,7 +405,7 @@ kbd{font:inherit;font-weight:700}
     <ol><li>Choose a raga at the top, and the key that Sa starts on.</li><li>Play the keys marked in gold. Red is Sa, your home note.</li><li>Open Learn and follow the yellow key to walk up and down the raga, or press Hear it to listen first.</li><li>Switch on Tabla, Dholak, Manjira or Tanpura under the keyboard to play along with.</li><li>Pull out Chord mode when you want chords under the melody.</li></ol>
   </section>
   <section><h2>The tabs</h2>
-    <table><tr><th>Play</th><td>The harmonium, with switches for the backing, and recording.</td></tr><tr><th>Learn</th><td>Scales, tunes and bhajans to hear, loop and follow on the keys. Add your own songs here.</td></tr><tr><th>Chords</th><td>Thirty bhajans with their words and chords, in any key, to play as you sing.</td></tr><tr><th>Raga</th><td>The aaroha, avaroha, pakad and sapat taan of the raga you choose.</td></tr><tr><th>Backing</th><td>Tabla, dholak, manjira, tanpura and swarmandal.</td></tr><tr><th>Settings</th><td>Reeds and sound, tuning, key names, volume and chords.</td></tr></table>
+    <table><tr><th>Play</th><td>The harmonium, with switches for the backing, and recording.</td></tr><tr><th>Learn</th><td>Scales, tunes and bhajans to hear, loop and follow on the keys. Add your own songs here.</td></tr><tr><th>Chords</th><td>The 399 bhajans of a chord book, in any key, to play as you sing.</td></tr><tr><th>Raga</th><td>The aaroha, avaroha, pakad and sapat taan of the raga you choose.</td></tr><tr><th>Backing</th><td>Tabla, dholak, manjira, tanpura and swarmandal.</td></tr><tr><th>Settings</th><td>Reeds and sound, tuning, key names, volume and chords.</td></tr></table>
     <p>Whatever is playing carries on when you change tabs. Stop all, at the top, or Esc silences everything.</p>
   </section>
   <section><h2>Practice tools</h2>
@@ -468,8 +470,8 @@ kbd{font:inherit;font-weight:700}
     <p>Record keeps your latest take, chords included. Playback uses the reeds and sound you have chosen now, so you can hear one take in different ways.</p>
   </section>
   <section id="voice-help"><h2>Recording your voice</h2>
-    <p>On the Play tab, Record voice and music asks for your microphone, then records you together with everything the page plays: harmonium, drums, tanpura and swarmandal. Record music only leaves the microphone off. The other Record button keeps only the harmonium keys you press.</p>
-    <p>Wear headphones. Your voice is not played back to you while you sing. Make a short test first: if your voice is too quiet or too loud, change Microphone level. The main Volume changes how loud the music is, for you and in the recording.</p>
+    <p>On the Play and Chords tabs, Record voice and music asks for your microphone, then records you together with everything the page plays: harmonium, drums, tanpura and swarmandal. Record music only leaves the microphone off. The other Record button keeps only the harmonium keys you press.</p>
+    <p>While you record, the Your voice bar moves when the microphone hears you; if it stays still, a message says so. On a phone, Save or share opens the share sheet, where Save to Files keeps the recording. Wear headphones. Your voice is not played back to you while you sing. Make a short test first: if your voice is too quiet or too loud, change Microphone level. The main Volume changes how loud the music is, for you and in the recording.</p>
     <p>Your voice reaches the recording a little after the music, because sound takes time to get to your ears and back in through the microphone. With wires this is usually too short to notice; with Bluetooth it can be a fifth of a second or more. If your voice sounds late, raise Move voice earlier and record again. It holds back the music in the recording by that much, not in your ears. It can’t change a recording you already made.</p>
     <p>Keep this page open and in front while you record; a phone may stop the sound otherwise. Stop all ends the recording and keeps it. Download the ones you want, because closing or reloading the page removes them.</p>
   </section>
@@ -1859,7 +1861,7 @@ $('rec').onclick=()=>{
   if(!recording){stopPlay();recording=[];$('rec').textContent='Stop';$('play').disabled=true}
   else{
     releaseAll();
-    const ev=recording;recording=null;$('rec').textContent='Record';
+    const ev=recording;recording=null;$('rec').textContent='Record keys only';
     if(ev.length){const t0=ev[0][0];S.take=ev.map(([t,m,on])=>[Math.round(t-t0),m,on]);save()}
     $('play').disabled=!S.take.length;
   }
@@ -1870,29 +1872,45 @@ $('rec').onclick=()=>{
 let mixOut,voice=null,takeNo=0;                      // mixOut: the last node before the speakers. voice: the recording being made
 const MICSAYS={NotAllowedError:'The microphone is not allowed. Allow it in your browser’s settings for this page, or record the music only.',NotFoundError:'No microphone was found. Connect one, or record the music only.'};
 const micGain=()=>(S.miclevel/50)**2,mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const voiceSays=t=>$('vrecsays').textContent=t;
+const voiceSays=t=>{$('vrecsays').textContent=t;if(t&&!voice)showTakes()};
 const quietTakes=()=>{for(const a of document.querySelectorAll('#takes audio'))a.pause()};
 function closeMic(me){
   if(!me.mic)return;
   me.stream?.getTracks().forEach(t=>t.stop());
-  try{navigator.audioSession.type='playback'}catch{}
+  if(!me.rec)playbackAgain();                        // else once the recorder has finished: on an iPhone the change interrupts sound
+}
+const playbackAgain=()=>{try{navigator.audioSession.type='playback'}catch{}};
+// Opening the microphone can pause all sound on a phone. Wait until the sound clock moves again.
+async function soundRuns(){
+  const t=ctx.currentTime;
+  for(let i=0;i<30;i++){if(ctx.state!=='running')ctx.resume().catch(()=>{});await new Promise(f=>setTimeout(f,100));if(ctx.state==='running'&&ctx.currentTime>t)return true}
+  return false;
 }
 function paintVoiceRec(){
   $('vrec').textContent=!voice?'Record voice and music':voice.rec?'Stop recording':'Cancel';
+  $('vmeter').parentNode.hidden=!voice?.ear;
+  $('crec').classList.toggle('live',!!voice);$('crec').setAttribute('aria-label',voice?'Stop recording':'Record voice and music');
+  $('crec').innerHTML=voice?`<b>\u25a0</b><small>${voice.rec?'0:00':'Wait'}</small>`:'<b>\u25cf</b><small>Record</small>';
   $('vrecmusic').disabled=!!voice;if(!voice)$('vrectime').textContent='';
   awake();
 }
 async function startVoiceRec(mic){
   if(!window.MediaRecorder||!audio())return voiceSays('This browser cannot record sound. Try a newer one.');
+  if(mic&&!navigator.mediaDevices?.getUserMedia)return voiceSays(isSecureContext?'This browser does not let the page use a microphone. You can still record the music only.':'The microphone works only on the secure address: open https://music.pranaapp.org and try again.');
   quietTakes();deafen();const me=voice={mic};paintVoiceRec();
+  try{await recordVoice(me,mic)}
+  catch(e){if(voice===me){stopVoiceRec();voiceSays(`The recording could not start (${e.name||'unknown reason'}). Close other apps that use the microphone, then try again.`)}}
+}
+async function recordVoice(me,mic){
   if(mic){
     voiceSays('Allow the microphone if your browser asks.');
     try{navigator.audioSession.type='play-and-record'}catch{}   // iPhones give no microphone sound under 'playback'
     try{me.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
     catch(e){if(voice===me){stopVoiceRec();voiceSays(MICSAYS[e.name]||'The microphone could not be used. Another app may have it. You can still record the music only.')}return}
     if(voice!==me)return closeMic(me);                 // cancelled while the browser was asking
-    audio();
   }
+  if(mic&&!await soundRuns()){if(voice===me){stopVoiceRec();voiceSays('Your device paused the sound when the microphone opened. Press Record again.')}return}
+  if(voice!==me)return closeMic(me);
   // Only the recording gets the voice. A delay on the music here moves the voice earlier against it.
   const out=ctx.createMediaStreamDestination(),late=ctx.createDelay(1),sum=ctx.createGain(),cap=ctx.createWaveShaper(),nodes=[late,sum,cap];
   late.delayTime.value=mic?S.early/1000:0;sum.gain.value=.25;
@@ -1901,21 +1919,34 @@ async function startVoiceRec(mic){
   mixOut.connect(late).connect(sum).connect(cap).connect(out);
   if(mic){
     const src=ctx.createMediaStreamSource(me.stream);me.gain=ctx.createGain();me.gain.gain.value=micGain();
-    src.connect(me.gain).connect(sum);nodes.push(src,me.gain);
+    const ear=me.ear=ctx.createAnalyser();ear.fftSize=16384;
+    src.connect(me.gain).connect(sum);src.connect(ear);nodes.push(src,me.gain,ear);
     me.stream.getTracks()[0].addEventListener('ended',()=>{if(voice===me){stopVoiceRec();voiceSays('The microphone stopped, so the recording ended.')}});
   }
   // MP4 first: it opens on the most devices.
   const type=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
-  const rec=me.rec=new MediaRecorder(out.stream,{mimeType:type,audioBitsPerSecond:192000}),parts=[],t0=ctx.currentTime;
+  const rec=me.rec=new MediaRecorder(out.stream,{...type&&{mimeType:type},audioBitsPerSecond:192000}),parts=[],t0=ctx.currentTime;
   me.secs=()=>ctx.currentTime-t0;
   rec.ondataavailable=e=>parts.push(e.data);
   rec.onstop=()=>{
     if(voice===me)stopVoiceRec();
     mixOut.disconnect(late);for(const n of nodes)n.disconnect();
-    addTake(new Blob(parts,{type:rec.mimeType}),me.length);
+    if(mic)playbackAgain();
+    const blob=new Blob(parts,{type:rec.mimeType});
+    if(!blob.size)return voiceSays('Nothing was recorded. Close other apps that use sound, then try again.');
+    addTake(blob,me.length);if(mic&&!me.heard)voiceSays('This recording has no voice in it: the microphone gave no sound. Check that no other app is using it, and which microphone your headphones chose.');
   };
+  rec.onerror=()=>{if(voice===me){stopVoiceRec();voiceSays('The recording stopped because of a fault in the browser. What was recorded is kept.')}};
   rec.start();voiceSays('');
-  const tick=()=>$('vrectime').textContent=mmss(me.secs());tick();me.timer=setInterval(tick,250);paintVoiceRec();
+  // Show that the microphone hears something, and say so when it does not.
+  const wave=new Float32Array(16384),tick=()=>{
+    $('vrectime').textContent=mmss(me.secs());$('crec').lastChild.textContent=mic&&!me.heard&&me.secs()>3?'No voice':mmss(me.secs());if(ctx.state!=='running')ctx.resume().catch(()=>{});
+    if(!me.ear)return;
+    me.ear.getFloatTimeDomainData(wave);const top=wave.reduce((a,x)=>Math.max(a,Math.abs(x)),0);
+    $('vmeter').value=Math.min(1,Math.sqrt(top*S.miclevel/50));
+    if(top>.002){if(!me.heard&&me.secs()>3)voiceSays('');me.heard=true}
+    else if(!me.heard&&me.secs()>3&&!$('vrecsays').textContent)voiceSays('The microphone gives no sound yet. Sing a little louder, or check which microphone is in use.');
+  };tick();me.timer=setInterval(tick,250);paintVoiceRec();
 }
 function stopVoiceRec(){                             // ends the recording and keeps it
   const me=voice;if(!me)return;
@@ -1927,14 +1958,22 @@ function addTake(blob,length){
   const url=URL.createObjectURL(blob),li=document.createElement('li'),name=`Recording ${++takeNo}`;
   const file='harmonium-'+new Date().toLocaleString('sv').replace(/[^\d]+/g,'-')+(blob.type.includes('mp4')?'.m4a':'.webm');
   li.innerHTML=`<b>${name}, ${length}</b><audio controls src="${url}" aria-label="${name}"></audio><div class="row"><a class="btn go" href="${url}" download="${file}" aria-label="Download ${name}">Download</a><button class="btn" aria-label="Delete ${name}">Delete</button></div>`;
+  // A home-screen app on an iPhone cannot download a file: its share sheet has Save to Files.
+  const sent=matchMedia('(pointer:coarse)').matches&&new File([blob],file,{type:blob.type.split(';')[0]});
+  if(sent&&navigator.canShare?.({files:[sent]})){
+    const a=li.querySelector('a');a.textContent='Save or share';a.setAttribute('aria-label',`Save or share ${name}`);
+    a.onclick=e=>{e.preventDefault();navigator.share({files:[sent]}).catch(e=>{if(e.name!=='AbortError')voiceSays('Sharing did not work here. Try again, or record in Safari.')})};
+  }
   const del=li.querySelector('button');
   del.onclick=()=>{
     if(del.textContent==='Delete'){del.textContent='Tap again to delete';del.setAttribute('aria-label','Tap again to delete '+name);return}
     li.querySelector('audio').pause();li.remove();URL.revokeObjectURL(url);
   };
-  $('takes').prepend(li);
+  $('takes').prepend(li);showTakes();
 }
 $('vrec').onclick=()=>voice?stopVoiceRec():startVoiceRec(true);
+$('crec').onclick=()=>$('vrec').click();
+const showTakes=()=>{if(here==='chording')$('voicerec').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'})};   // the recording, or why there is none
 $('vrecmusic').onclick=()=>startVoiceRec(false);
 for(const [id,normal] of [['miclevel',50],['early',0]]){
   if(!Number.isFinite(S[id]))S[id]=normal;
@@ -5982,6 +6021,8 @@ function tab(){                                      // whatever is playing carr
   const h=location.hash,was=here;
   here={'#learn':'learning','#chords':'chording','#raga':'ragas','#backing':'backing','#tabla':'backing','#settings':'settings','#help':'guide'}[h]||(HELP.includes(h)?'guide':'playing');
   if(was!==here)releaseAll();
+  // One recorder, on whichever of the two pages is open.
+  if(here==='chording')$('chording').firstElementChild.after($('voicerec'));else if(here==='playing')$('keysrec').before($('voicerec'));
   document.body.dataset.at=here;
   for(const id in PAGES){$(id).hidden=id!==here;$(PAGES[id]).setAttribute('aria-current',id===here?'page':'false')}
   $('stage').hidden=!['playing','learning','chording'].includes(here);$('choose').hidden=here==='guide'||here==='settings';
