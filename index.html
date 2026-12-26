@@ -95,7 +95,8 @@ nav a.live::after{content:"";width:8px;height:8px;border-radius:50%;background:#
 body:is([data-at=learning],[data-at=chording]) #hint{margin:8px 0}body:is([data-at=learning],[data-at=chording]) #hint:empty{min-height:0}
 body:is([data-at=learning],[data-at=chording]) #stops,body:is([data-at=learning],[data-at=chording]).pumped :is(#bellows,#lid){display:none}
 #chording{padding-top:16px}#chording section+section{margin-top:32px}#tapping{margin:12px 0;padding:14px;border-radius:12px;background:var(--field)}#tapping p{margin:0 0 12px;font-weight:600}#taphere{width:100%;min-height:96px;font-size:24px;margin-bottom:10px;white-space:normal}#chording{padding-bottom:110px}@media(hover:none),(pointer:coarse){#ckeys{display:none}}
-kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#ckeys{line-height:2;margin-bottom:14px}
+kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#bshow{margin:8px 0 12px;width:auto}
+#ckeys{line-height:2;margin-bottom:14px}
 body[data-at=chording] #stage{position:sticky;top:0;z-index:3;background:var(--bg);box-shadow:0 8px 0 var(--bg),-12px 0 0 var(--bg),12px 0 0 var(--bg),0 10px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}body[data-at=chording] #shift{display:none}
 #cstep{position:fixed;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:minmax(64px,.5fr) 1fr 1.6fr;gap:8px;padding:10px max(14px,env(safe-area-inset-right),50vw - 380px) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left),50vw - 380px);background:var(--bg);box-shadow:0 -2px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}
 #cstep[hidden]{display:none}#cstep .btn{min-height:68px;padding:4px 8px;line-height:1.2;overflow:hidden;user-select:none;-webkit-user-select:none}#cstep b{display:block;font-size:24px}#cstep small{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -132,7 +133,7 @@ main a{color:inherit;font-weight:600}
 .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 48px;padding-bottom:48px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 label{display:grid;gap:3px;font-weight:600;font-size:15px;flex:1 1 130px}
-select,.btn,input[type=number]{min-height:44px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:600 16px Mukta,system-ui,sans-serif;padding:0 14px;width:100%}
+select,.btn,input[type=number],input[type=search]{min-height:44px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:600 16px Mukta,system-ui,sans-serif;padding:0 14px;width:100%}
 .btn{width:auto;cursor:pointer;touch-action:manipulation}
 .btn:disabled{opacity:.5;cursor:default}
 .btn:is([data-loop],[data-back])[aria-pressed=true]{background:var(--ink);color:var(--field)}
@@ -282,12 +283,15 @@ kbd{font:inherit;font-weight:700}
 <div id="chording" hidden>
   <section>
     <h2>Bhajan chords</h2>
-    <p class="note" style="margin:0 0 12px">Sing, and press Next as you reach each chord. It holds until the next one. Tap any chord or line to jump there.</p>
-    <p class="note" id="ckeys">On this computer: <kbd>Space</kbd> or <kbd>→</kbd> next chord, <kbd>←</kbd> back, <kbd>↓</kbd> <kbd>↑</kbd> next or previous line, <kbd>Home</kbd> start again, <kbd>Esc</kbd> stop.</p>
-    <div class="row"><label style="flex:3 1 260px">Bhajan<select id="bhajan"></select></label><label>Chords to play<select id="bset"><option value="all">All chords</option><option value="few">Fewer chords</option><option value="drone">Drone only</option></select></label></div>
+    <div class="row"><label style="flex:3 1 150px">Find a bhajan<input type="search" id="bfind" placeholder="Words or number" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" id="bonly" style="flex:1 1 150px;padding:0 6px;align-self:end"></button></div>
+    <div class="row"><label style="flex:3 1 260px"><span>Bhajan<span id="bcount" role="status"></span></span><select id="bhajan"></select></label></div>
+    <p id="braga"></p><button class="btn" id="bshow" hidden></button>
     <ol id="chordset" aria-label="Chords in this bhajan"></ol>
     <ol id="sheet"></ol>
     <p class="note" id="alsotry" hidden></p>
+    <div class="row"><label>Chords to play<select id="bset"><option value="all">All chords</option><option value="few">Fewer chords</option><option value="drone">Drone only</option></select></label></div>
+    <p class="note" style="margin:0 0 12px">Sing, and press Next as you reach each chord. It holds until the next one. Tap any chord or line to jump there.</p>
+    <p class="note" id="ckeys">On this computer: <kbd>Space</kbd> or <kbd>→</kbd> next chord, <kbd>←</kbd> back, <kbd>↓</kbd> <kbd>↑</kbd> next or previous line, <kbd>Home</kbd> start again, <kbd>Esc</kbd> stop.</p>
   </section>
   <section>
     <h2>Play along</h2>
@@ -489,6 +493,7 @@ kbd{font:inherit;font-weight:700}
   </section>
   <section id="chords-help"><h2>Bhajan chords</h2>
     <p>The Chords tab has 30 bhajans with their chords above the words. Choose one, sing, and tap a chord when you reach its word. The keys stay at the top while the words scroll, and the large buttons at the bottom show the chord behind and the chord ahead. On a computer, Space or the right arrow is next, the left arrow is back, down and up move by a line, and Home starts again. Tap a line to jump to its first chord.</p>
+    <p>Under the bhajan is the raga it is based on, as Sai Rhythms lists it. Choosing a bhajan puts that raga at the top, so its keys are marked. To go the other way, press Only this raga and choose a raga at the top: the list then shows only the bhajans in it. Close to and mixed mean the tune does not keep strictly to the raga. A bhajan can be sung to more than one tune, so yours may differ.</p>
     <table><tr><th>Sa</th><td>The chords move to the Sa you choose at the top. Use the book’s key brings back the printed one.</td></tr>
       <tr><th>All chords</th><td>Every chord the book prints.</td></tr>
       <tr><th>Fewer chords</th><td>Leaves out chords the book puts in brackets, which it says may be omitted.</td></tr>
@@ -844,7 +849,7 @@ Sathya Sai charanam pranamamyaham = S':.5 R':.5 S' D P | P P P g | R:.5 R:.5 g:2
 }
 
 // ---------- saved settings (this browser only) ----------
-const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,bhajan:9,ctimes:{},bset:'all',blen:2,brep:0,loop:false,taal:'Keherwa',beats:{},climb:0,climbEvery:4,climbTo:240,tvol:70,dvol:70,mvol:50,mstyle:'claps',pvol:60,svol:60,tone1:'auto',tone2:'',tpitch:0,tround:50,swhen:'15',speeds:{},songs:[],take:[],pan:0,tone1b:'auto',tone2b:'',tpitchb:0,troundb:55,pvolb:60,panb:0,miclevel:50,early:0,cents:0,presets:[],preset:0,playlists:[],playlist:0,style:{}};
+const S={reeds:3,sound:'classic',bright:50,shimmer:25,echo:35,action:35,bass:false,male:true,male2:false,female:true,coupler:false,trem:false,chord:false,raga:'',thaat:'Bilawal',size:3,latch:0,dSa:false,dPa:false,auto:true,sa:0,trans:0,tuning:'equal',names:'s',vol:75,lesson:0,bhajan:9,ctimes:{},bonly:false,bset:'all',blen:2,brep:0,loop:false,taal:'Keherwa',beats:{},climb:0,climbEvery:4,climbTo:240,tvol:70,dvol:70,mvol:50,mstyle:'claps',pvol:60,svol:60,tone1:'auto',tone2:'',tpitch:0,tround:50,swhen:'15',speeds:{},songs:[],take:[],pan:0,tone1b:'auto',tone2b:'',tpitchb:0,troundb:55,pvolb:60,panb:0,miclevel:50,early:0,cents:0,presets:[],preset:0,playlists:[],playlist:0,style:{}};
 const DEFAULTS=JSON.parse(JSON.stringify(S));       // what each setting looks like, to check a saved setup against
 try{Object.assign(S,JSON.parse(localStorage.getItem('harmonium')||'{}'))}catch{}
 S.dSa=S.dPa=false;                                   // never open with a drone sounding
@@ -2174,7 +2179,7 @@ setups.draw();
 // through, and the words, with each chord where the book prints it. "~" marks a chord the book puts in brackets: it may be left out.
 // The book's brackets that run over several lines mean only that the drone can replace those chords, so they are not marked.
 const BHAJANS={};
-for(const b of `9|40|Bb|o
+for(const b of `9|40|Bb|o|Kirwani|r:Kirwani
 22 [Bbm]Anātha Bandho Sāī Pra[F]bho
 21 Apa[Ebm]rādha Ksha[Eb°]mā Karo [~F]Sāī Pra[Bbm]bho
 10 [Bbm]Anātha Bandho Sāī Pra[F]bho
@@ -2187,7 +2192,7 @@ for(const b of `9|40|Bb|o
 10 [Bbm]Hridaya Man[Gb]dir Se [Ebm]Mat Jā[F]o
 22 Chara[Ebm]ṇa Amrita [Eb°]Sevā [F]Dījo Pra[Bbm]bho
 
-10|40|Eb|o
+10|40|Eb|o|Yaman|r:Yaman
 21 [Eb]Antara [Bb]Jyo[F]ti Ja[Eb5b]lāo [Eb]Sāī
 21 Brahmā Sanātani [Eb5b]Dayā Ka[Eb]ro
 21 Dayā Karo Hey [F]Pūrṇa Jyo[Eb]tirmaya
@@ -2195,19 +2200,19 @@ for(const b of `9|40|Bb|o
 21 [Bb]Dīna Dayāmayī [F]Patita [Eb]Pāvanī
 22 [Bb]Sāī Jaga[F]jananī [Eb]Dayā Karo
 
-11|41|F|o
+11|41|F|o|Bhupali|r:Bhupali
 22 [F]Antar Jyoti Namo Para[Bb]mātma [C]Jyoti Na[F]mo
 22 Akhanḍa Jyoti Na[C]mo Mama [~Gm]Jīvana [~C]Jyoti Na[F]mo
 22 Antaryāmī Na[C]mo Jaya [Bb]Sadguru [C]Sāī Na[F]mo
 
-12|41|F#|o
+12|41|F#|o|close to Pilu|r:Pilu
 21 [F#m]Antaraṅga Sāī A[B]nātha [E]Nāthā [F#m]Sāī
 21 [F#]Dīna Bandhu Sāī [E]Karuṇa Sindhu [F#m]Sāī
 11 Antaraṅga Sāī A[B]nātha [E]Nāthā [F#m]Sāī
 21 [B]Rāma Krishna Shiva Shakti Prema Rūpa Sāī
 21 [B]Yuga Ava[~E]tāra Bābā [F#m]Shrī Sathya Sāī
 
-13|42|C|o
+13|42|C|o|Malkauns|r:Malkauns
 22 [Cm]Antar[Bb]yāmī [Ab]Sāī Mu[Cm]rārī
 21 Dīna Dukhi[Ab]yon Ke [Bb]Tuma Hita[Cm]kārī
 11 Antar[Ab]yāmī [Bb]Sāī Mu[Cm]rārī
@@ -2222,20 +2227,20 @@ for(const b of `9|40|Bb|o
 22 Ātmā Svarūpa Kā Liṅga
 22 Mahā Sāī Shiva Liṅga
 
-15|42|Eb|o
+15|42|Eb|o|Darbari Kanada|r:Darbari Kanada
 21 [Ebm]Āo Pyāre [Db]Nayana Hamāre [B]Sāī Ha[Db]māre [Ebm]Āo
 21 Tuma Bina Koī [Db]Nahīn Rakhavāle
 22 [B]Tuma Bina [Db]Kaun Sa[Ebm]hāre
 22 Tuma Bina [~Db]Kaun Sa[B]hāre [Db]Āo Sāī [Ebm]Pyāre
 
-16|43|F|
+16|43|F||close to Darbari Kanada|r:Darbari Kanada
 21 [Fm]Aravinda Lochana [C]Ārata Ja[Fm]nāvanā
 21 Sāī Nā[Db]rāyaṇā [Eb]Sathya Nā[Fm]rāyaṇā
 10 [Eb]Aravinda [Fm]Lochana [C]Ārata Ja[Fm]nāvanā
 21 [Ab]Īshvaramba [Eb]Nandana [Fm]Dosha Ni[Ab]vāraṇā
 22 [Db]Parama Nirañjana [Eb]Hey Shu[Fm]bhānanā
 
-17|43|D|
+17|43|D||Maand|
 21 [D]Ayodhyā Shi[G]romāni [F#]Dasharatha [D]Rāma
 11 Sāketa [G]Ranjana [F#]Kaivalya [D]Dhama
 11 Sāketa [G]Ranjana [A]Kaivalya [D]Dhama
@@ -2255,19 +2260,19 @@ for(const b of `9|40|Bb|o
 21 Bolo Rām Sāī Rām [~G]Bolo Sathya [~A]Sāī Rām
 01 Bolo [D]Rām Rām [A]Rām [~C]Bolo [D]Shyām Shyām [A]Shyām
 
-19|44|Db|o
+19|44|Db|o|Bhupali|r:Bhupali
 21 [Db]Ayodhyā Vāsī [Gb]Rām Rām Rām [Ab]Dasharatha Nandana [Db]Rām
 21 Patita Pāvana [~Ab]Jānakī [Db]Jīvana [~Gb]Sītā [Ab]Mohana [Db]Rām
 22 [Db]Ayodhyā Vāsī Rām Rām Rām [Ab]Dasharatha Nandana Rām
 22 [Db]Patita Pāvana [Ab]Jānakī Jīvana [Gb]Sītā [Ab]Mohana [Db]Rām
 
-20|44|A|o
+20|44|A|o|Harikamboji (Khamaj scale)|t:Khamaj
 21 [A]Baḍā Chitta [D]Chora Vrin[A]dāvana San[~G]chārā
 21 Go[A]pālā Go[G]pālā Hey Muralī Go[A]pālā
 21 [D]Govardhanodhāra [A]Gopāla Bālā
 22 [G]Gopī Ma[D]nohara Rādhe Go[A]pālā
 
-21|45|D|o
+21|45|D|o|Shree (Carnatic)|
 21 [C]Bāla [~Am]Gopā[Dm]lā (Sāī)
 21 [C]Devakī [F]Nandana [Dm]Gopā[~Am]lā
 21 [C]Bāla [~Am]Gopā[Dm]lā (Sāī)
@@ -2278,7 +2283,7 @@ for(const b of `9|40|Bb|o
 21 [Dm]Nanda [~Am]Gopā[~Dm]lā Ā[C]nanda Gopā[Dm]lā
 22 Sāī [F]Gopā[Dm]lā [C]Sāī Bāla [~Am]Gopā[Dm]lā
 
-22|45|D|
+22|45|D||Bilawal|t:Bilawal
 21 [D]Bāla Gopāl [G]Jai Jai [A]Sāī [D]Shyām
 21 Prema Bharo [A]Dil Men Ha[G]māre [A]Sāī [D]Rām
 21 Ha[G]māre Sāī Rām Baḍe [C]Pyāre Sāī [D]Rām
@@ -2288,7 +2293,7 @@ for(const b of `9|40|Bb|o
 21 [G]Saṅga Raho Haradam [C]Hamāre [D]Sāī Rām
 22 Saṅga Ra[G]ho Ha[A]māre Sāī [D]Rām (Sāī)
 
-23|46|E|o
+23|46|E|o|Bhairavi|r:Bhairavi
 21 [Em]Beḍā [Am]Pāra Ka[Bm]ro Mere [Em]Sāī
 21 Uddhāra Ka[~C]ro Mere [~Em]Bābā
 11 Beḍā [Am]Pāra Ka[Bm]ro Mere [Em]Sāī
@@ -2297,7 +2302,7 @@ for(const b of `9|40|Bb|o
 22 [F]Raham Nazara Karo Sāī [Em]Bābā
 22 [Bm]Dayā Ka[Em]ro Sā[D]ī Kripā Ka[Em]ro
 
-24|46|Eb|o
+24|46|Eb|o|Yaman Kalyan|r:Yaman
 21 [Eb]Bhagavān Bhagavān Patita [Eb5b]Pāvana [Eb]Rām
 11 [~F]Sāī Patita [Eb5b]Pāvana [Eb]Rām
 22 [Bb]Dayā Karo [Eb]Dayā Karo [~F]Dayā Karo Bhaga[~Eb]vān
@@ -2306,7 +2311,7 @@ for(const b of `9|40|Bb|o
 11 [~F]Rakshā Ka[Eb5b]ro Bhaga[Eb]vān (Sāī)
 11 [~F]Sāī Kripā Ka[Eb5b]ro Bhaga[Eb]vān
 
-25|47|G|o
+25|47|G|o|Bilawal|t:Bilawal
 22 [G]Bhaja Mana Govinda [D]Gopā[G]la
 21 Govinda Gopā[C]la Gopā[G]la
 11 Bhaja Mana [~C]Govinda [D]Gopā[G]la
@@ -2322,7 +2327,7 @@ for(const b of `9|40|Bb|o
 21 [Ab]Rādhā Mādhava Shyāma Shyām Shyām
 22 [Bbm]Hare Rām [Gb]Hare Rām [Ab]Hare Krishna [Bbm]Hare Rām
 
-27|48|G|
+27|48|G||Pilu|r:Pilu
 21 [Gm]Bhajana Karo [F]Manavā [~Dm]Govinda Ha[Gm]re
 21 [G]Govinda Murā[C]rī Gopāla Mu[Bb]rārī
 11 [Gm]Bhajana Karo [F]Manavā [~Dm]Govinda Ha[Gm]re
@@ -2330,7 +2335,7 @@ for(const b of `9|40|Bb|o
 21 Rādhā [F]Mādhava [~Dm]Hey Giri[Bb]dhārī
 22 [Gm]Rādhā [~Dm]Mādhava [F]Hey Giri[Gm]dhārī
 
-28|48|C#|
+28|48|C#||Desh|r:Desh
 21 [C#]Bhaja[G#]re Rāma Charaṇ Sata[C#]kam Bha[G#]jare Rāma Cha[C#]raṇ
 21 [F#]Bhajare [G#]Jānakī Jīvana [C#]Rāmam
 21 Bhajare [G#]Rāma Bhad[F#]ra Chala [C#]Rāma[G#]m
@@ -2338,7 +2343,7 @@ for(const b of `9|40|Bb|o
 11 [G#]Bhajare [B]Shrī Rāma [F#]Rāmeti [G#]Rāmam
 11 Bhajare [B]Sāī Rāma [F#]Rāmeti [G#]Rāmam
 
-29|49|C#|o
+29|49|C#|o|close to Natabhairavi (minor scale)|t:Asavari
 21 [C#m]Bhajo Bhajo Rām [B]Sathya Sāī [C#m]Rām
 21 [F#m]Bhajo Bhajo [B]Shyām Sāī Ghaṇa[C#m]shyām
 11 Bhajo Bhajo Rām [B]Sathya Sāī [C#m]Rām
@@ -2347,7 +2352,7 @@ for(const b of `9|40|Bb|o
 21 [A]Patita [F#m]Pāvana [B]Sāī [C#m]Rām
 22 [F#m]Patita Pāvana [B]Sāī [C#m]Rām
 
-30|49|D|o
+30|49|D|o|Malkauns|r:Malkauns
 22 [Dm]Bhajo Bhajo Viṭṭhalā [C]Pāṇḍuraṅga [Dm]Viṭṭhalā
 21 Paṇḍarīnātha Pāṇḍuraṅga [C]Bhajomana [Dm]Viṭṭhalā
 11 Bhajo Bhajo Viṭṭhalā [C]Pāṇḍuraṅga [Dm]Viṭṭhalā
@@ -2355,7 +2360,7 @@ for(const b of `9|40|Bb|o
 21 [C]Parameshvarā Sathya Sāī Viṭṭhalā
 22 [Dm]Rakhumāī Viṭṭhalā [C]Raṅga Sāī [Dm]Viṭṭhalā
 
-31|50|Eb|o
+31|50|Eb|os|close to Brindavani Sarang|r:Brindavani Sarang
 22 [Eb]Bhajo Ghana Shyāma Bhajo Muralī Gopāla Bhajo
 22 [Db]Nanda Ke Lāla Bha[Ab]jo Rā[Eb]dhe
 10 Bhajo Ghana [~Db]Shyāma [~Bbm]Bhajo [Ab]Muralī Go[Eb]pāla Bhajo
@@ -2363,7 +2368,7 @@ for(const b of `9|40|Bb|o
 01 [Ab5]Mathurā Nātha
 22 [Db]Kamala Na[Ab]yana Hey [~B]Kaivalya [Eb]Dhāma
 
-32|50|Eb|o
+32|50|Eb|o|Bilawal|t:Bilawal
 22 [Eb]Bhajo Ghanashyāma Bhajo Sītā Rāma Bhajo [~Bb]Sathya Sāī [~Eb]Rām
 22 [Ab]Bhajo Ghanashyāma Bhajo [Eb]Rādhe Rādhe Shyāma Bhajo
 22 [Bb]Muralī Manohara Sāī Ghana[Eb]shyām
@@ -2371,7 +2376,7 @@ for(const b of `9|40|Bb|o
 22 [Ab]Mātā Pitā Guru Deva [~Bb]Sathya Sāī Mahā[Eb]deva
 22 [Bb]Muralī Manohara Sāī Ghana[Eb]shyām
 
-33|51|G|o
+33|51|G|o|Bilawal|t:Bilawal
 21 [G]Bhajo Mana [D]Nārāyaṇa [~G]Nārāyaṇa [C]Nārā[G]yaṇa
 11 Bhajo Mana Nārāyaṇa Nārāyaṇa [D]Nārā[G]yaṇa
 11 Lakshmī [D]Nārāyaṇa [~G]Nārāyaṇa [C]Nārā[G]yaṇa
@@ -2397,14 +2402,14 @@ for(const b of `9|40|Bb|o
 11 [C]Bhajo Mana [G]Yādava Bhajo Sāī [D]Rām
 21 [C]Pāṇḍuraṅga [G]Shrī Raṅga [D]Bhajo Mana [G]Rām (Jai Jai)
 
-35|52|A|ot
+35|52|A|ot|Harikamboji (Khamaj scale)|t:Khamaj
 21 [A]Bhajo Rādhe Govinda Bhajo [G]Shyāma Go[A]pāl
 21 Shyāma Go[D]pāla Bhajo [E]Muralī Go[A]pāl
 11 Bhajo Rādhe Go[G]vinda Bhajo [D]Shyāma Go[A]pāl
 22 Keshava Naraharī [~D]Shyāma Go[A]pāl
 22 [D]Mādhava Murahara [~E]Muralī Go[A]pāl
 
-36|53|F#|o
+36|53|F#|o|close to Bilawal|t:Bilawal
 21 [F#]Bhajore Bhāī Sāī Rām
 21 [B]Parthī Pu[C#]rishā Sāī [F#]Rām
 11 [F#]Bhajore Bhāī Sāī Rām
@@ -2415,7 +2420,7 @@ for(const b of `9|40|Bb|o
 11 [B]Shirdī Pu[C#]rishā Sāī [F#]Rām
 11 Putta[B]parthī Pu[C#]rishā Sāī [F#]Rām
 
-37|53|E|o
+37|53|E|o|Yaman Kalyan|r:Yaman
 22 [E]Bhajo Sītā Rām Bhajo Rādhe Shyām
 21 Govinda [A]Gopāla [B]Sāī Hare [E]Rām
 11 [E]Bhajo Sītā Rām Bhajo Rādhe Shyām
@@ -2424,7 +2429,7 @@ for(const b of `9|40|Bb|o
 11 [A#°]Varada Nārāyaṇa [B]Nayanabhi[E]rāma
 22 Govinda [A]Gopāla [B]Sāī Hare [E]Rām
 
-38|54|Eb|ot
+38|54|Eb|ot|Bairagi|r:Bairagi
 21 [Eb]Bhasma Bhūshitāṅga Sāī [Dbm6]Chandra Shekha[Eb]rā
 21 [Eb]Bhala [E]Netra [Eb]Shūla Dhārī Sāī Shaṅka[E]rā
 11 [Eb]Bhasma Bhūshitāṅga Sāī [Dbm6]Chandra Shekha[Eb]rā
@@ -2432,8 +2437,8 @@ for(const b of `9|40|Bb|o
 21 Hara Hara Hara [Dbm]Shiva Shambho Natana She[Eb]kharā
 21 Parthī Vāsa [Bb°]Sāī Deva Sāī Shaṅ[Eb]karā
 22 Sāī Shaṅka[E]rā Sathya [Dbm]Sāī Shaṅka[Eb]rā`.split('\n\n')){
-  const [head,...lines]=b.split('\n'),[n,page,key,kind]=head.split('|');
-  BHAJANS[n]={page,key,drone:kind.includes('o'),triple:kind.includes('t'),lines:lines.map(l=>{
+  const [head,...lines]=b.split('\n'),[n,page,key,kind,raga='',scale='']=head.split('|');
+  BHAJANS[n]={page,key,raga,scale,drone:kind.includes('o'),triple:/[ts]/.test(kind),booked:kind.includes('t'),lines:lines.map(l=>{
     const parts=l.slice(3).split(/\[(.*?)\]/),at=[];let words=parts[0];
     for(let i=1;i<parts.length;i+=2){at.push({k:words.length,name:parts[i].replace('~',''),spare:parts[i][0]==='~'});words+=parts[i+1]}
     return{times:[+l[0],+l[1]],words,at}})};
@@ -2446,6 +2451,23 @@ function chordAt(name,key){
   const [root,kind]=read(name),low=((root-read(key)[0]+S.sa)%12+12)%12,[label,...up]=KIND[kind];
   return{name:WEST[low]+label,keys:[0,...up].map(x=>53+(low+x+7)%12).sort((a,b)=>a-b)};
 }
+// Finding a bhajan: spelling is loose, since "Shri", "Sri" and "Śrī" are all written.
+const plainly=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/w/g,'v').replace(/aa/g,'a').replace(/ee/g,'i').replace(/oo/g,'u').replace(/ey\b/g,'e').replace(/([kgcjtdpbs])h/g,'$1').replace(/(.)\1/g,'$1');
+for(const b of Object.values(BHAJANS))b.find=plainly(b.lines.map(l=>l.words).join(' ')+' '+b.raga);
+const found=()=>{                                    // the numbers of the bhajans that fit the words typed and, if wanted, the raga at the top
+  const q=$('bfind').value.trim(),words=plainly(q).split(' ').filter(Boolean);
+  return Object.keys(BHAJANS).filter(n=>{const b=BHAJANS[n];return(!S.bonly||!S.raga||b.scale===S.raga)&&(/^\d+$/.test(q)?n.startsWith(q):words.every(w=>b.find.includes(w)))});
+};
+let listed='';
+function listBhajans(){
+  const list=found(),all=Object.keys(BHAJANS).length,key=list.join()+'|'+(list.includes(String(S.bhajan))?'':S.bhajan);
+  if(key!==listed){
+    listed=key;const row=n=>`<option value="${n}">${n}. ${BHAJANS[n].lines[0].words}</option>`,now=String(S.bhajan);
+    $('bhajan').innerHTML=(list.includes(now)?'':`<option value="${now}">Now: ${now}. ${BHAJANS[now].lines[0].words}</option>`)+list.map(row).join('');
+    $('bcount').textContent=list.length===all?`${all} in all`:list.length?`${list.length} found`:'none found';
+  }
+  $('bhajan').value=S.bhajan;
+}
 let bhajan,steps=[],spot=-1,held='';                  // steps: every chord in the order it is played; spot: the one reached
 const linesOf=()=>{const all=bhajan.lines.map((_,i)=>i);return S.brep?[0,1].flatMap(t=>all.flatMap(i=>Array(bhajan.lines[i].times[t]).fill(i))):all};
 // The chords of a line under the chosen setting. With a drone there is one, on the first line.
@@ -2453,7 +2475,7 @@ const shownIn=i=>S.bset==='drone'&&bhajan.drone?(i?[]:[{k:0,name:bhajan.key+'5'}
 function drawChords(){
   restChord();if(!BHAJANS[S.bhajan])S.bhajan=9;
   bhajan=BHAJANS[S.bhajan];const {key,lines,page}=bhajan,name=c=>chordAt(c.name,key),used=new Map();
-  $('bhajan').value=S.bhajan;const drone=$('bset').querySelector('[value=drone]');drone.disabled=!bhajan.drone;
+  listBhajans();const drone=$('bset').querySelector('[value=drone]');drone.disabled=!bhajan.drone;
   $('bset').value=S.bset==='drone'&&!bhajan.drone?'all':S.bset;
   $('sheet').innerHTML=lines.map((l,i)=>{
     const cs=shownIn(i);let html='',from=0;
@@ -2467,6 +2489,9 @@ function drawChords(){
     const [a,b]=l.times;
     return `<li data-line="${i}">${html}<span class="times">${a===b?a+'\u00d7':!b?`${a}\u00d7, first time only`:!a?`${b}\u00d7, second time only`:`${a}\u00d7, then ${b}\u00d7`}</span></li>`}).join('');
   $('chordset').innerHTML=[...used.values()].map(x=>`<li><button class="btn" data-name="${x.name}">${x.name}<small>${x.keys.map(m=>S.names==='s'?SARGAM[(m-S.sa+12)%12]:WEST[m%12]).join(' ')}</small></button></li>`).join('');
+  const plain=bhajan.scale.slice(2),shown=S.raga===bhajan.scale;
+  $('braga').textContent=bhajan.raga?`Raga: ${bhajan.raga}${bhajan.raga.includes(plain)&&plain||!plain?'':`, shown as ${bhajan.scale[0]==='t'?plain+' thaat':plain}`}`:'Raga: not found for this bhajan';
+  $('bshow').hidden=!bhajan.scale||shown;$('bshow').textContent=`Show ${plain}${bhajan.scale[0]==='t'?' thaat':''} on the keys`;
   const also=S.bset==='all'&&ALSO[S.bhajan]||S.bhajan==18&&ALSO[18];$('alsotry').hidden=!also;
   if(also)$('alsotry').textContent=also+(S.bhajan==12?['B','A','E','B'].map(n=>chordAt(n,key).name).join(', ')+'.':'');
   const book=chordAt(key,key),at=((WEST.indexOf(key[0])+(key[1]==='b'?-1:key[1]==='#'?1:0))%12+12)%12;
@@ -2478,6 +2503,7 @@ function drawChords(){
 }
 function paintChords(){
   if(!bhajan)return;
+  $('bonly').textContent='Only this raga: '+(S.bonly?'on':'off');$('bonly').setAttribute('aria-pressed',S.bonly);
   const s=steps[spot],line=running>=0?running:s?.line;
   for(const li of $('sheet').children)li.classList.toggle('now',+li.dataset.line===line);
   for(const b of $('sheet').querySelectorAll('button'))b.classList.toggle('on',!!held&&!!s&&+b.dataset.line===s.line&&+b.dataset.c===s.c);
@@ -2490,7 +2516,7 @@ function paintChords(){
   $('cplay').textContent=playing==='chords'?'Stop':'Play the chords';
   const N=TAALS[S.taal].beats.length;
   const {from}=timing();
-  $('ctaal').textContent=`Taal: ${S.taal}, ${N} beats. Change it in Backing.`+(bhajan.triple?' The book marks this bhajan as triple time (Dadra).':'');
+  $('ctaal').textContent=`Taal: ${S.taal}, ${N} beats. Change it in Backing.`+(bhajan.booked?' The book marks this bhajan as triple time (Dadra).':bhajan.triple?' Sai Rhythms lists this bhajan as 6 beats (Dadra).':'');
   $('cfrom').textContent=from==='own'?'The chords follow the timing you tapped.':'The book gives no timing, so this one is a guess from the long and short syllables. To get it right, set the timing by tapping.';
   $('blen').disabled=from!=='guess';$('cforget').hidden=from!=='own';
 }
@@ -2561,15 +2587,21 @@ function chordRun(){
   const finish=()=>{const d=timeOf(round)-clock();if(S.loop)return step();if(d>.004)timers[0]=setTimeout(finish,Math.min(40,d*1000));else{stopPlay();spot=-1;paintChords()}};
   step();paintChords();awake();
 }
-$('bhajan').innerHTML=Object.entries(BHAJANS).map(([n,b])=>`<option value="${n}">${n}. ${b.lines[0].words}</option>`).join('');
 for(const id of ['bset','blen','brep'])$(id).value=S[id];
-$('bhajan').onchange=e=>{
-  stopPlay();S.bhajan=+e.target.value;const N=TAALS[S.taal].beats.length;
+function toRaga(key){if(key===S.raga)return drawChords();S.raga=key;$('raga').value=key;chooseRaga()}
+function toBhajan(n){
+  stopPlay();S.bhajan=+n;const b=BHAJANS[n],N=TAALS[S.taal].beats.length;
   // Move to a taal that suits the song, unless the chosen one does.
-  const want=BHAJANS[S.bhajan].triple?(N%6?'Dadra':''):N%8?'Keherwa':'';
+  const want=b.triple?(N%6?'Dadra':''):N%8?'Keherwa':'';
   if(want){$('taal').value=want;$('taal').onchange({target:$('taal')})}
-  drawChords();save();e.target.blur();
-};
+  if(S.bonly)drawChords();else toRaga(b.scale);     // its raga goes on the keys, unless the raga is what the list is chosen by
+  save();
+}
+$('bhajan').onchange=e=>{toBhajan(e.target.value);e.target.blur()};
+$('bfind').oninput=()=>listBhajans();
+$('bfind').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const [n]=found();if(n){toBhajan(n);e.target.value='';listBhajans();e.target.blur()}}};
+$('bonly').onclick=()=>{S.bonly=!S.bonly;if(S.bonly&&!S.raga&&bhajan.scale)toRaga(bhajan.scale);drawChords();save()};
+$('bshow').onclick=()=>{toRaga(bhajan.scale);save()};
 for(const id of ['bset','blen','brep'])$(id).onchange=e=>{const along=playing==='chords';stopPlay();S[id]=id==='bset'?e.target.value:+e.target.value;drawChords();if(along)chordRun();save();e.target.blur()};
 // ---------- setting the timing by tapping ----------
 let taps=null;                                       // {list: what to tap in turn, at: the count of each tap}

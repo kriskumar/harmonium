@@ -222,3 +222,43 @@ def test_the_keys_and_the_line_stay_in_view(tab, size):
         assert tab.evaluate("""()=>{const q=s=>document.querySelector(s).getBoundingClientRect(),n=q('#sheet .now'),k=q('#box'),c=q('#cstep');
           return k.top>=-20&&n.top>=k.bottom-1&&n.bottom<=c.top+1}""")
     assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+def options(page):
+    return page.evaluate("[...document.querySelector('#bhajan').options].map(o=>o.value)")
+
+
+def test_a_bhajan_brings_its_raga_to_the_top(tab):
+    tab.select_option("#bhajan", "13")
+    assert tab.inner_text("#braga") == "Raga: Malkauns"
+    assert tab.input_value("#raga") == "r:Malkauns"
+    tab.select_option("#raga", "")
+    assert "Malkauns" in tab.inner_text("#bshow")
+    tab.click("#bshow")
+    assert tab.input_value("#raga") == "r:Malkauns"
+    assert tab.locator("#bshow").is_hidden()
+
+
+def test_only_the_raga_at_the_top(tab):
+    tab.select_option("#bhajan", "13")
+    tab.click("#bonly")
+    first = options(tab)
+    assert "13" in first and "30" in first and "9" not in first
+    tab.select_option("#raga", "r:Yaman")
+    assert "10" in options(tab) and "30" not in options(tab)
+    tab.click("#bonly")
+    assert len(options(tab)) > 29
+
+
+def test_finding_a_bhajan_by_words_or_number(tab):
+    tab.fill("#bfind", "ayodhya shiromani")
+    assert "17" in options(tab) and len(options(tab)) < 5
+    tab.press("#bfind", "Enter")
+    assert tab.input_value("#bhajan") == "17"
+    assert tab.input_value("#bfind") == ""
+    tab.fill("#bfind", "bhoomi zzz")
+    assert "none found" in tab.inner_text("#bcount")
+    assert tab.input_value("#bhajan") == "17"
+    tab.fill("#bfind", "38")
+    tab.press("#bfind", "Enter")
+    assert tab.input_value("#bhajan") == "38"
