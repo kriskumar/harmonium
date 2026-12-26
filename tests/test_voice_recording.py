@@ -1,0 +1,225 @@
+"""Recording the voice with the music. The microphone is a steady tone between the harmonium's overtones."""
+import re
+
+import pytest
+
+MIC = 3008  # Hz: between the 11th and 12th overtones of middle C
+
+SETUP = """
+const real=AudioContext;window.apps=[];
+window.AudioContext=class extends real{constructor(...a){super(...a);apps.push(this)}};
+window.asked=[];window.tracks=[];window.micLoud=.2;
+// Listen to whatever reaches the speakers and whatever is sent to be recorded.
+const join=AudioNode.prototype.connect;
+AudioNode.prototype.connect=function(to,...r){
+  if(to===this.context.destination){const a=window.speaker=this.context.createAnalyser();a.fftSize=32768;join.call(this,a)}
+  if(to instanceof MediaStreamAudioDestinationNode&&apps.includes(this.context)){const a=window.mixed=this.context.createAnalyser();a.fftSize=32768;join.call(this,a)}
+  return join.call(this,to,...r)};
+navigator.mediaDevices.getUserMedia=async c=>{
+  asked.push(c);if(window.refuse)throw new DOMException('no',window.refuse);
+  if(window.wait)await new Promise(r=>window.allow=r);
+  const x=new real(),o=x.createOscillator(),g=window.micGain=x.createGain(),d=x.createMediaStreamDestination();
+  o.frequency.value=%d;g.gain.value=micLoud;join.call(o,g);join.call(g,d);o.start();tracks.push(...d.stream.getTracks());return d.stream};
+window.made=[];window.gone=[];
+const mk=URL.createObjectURL,rv=URL.revokeObjectURL;
+URL.createObjectURL=b=>{const u=mk.call(URL,b);made.push(u);return u};URL.revokeObjectURL=u=>{gone.push(u);rv.call(URL,u)};
+window.level=(d,rate,f)=>{let a=0,b=0;for(let i=0;i<d.length;i++){const w=2*Math.PI*f*i/rate;a+=d[i]*Math.cos(w);b+=d[i]*Math.sin(w)}return 2*Math.hypot(a,b)/d.length};
+window.toneIn=(an,f)=>{const d=new Float32Array(an.fftSize);an.getFloatTimeDomainData(d);return level(d,an.context.sampleRate,f)};
+window.decode=async i=>{const b=await(await fetch(document.querySelectorAll('#takes a')[i].href)).arrayBuffer();
+  return{size:b.byteLength,audio:await new real().decodeAudioData(b)}};
+window.levels=async i=>{const {size,audio:a}=await decode(i),d=a.getChannelData(0),m=d.subarray(d.length>>2,(d.length>>2)*3);
+  return{size,secs:a.duration,music:level(m,a.sampleRate,261.63),mic:level(m,a.sampleRate,%d)}};
+""" % (MIC, MIC)
+
+
+@pytest.fixture
+def app(page):
+    page.add_init_script(SETUP)
+    page.reload()
+    return page
+
+
+def key(app, kind="keydown"):
+    app.evaluate("k=>dispatchEvent(new KeyboardEvent(k,{code:'KeyQ',key:'q',bubbles:true}))", kind)
+
+
+def take(app, button="#vrec", ms=1500):
+    n = app.locator("#takes li").count()
+    key(app)
+    app.click(button)
+    app.wait_for_function("document.querySelector('#vrec').textContent==='Stop recording'")
+    app.wait_for_timeout(ms)
+    app.click("#vrec")
+    app.wait_for_function("n=>document.querySelectorAll('#takes li').length>n", arg=n)
+    key(app, "keyup")
+
+
+def test_voice_and_music_are_both_recorded(app):
+    assert app.evaluate("asked.length") == 0
+    take(app)
+    r = app.evaluate("levels(0)")
+    assert r["size"] > 1000 and r["secs"] > 1
+    assert r["music"] > .005 and r["mic"] > .1, r
+    assert app.evaluate("asked") == [{"audio": {"echoCancellation": False, "noiseSuppression": False, "autoGainControl": False}}]
+
+
+def test_voice_never_reaches_the_speakers(app):
+    key(app)
+    app.click("#vrec")
+    app.wait_for_timeout(1200)
+    assert app.evaluate(f"toneIn(mixed,{MIC})") > .1
+    assert app.evaluate("toneIn(speaker,261.63)") > .005
+    assert app.evaluate(f"toneIn(speaker,{MIC})") < .002
+
+
+def test_music_only_needs_no_microphone(app):
+    take(app, "#vrecmusic")
+    r = app.evaluate("levels(0)")
+    assert r["music"] > .005 and r["mic"] < .002, r
+    assert app.evaluate("asked.length") == 0
+
+
+def test_microphone_is_released_after_stop(app):
+    take(app, ms=400)
+    assert app.evaluate("tracks.map(t=>t.readyState)") == ["ended"]
+    assert app.inner_text("#vrec") == "Record voice and music"
+
+
+@pytest.mark.parametrize("name,words", [("NotAllowedError", "not allowed"), ("NotFoundError", "No microphone"), ("NotReadableError", "could not be used")])
+def test_plain_message_when_the_microphone_fails(app, name, words):
+    app.evaluate("n=>window.refuse=n", name)
+    app.click("#vrec")
+    app.wait_for_function("w=>document.querySelector('#vrecsays').textContent.includes(w)", arg=words)
+    assert app.inner_text("#vrec") == "Record voice and music"
+    assert app.is_enabled("#vrecmusic")
+
+
+def test_plain_message_without_mediarecorder(app):
+    app.evaluate("delete window.MediaRecorder")
+    app.click("#vrec")
+    assert "cannot record" in app.inner_text("#vrecsays")
+    assert app.evaluate("asked.length") == 0
+
+
+def test_stop_all_keeps_the_recording(app):
+    app.click("#vrec")
+    app.wait_for_timeout(600)
+    app.click("#quiet")
+    app.wait_for_selector("#takes li")
+    assert app.evaluate("tracks[0].readyState") == "ended"
+
+
+def test_stop_all_while_the_browser_asks_cancels(app):
+    app.evaluate("window.wait=true")
+    app.click("#vrec")
+    app.click("#quiet")
+    app.evaluate("allow()")
+    app.wait_for_function("tracks[0]?.readyState==='ended'")
+    assert app.inner_text("#vrec") == "Record voice and music"
+    assert app.locator("#takes li").count() == 0
+
+
+def test_unplugged_microphone_keeps_what_was_recorded(app):
+    app.click("#vrec")
+    app.wait_for_timeout(600)
+    app.evaluate("tracks[0].dispatchEvent(new Event('ended'))")
+    app.wait_for_selector("#takes li")
+    assert "microphone stopped" in app.inner_text("#vrecsays")
+
+
+def test_time_shows_while_recording(app):
+    app.click("#vrecmusic")
+    app.wait_for_function("document.querySelector('#vrectime').textContent==='0:01'")
+
+
+def test_play_download_and_delete(app):
+    take(app, ms=700)
+    assert app.evaluate("(async()=>{const a=document.querySelector('#takes audio');await a.play();return !a.paused})()")
+    app.focus("#takes audio")
+    assert app.evaluate("document.querySelector('#takes audio').dispatchEvent(new KeyboardEvent('keydown',{code:'Space',bubbles:true,cancelable:true}))"), "Space belongs to the player"
+    app.keyboard.press("Escape")
+    assert app.evaluate("document.querySelector('#takes audio').paused")
+    with app.expect_download() as d:
+        app.click("#takes a")
+    kind = app.evaluate("fetch(document.querySelector('#takes a').href).then(r=>r.blob()).then(b=>b.type)")
+    ext = {"audio/mp4": "m4a", "audio/webm": "webm"}[kind.split(";")[0]]
+    assert re.fullmatch(r"harmonium-[\d-]+\." + ext, d.value.suggested_filename)
+    app.click("#takes button")
+    assert app.inner_text("#takes button") == "Tap again to delete"
+    app.click("#takes button")
+    assert app.locator("#takes li").count() == 0
+    assert app.evaluate("gone.length===1&&gone[0]===made[0]")
+
+
+@pytest.mark.parametrize("kinds,ext", [(["audio/mp4"], "m4a"), (["audio/webm;codecs=opus"], "webm")])
+def test_file_name_matches_the_type_the_browser_supports(app, kinds, ext):
+    """Safari-like and older Chrome-like support."""
+    app.evaluate("""k=>{window.MediaRecorder=class{static isTypeSupported(t){return k.includes(t)}
+      constructor(s,o){this.mimeType=o.mimeType;this.state='inactive'}start(){this.state='recording'}
+      stop(){this.state='inactive';setTimeout(()=>{this.ondataavailable({data:new Blob(['x'])});this.onstop()})}}}""", kinds)
+    app.click("#vrecmusic")
+    app.click("#vrec")
+    assert app.get_attribute("#takes a", "download").endswith("." + ext)
+
+
+def test_mic_level_changes_the_voice_and_is_remembered(app):
+    app.fill("#miclevel", "0")
+    app.reload()
+    assert app.input_value("#miclevel") == "0"
+    app.click("#vrec")
+    app.wait_for_timeout(1000)
+    assert app.evaluate(f"toneIn(mixed,{MIC})") < .002
+    app.fill("#miclevel", "50")
+    app.wait_for_timeout(1000)
+    assert app.evaluate(f"toneIn(mixed,{MIC})") > .1
+
+
+def test_bad_saved_values_fall_back(app):
+    app.evaluate("localStorage.setItem('harmonium',JSON.stringify({miclevel:'x',early:null}))")
+    app.reload()
+    assert (app.input_value("#miclevel"), app.input_value("#early")) == ("50", "0")
+
+
+def test_a_loud_voice_does_not_clip(app):
+    app.evaluate("window.micLoud=.9")
+    app.fill("#miclevel", "100")
+    key(app)
+    app.click("#vrec")
+    app.wait_for_timeout(1000)
+    peak = app.evaluate("(()=>{const d=new Float32Array(32768);mixed.getFloatTimeDomainData(d);return d.reduce((a,x)=>Math.max(a,Math.abs(x)),0)})()")
+    assert .8 < peak <= 1
+
+
+def gap(app, early):
+    """How long after the voice the music begins in the recording, in ms, when both begin together."""
+    app.evaluate("window.micLoud=0")
+    app.fill("#early", str(early))
+    app.click("#vrec")
+    app.wait_for_timeout(700)
+    app.evaluate("()=>{micGain.gain.value=.2;dispatchEvent(new KeyboardEvent('keydown',{code:'KeyQ',key:'q'}))}")
+    app.wait_for_timeout(1000)
+    app.click("#vrec")
+    app.wait_for_selector("#takes li")
+    return app.evaluate("""async f=>{const {audio:a}=await decode(0),d=a.getChannelData(0),r=a.sampleRate,n=Math.round(r*.02);
+      const start=f=>{const v=[];for(let i=0;i+n<d.length;i+=n/4|0)v.push(level(d.subarray(i,i+n),r,f));const top=Math.max(...v);return v.findIndex(x=>x>top*.4)*(n/4|0)/r*1000};
+      return start(261.63)-start(f)}""", MIC)
+
+
+def test_voice_can_be_moved_earlier(app):
+    first = gap(app, 0)
+    app.reload()
+    assert 240 < gap(app, 300) - first < 360
+
+
+def test_says_where_recordings_are_kept(app):
+    words = app.inner_text("#voicerec")
+    for w in ["headphones", "never uploaded", "lost when you close"]:
+        assert w in words
+    assert app.inner_text("#rec") == "Record"
+
+
+@pytest.mark.parametrize("size", [(320, 700), (390, 844), (1280, 900)])
+def test_fits_the_screen(app, size):
+    app.set_viewport_size({"width": size[0], "height": size[1]})
+    take(app, ms=1300)
+    assert app.evaluate("document.documentElement.scrollWidth<=innerWidth")
