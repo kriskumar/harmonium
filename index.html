@@ -90,12 +90,12 @@ nav a{min-height:44px;display:grid;place-items:center;padding:0 22px;border-radi
 nav a[aria-current=page]{background:var(--hot);color:var(--onhot)}
 nav a.live::after{content:"";width:8px;height:8px;border-radius:50%;background:#e8234f;box-shadow:0 0 0 2px #fff}nav a.live{grid-auto-flow:column;gap:7px}
 #title{flex:1 1 300px;display:flex;align-items:center;gap:18px}#quiet{background:var(--ink);color:var(--field)}#quiet:not(.live){visibility:hidden}
-@media(max-width:560px){nav{gap:4px}nav a{flex:1 1 auto;padding:0 5px;font-size:15px}h1{font-size:30px}#title{justify-content:space-between}}
-@media(max-width:374px){nav a{font-size:13px;padding:0 3px}}
+@media(max-width:560px){nav{gap:3px}nav a{flex:1 1 auto;padding:0 2px;font-size:15px}h1{font-size:30px}#title{justify-content:space-between}}
+@media(max-width:374px){nav a{font-size:12.5px;padding:0 1px}}
 body:is([data-at=learning],[data-at=chording]) #hint{margin:8px 0}body:is([data-at=learning],[data-at=chording]) #hint:empty{min-height:0}
 body:is([data-at=learning],[data-at=chording]) #stops,body:is([data-at=learning],[data-at=chording]).pumped :is(#bellows,#lid){display:none}
 #chording{padding-top:16px}#chording section+section{margin-top:32px}#tapping{margin:12px 0;padding:14px;border-radius:12px;background:var(--field)}#tapping p{margin:0 0 12px;font-weight:600}#taphere{width:100%;min-height:96px;font-size:24px;margin-bottom:10px;white-space:normal}#chording{padding-bottom:110px}@media(hover:none),(pointer:coarse){#ckeys{display:none}}
-kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#crec b{color:#c4123f}#crec.live{background:#c4123f;color:#fff}#crec.live b{color:#fff}#chording #voicerec{scroll-margin-top:260px}#mixh{font-size:19px;margin:18px 0 4px}#mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px 16px;margin-bottom:10px}#vmeter{width:100%;max-width:460px;height:18px;display:block;margin-top:6px}#voicerec label[hidden]{display:none}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#cquick{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:12px}#cquick>div{display:grid;grid-template-columns:minmax(0,142px) 48px 64px 48px;gap:6px;align-items:center}#cquick output{text-align:center;font-weight:600;white-space:nowrap}#cquick .btn{padding:0 8px}#cquick[hidden]{display:none}#cquick .btn{width:auto}#bshow{margin:8px 0 12px;width:auto}
+kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#crec b{color:#c4123f}#crec.live{background:#c4123f;color:#fff}#crec.live b{color:#fff}#chording #voicerec{scroll-margin-top:260px}#mparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 20px;margin:16px 0}#mplayer{flex-wrap:nowrap;align-items:center;margin-top:14px}#mplayer input{flex:1;min-width:0}#mplay{min-width:84px}#mtime{font-variant-numeric:tabular-nums}#mixh{font-size:19px;margin:18px 0 4px}#mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px 16px;margin-bottom:10px}#vmeter{width:100%;max-width:460px;height:18px;display:block;margin-top:6px}#voicerec label[hidden]{display:none}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#cquick{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:12px}#cquick>div{display:grid;grid-template-columns:minmax(0,142px) 48px 64px 48px;gap:6px;align-items:center}#cquick output{text-align:center;font-weight:600;white-space:nowrap}#cquick .btn{padding:0 8px}#cquick[hidden]{display:none}#cquick .btn{width:auto}#bshow{margin:8px 0 12px;width:auto}
 #ckeys{line-height:2;margin-bottom:14px}
 body[data-at=chording] #stage{position:sticky;top:0;z-index:3;background:var(--bg);box-shadow:0 8px 0 var(--bg),-12px 0 0 var(--bg),12px 0 0 var(--bg),0 10px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}body[data-at=chording] #shift{display:none}
 #cstep{position:fixed;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:minmax(52px,.45fr) 1fr 1.5fr minmax(60px,.5fr);gap:8px;padding:10px max(14px,env(safe-area-inset-right),50vw - 380px) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left),50vw - 380px);background:var(--bg);box-shadow:0 -2px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}
@@ -119,7 +119,7 @@ body[data-at=chording] #stage{position:sticky;top:0;z-index:3;background:var(--b
 #beats div{display:grid;grid-template-columns:repeat(var(--v),minmax(0,1fr));gap:6px}
 #beats i{font-style:normal;font-weight:700;font-size:20px;line-height:1.2;min-height:62px;display:grid;align-content:center;justify-items:center;border-radius:8px;background:var(--field);color:var(--ink)}
 #beats i.long{font-size:15px}#beats small{font-size:13px;font-weight:500}#beats i.on{background:#e8234f;color:#fff}
-#takes{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px}#takes b,#takes audio{display:block;width:100%}#takes .row{margin-top:8px}#takes a{display:grid;place-items:center;text-decoration:none}#vrectime{font-weight:700;font-size:20px;line-height:44px}
+#takes,#mixes{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px}#takes b,#takes audio,#mixes b,#mixes audio{display:block;width:100%}#takes .row,#mixes .row{margin-top:8px}#takes a,#mixes a{display:grid;place-items:center;text-decoration:none}#vrectime{font-weight:700;font-size:20px;line-height:44px}
 #guide{columns:2 340px;column-gap:48px;padding:14px 0 48px}
 #guide section{break-inside:avoid;padding-bottom:28px}
 #guide p,#guide li{max-width:66ch}#guide p+p,#guide table+p,#guide ul+p{margin-top:10px}
@@ -193,7 +193,7 @@ kbd{font:inherit;font-weight:700}
 </head>
 <body>
 <header>
-  <nav aria-label="Pages"><a href="#play" id="tabPlay">Play</a><a href="#learn" id="tabLearn">Learn</a><a href="#chords" id="tabChords">Chords</a><a href="#raga" id="tabRaga">Raga</a><a href="#backing" id="tabBacking">Backing</a><a href="#settings" id="tabSettings">Settings</a><a href="#help" id="tabHelp">Help</a></nav>
+  <nav aria-label="Pages"><a href="#play" id="tabPlay">Play</a><a href="#learn" id="tabLearn">Learn</a><a href="#chords" id="tabChords">Chords</a><a href="#raga" id="tabRaga">Raga</a><a href="#backing" id="tabBacking">Backing</a><a href="#mixer" id="tabMix">Mix</a><a href="#settings" id="tabSettings">Settings</a><a href="#help" id="tabHelp">Help</a></nav>
   <div id="title"><h1>Harmonium</h1><button class="btn" id="quiet">Stop all</button></div>
   <div class="row" id="choose" style="flex:1 1 330px"><label style="flex:2 1 170px">Raga<select id="raga"></select></label><label>Sa starts on<select id="sa"></select></label></div>
 </header>
@@ -343,7 +343,7 @@ kbd{font:inherit;font-weight:700}
   <h2>Tanpura</h2>
   <div class="row"><label>First string<select id="tone1"><option value="auto">Match the raga</option></select></label><label>Extra string<select id="tone2"><option value="">None</option></select></label><button class="btn go" data-start="tanpura"></button></div>
   <ol id="strings"></ol>
-  <div class="row"><label>Pitch<select id="tpitch"><option value="0">Low</option><option value="12">High</option></select></label><label>Time for one round<input type="range" id="tround" min="25" max="90" step="5"></label><label>Tanpura volume<input type="range" id="pvol" min="0" max="100"></label><label>Left / right balance<input type="range" id="pan" min="-100" max="100" step="10"></label></div>
+  <div class="row"><label>Pitch<select id="tpitch"><option value="0">Low</option><option value="12">High</option></select></label><label>Time for one round<input type="range" id="tround" min="25" max="90" step="5"></label><label>Tanpura volume<input type="range" id="pvol" min="0" max="100"></label><label>Tone, warm to bright<input type="range" id="ttone" min="0" max="100"></label><label>Left / right balance<input type="range" id="pan" min="-100" max="100" step="10"></label></div>
 </section>
 <section aria-label="Second tanpura">
   <h2>Second tanpura</h2>
@@ -357,6 +357,21 @@ kbd{font:inherit;font-weight:700}
   <div class="row"><button class="btn" id="strumup">Strum up</button><button class="btn" id="strumdown">Strum down</button><button class="btn go" data-start="swar"></button></div>
   <div class="row"><label>By itself, it strums<select id="swhen"><option value="8">Every 8 seconds</option><option value="15">Every 15 seconds</option><option value="30">Every 30 seconds</option><option value="sam">On beat 1 of the taal</option></select></label><label>Swarmandal volume<input type="range" id="svol" min="0" max="100"></label></div>
   <p class="note">Drag across the strings to play them. They are tuned to the raga you choose at the top.</p>
+</section>
+</div>
+<div id="mixing" hidden>
+<section>
+  <h2>Rebalance a recording</h2>
+  <p id="mixnone">There is nothing to rebalance yet. Use Record voice and music on the <a href="#play">Play</a> or <a href="#chords">Chords</a> tab, then come back here.</p>
+  <div id="mixer" hidden>
+    <label>Recording<select id="mtake"></select></label>
+    <div class="row" id="mplayer"><button class="btn go" id="mplay">Play</button><input type="range" id="mpos" min="0" value="0" step="0.1" aria-label="Position"><span id="mtime"></span></div>
+    <div id="mparts" role="group" aria-label="How loud"><label data-part="miclevel">Voice<input type="range" min="0" max="100"></label><label data-part="rharm">Harmonium and chords<input type="range" min="0" max="100"></label><label data-part="rdrum">Drums<input type="range" min="0" max="100"></label><label data-part="rstr">Tanpura and swarmandal<input type="range" min="0" max="100"></label><label data-part="early"><span>Move voice earlier: <span id="mearly"></span></span><input type="range" min="0" max="400" step="10"></label></div>
+    <div class="row"><button class="btn go" id="msave">Save as new recording</button><button class="btn" id="mback">Undo changes</button></div>
+    <p class="note" id="msays" role="status"></p>
+    <p class="note">Move the sliders while it plays. The first recording stays as it was. A new one is a WAV file, about 11 MB a minute. Like all recordings here, it is lost when you close or reload the page, unless you download it.</p>
+  </div>
+  <ol id="mixes"></ol>
 </section>
 </div>
 <div id="settings" class="cols" hidden>
@@ -474,7 +489,8 @@ kbd{font:inherit;font-weight:700}
   <section id="voice-help"><h2>Recording your voice</h2>
     <p>On the Play and Chords tabs, Record voice and music asks for your microphone, then records you together with everything the page plays: harmonium, drums, tanpura and swarmandal. Record music only leaves the microphone off. The other Record button keeps only the harmonium keys you press.</p>
     <p>While you record, the Your voice bar moves when the microphone hears you; if it stays still, a message says so. On a phone, Save or share opens the share sheet, where Save to Files keeps the recording. Wear headphones. Your voice is not played back to you while you sing. Make a short test first: if your voice is lost under the chords, lower Harmonium and chords or raise Voice, and try again. These sliders, and those for drums and strings, change only the recording. The main Volume changes only what you hear. Without headphones, choose Speaker and turn the Volume down: the phone then tries to remove the music from the microphone, though the voice may sound thinner.</p>
-    <p>Your voice reaches the recording a little after the music, because sound takes time to get to your ears and back in through the microphone. With wires this is usually too short to notice; with Bluetooth it can be a fifth of a second or more. If your voice sounds late, raise Move voice earlier and record again. It holds back the music in the recording by that much, not in your ears. It can’t change a recording you already made.</p>
+    <p>Your voice reaches the recording a little after the music, because sound takes time to get to your ears and back in through the microphone. With wires this is usually too short to notice; with Bluetooth it can be a fifth of a second or more. If your voice sounds late, raise Move voice earlier and record again. It holds back the music in the recording by that much, not in your ears. For a recording you already made, use the same slider on the Mix tab.</p>
+    <p><b>Changing the balance afterwards.</b> Press Rebalance under a recording, or open the Mix tab. Play it, move the sliders for the voice, harmonium, drums and strings until it sounds right, then press Save as new recording. The first one stays as it was. Only recordings made since you opened the page can be rebalanced, because a downloaded file no longer has separate parts. The page keeps the parts of about 7 minutes with everything playing, or 14 with voice and harmonium only, and lets go of the oldest first. The finished recordings all stay. Without headphones the microphone hears the music too, and that part moves with your voice.</p>
     <p>Keep this page open and in front while you record; a phone may stop the sound otherwise. Stop all ends the recording and keeps it. Download the ones you want, because closing or reloading the page removes them.</p>
   </section>
   <section id="backing-help"><h2>Tabla, dholak and manjira</h2>
@@ -489,11 +505,11 @@ kbd{font:inherit;font-weight:700}
     <p>Chautaal, Dhamar, Sooltaal and Tevra belong to the pakhawaj, an older two-headed drum. Here the tabla or dholak plays them with its nearest strokes: Din is the open Tun, and Te is a closed stroke. Tilwada and Jhoomra are for slow songs.</p>
   </section>
   <section><h2>Tanpura and swarmandal</h2>
-    <p>The tanpura is the drone behind most Indian classical music. Its strings are plucked in turn: a first string that suits the raga, two at Sa, then one an octave lower. The first string is usually Pa. For ragas without Pa it is Ma, or Ni in ragas such as Marwa and Puriya. Match the raga picks this for you, or choose any note yourself. The extra string makes it a five-string tanpura.</p>
+    <p>The tanpura is the drone behind most Indian classical music. Its strings are plucked in turn: a first string that suits the raga, two at Sa, then one an octave lower. The first string is usually Pa. For ragas without Pa it is Ma, or Ni in ragas such as Marwa and Puriya. Match the raga picks this for you, or choose any note yourself. The extra string makes it a five-string tanpura. Tone, on the first tanpura, makes both warmer or brighter.</p>
     <p>A second tanpura can play along, with its own strings, pitch, time and volume. Its plucks fall between those of the first. Use the balance sliders to put one to the left and the other to the right; headphones make this clearest.</p>
     <p>The Sa drone and Pa drone knobs are the harmonium’s own drones. Use them or the tanpura, or both.</p>
     <p>The swarmandal is a small harp that singers strum for a wash of the raga’s notes. Drag across its strings, use the strum buttons, or let it strum by itself. With no raga chosen it uses Bilawal, the major scale.</p>
-    <p>All the backing follows your Sa, Transpose, Fine tuning and Tuning. Each has its own volume, under the main one in Settings. The tabla and dholak are real ones, recorded stroke by stroke. Your browser builds the other three. The Record button for harmonium keys leaves the backing out; <a href="#voice-help">Record your voice</a> includes it.</p>
+    <p>All the backing follows your Sa, Transpose, Fine tuning and Tuning. Each has its own volume, under the main one in Settings. The tabla and dholak are real ones, recorded stroke by stroke. The tanpura is rebuilt from measurements of real strings, so each pluck swells and fades as they did. Your browser builds the manjira and swarmandal. The Record button for harmonium keys leaves the backing out; <a href="#voice-help">Record your voice</a> includes it.</p>
   </section>
   <section><h2>Saved setups</h2>
     <p>On the Play tab, set everything up for a song, press Save as new and give it a name. A setup holds the raga, Sa, taal, speeds, tanpura, volumes, sound, stops and the tune chosen on the Learn tab. Your songs and your recording are not part of it.</p>
@@ -756,7 +772,7 @@ Sooltaal|150|X2 02 22 32 02|Dha Dha Din Ta Ki.Te Dha Te.Te Ka.Ta Ga.Di Ga.Na
 Tevra|130|X3 22 32|Dha Din Ta Te.Te Ka.Ta Ga.Di Ga.Na`.split('\n').map(l=>{
   const [name,bpm,parts,theka]=l.split('|');let at=0;
   return [name,{bpm:+bpm,beats:theka.split(' ').map(x=>x.split('.')),groups:parts.split(' ').map(([mark,size])=>{const g={mark,size:+size,at};at+=g.size;return g})}]}));
-const SOURCES=[['Bhajan chords: Bhajan, Canto Devozionale, chord book for beginners (Mother Sai Publications)','https://www.sathyasai.org.pl/bhajans.PDF'],['Dholak strokes: gbajpai10/Dholak, used with permission','https://github.com/gbajpai10/Dholak'],['Sonic Pi samples: tabla strokes recorded by dio_333, public domain (CC0)','https://www.npmjs.com/package/supersonic-scsynth-samples'],['Ragajunglism: Hindustani tala index','https://ragajunglism.org/ragas/talas'],['Ragajunglism: swarmandal','https://ragajunglism.org/ragas/instruments/swarmandal'],['Wikipedia: Tanpura','https://en.wikipedia.org/wiki/Tanpura'],['Toss Levy: tanpura tuning variations','https://www.tosslevy.nl/tanpura/tuning-the-tanpura/tanpura-tuning-variations/'],['Ragajunglism: Hindustani raga index','https://ragajunglism.org/raga_index/'],['Wikipedia: list of Hindustani ragas','https://en.wikipedia.org/wiki/List_of_ragas_in_Hindustani_classical_music'],
+const SOURCES=[['Bhajan chords: Bhajan, Canto Devozionale, chord book for beginners (Mother Sai Publications)','https://www.sathyasai.org.pl/bhajans.PDF'],['Dholak strokes: gbajpai10/Dholak, used with permission','https://github.com/gbajpai10/Dholak'],['Sonic Pi samples: tabla strokes recorded by dio_333, public domain (CC0)','https://www.npmjs.com/package/supersonic-scsynth-samples'],['Freesound: Tanpura 10, a big tanpura recorded by sankalp, public domain (CC0)','https://freesound.org/people/sankalp/sounds/153262/'],['Freesound: tanpura strings recorded by luckylittleraven, public domain (CC0)','https://freesound.org/people/luckylittleraven/packs/23512/'],['Ragajunglism: Hindustani tala index','https://ragajunglism.org/ragas/talas'],['Ragajunglism: swarmandal','https://ragajunglism.org/ragas/instruments/swarmandal'],['Wikipedia: Tanpura','https://en.wikipedia.org/wiki/Tanpura'],['Toss Levy: tanpura tuning variations','https://www.tosslevy.nl/tanpura/tuning-the-tanpura/tanpura-tuning-variations/'],['Ragajunglism: Hindustani raga index','https://ragajunglism.org/raga_index/'],['Wikipedia: list of Hindustani ragas','https://en.wikipedia.org/wiki/List_of_ragas_in_Hindustani_classical_music'],
  ['Tanarang','https://tanarang.com/'],['Wikipedia: Teental','https://en.wikipedia.org/wiki/Teental'],['Wikipedia: Jhaptal','https://en.wikipedia.org/wiki/Jhaptal'],['Wikipedia: Ektal','https://en.wikipedia.org/wiki/Ektal'],['Wikipedia: Rupak Tala','https://en.wikipedia.org/wiki/Rupak_Tala'],['Wikipedia: Dadra','https://en.wikipedia.org/wiki/Dadra'],['Wikipedia: Kaharwa (Keherwa)','https://en.wikipedia.org/wiki/Kaharwa'],['University of Washington: thekas (Bhajani, Deepchandi)','https://sites.math.washington.edu/~gangolli/Music428Thekas.html'],['Sahapedia: tala in semi-classical music (Addha)','https://www.sahapedia.org/sites/default/files/The%20Concept%20of%20Tala%20in%20Semi-Classical%20Music.pdf'],['Artium Academy: ragas','https://artiumacademy.com/music-theory/hindustani-classical/ragas'],['Darbar','https://darbar.org/'],['Swarganga','https://www.swarganga.org/'],['Sangtar','https://www.sangtar.com/'],
  ['Meet Kalakar','https://meetkalakar.com/'],['Sharda','https://www.sharda.org/vocal/raga-jayjayvanti-intro'],['NIOS Hindustani music practical book','https://www.nios.ac.in/media/documents/Hindustani_Music_242/hindustanimusicpracticalbook2/ch_HMB2-1.pdf'],['Indian Classical Music','https://www.indianclassicalmusic.com/'],['Shankar Mahadevan Academy','https://shankarmahadevanacademy.com/'],['Bharatpedia: Bhoopeshwari','https://en.bharatpedia.org/wiki/Bhoopeshwari'],
  ['Swarajya: ragas of the Bhairav thaat','https://swarajyamag.com/amp/story/culture%2Fthe-bhairav-thaat-unexplored-ragas-associated-with-raga-bhairav']];
@@ -969,7 +985,7 @@ function audio(){
     const pre=ctx.createGain(),cap=ctx.createWaveShaper();pre.gain.value=.25;
     cap.curve=Float32Array.from({length:4097},(_,i)=>.95*Math.tanh((i/2048-1)*4));
     comp.connect(vol).connect(pre).connect(cap).connect(ctx.destination);parts4rec.rharm=[comp];
-    makeOuts();applyTrem();voicing();
+    makeOuts();loadTaper();applyTrem();voicing();
   }
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
   return ctx;
@@ -1159,7 +1175,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.
 // Keep the screen on while music plays, so the phone doesn't sleep in the middle of a song.
 let lock=null,asking=false;
 let holding=[],running=-1;                             // Chords tab: the keys now held, and the line being played along
-const music=()=>!!(playing||holding.length||S.dSa||S.dPa||tabla||tanpura||tanpura2||swar);
+const music=()=>!!(playing||holding.length||S.dSa||S.dPa||tabla||tanpura||tanpura2||swar||mixRun);
 async function awake(){
   $('quiet').classList.toggle('live',music()||!!voice);
   if(asking)return;asking=true;                      // one request at a time; the loop catches changes made meanwhile
@@ -1704,7 +1720,7 @@ for(const ev of ['input','click'])for(const k of ['taal','chords'])document.quer
 // ---------- tanpura ----------
 // Strings are plucked in turn: the first string, an optional extra, two at Sa, then the low Sa.
 // Settings, controls and volumes of the second tanpura end in 'b'; k below is '' for the first and 'b' for the second.
-let tanpura=null,tanpura2=null,twang=null,wire=null;
+let tanpura=null,tanpura2=null,wire=null;
 const TONES=[[7,'Pa'],[5,'Ma'],[11,'Ni'],[10,'Komal Ni'],[9,'Dha'],[8,'Komal Dha'],[4,'Ga']];
 for(const id of ['tone1','tone2','tone1b','tone2b'])$(id).insertAdjacentHTML('beforeend',TONES.map(([n,x])=>`<option value="${n}">${x}</option>`).join(''));
 // Pa if the raga has it, else Ma, else Ni, else Dha.
@@ -1713,10 +1729,10 @@ const strings=(k='')=>[firstTone(k)-12,...S['tone2'+k]===''?[]:[S['tone2'+k]-12]
 const tanSa=(k='')=>(S.sa>8?36:48)+S.sa+ +S['tpitch'+k];
 function drawStrings(k=''){$('strings'+k).innerHTML=strings(k).map(n=>`<li>${swara(n)}</li>`).join('')}
 const swara=n=>{const c=SARGAM[(n%12+12)%12];return n<0?c+'\u0323':n>=12?c+'\u0307':c};
-function pluckedString(rate,secs,f,partials,level){
+function pluckedString(rate,secs,f,partials,level,phase=()=>0){
   const N=secs*rate|0,b=ctx.createBuffer(1,N,rate),d=b.getChannelData(0),B=64;
   for(let n=1;n<=partials&&n*f<rate*.46;n++){
-    const w=6.283185*n*f/rate,c=Math.cos(w),q=Math.sin(w);let x=0,y=1,a=0;
+    const w=6.283185*n*f/rate,c=Math.cos(w),q=Math.sin(w);let x=Math.sin(phase(n)),y=Math.cos(phase(n)),a=0;
     for(let i=0;i<N;i+=B){
       const t=(i+B)/rate,to=level(n,t),up=(to-a)/B;
       for(let k=i,e=Math.min(N,i+B);k<e;k++){a+=up;d[k]+=a*x;const z=x*c+y*q;y=y*c-x*q;x=z}
@@ -1726,10 +1742,22 @@ function pluckedString(rate,secs,f,partials,level){
   for(let i=0;i<N;i++)d[i]*=.8/top*Math.min(1,(N-i)/rate/.4);
   return b;
 }
-// The curved bridge makes the buzz: a band of loud overtones that sinks slowly down the string's own series.
-const makeTwang=()=>twang=pluckedString(22050,6.5,130.81,60,(n,t)=>{
-  const at=4+20*Math.exp(-t/1.2),band=Math.exp(-((Math.log(n/at)/.42)**2));
-  return n**-.8*(.3+.7*Math.abs(Math.sin(n*.63)))*Math.exp(-t*(1+.03*n)/3)*(.3+2.4*band)});
+// Real tanpura strings, measured: how loud each overtone was at each time after the pluck, a letter for every 1.2 dB
+// below the loudest. The low Sa is three plucks of one big tanpura, used in turn; Pa and Sa are strings of another.
+const HEARD={low:['efjkllplpzspzVWYccddcecegjXXakfedZfbWYYcaWVZeZXXbWVaWXYYYXZXSSUOONPMPTLNQMHGLSNMKGGHDBACGIMJGSKEEDGGRYPPPLIFDEGHULRUPVUQTYVYXfddZUXSOTfaVlZZacfUfSOlYTdXTOSNcabfjcbfgXbdoRQZTWULLOPUXWUYckVVTQRWRLHOOTKQLKYdZYVmvtohdbccnrootTOMTQSeXYYRMWzyfaZaefrlkkiRPKIPSUTTVVZflbTbeebjnhUWcMNJNVSTcZjZhlWYYVQNNKKKIPNNNXSRPTQTVRTemnbXVUUTbjfihHNThTRVURaZjpwssuynstrdljnSSlYTXXVjhffzonsqpuvumnrrteacaXbbdehdaemoxfVgVRVWabjVcbYRUWbZpfomxzzwrysrxgmssZcVWRTYcbvziopspltismksmolWXQOQYbWbheghqqijkeqkunmnlSUSNfUfhYhinwzttpuqvkznszsZmhVlelhahbgjwwwmpvjhoprxnZWTXjgxsrwuzuyxysstzzvznytfdbdacXehsVedzzrvzwpzjlimnSNTZZYYUfzgcuxnokhlfYbecphRTijjjVZeoWor','ggntsoontpzqnWXXXZZaccedfkZZfndeebeghYWaXVVVZaYYYVXYVWYZXWYVSUROONMKLNNSTLIHKQMMJFGGCAACHIOPNFGHFCFKJMPLQJJFDEHHROPLJVQSSOlVWSTTQZXSOWYaUccZbaeNWOSTZUXSPMRXacbgkdedbXebdUUcSSRKLQRTXXOQWlWRQSTcXOMRLQOKJKdVSSUboungbZaattpzmMLPRPZSZdkSRNtlbZZbfjoplhiPOLHPRSdTWYYanZSecdZfsjWSoMLLQSSZSXYdhlUWXTPMNIOLJMNKLhQUQPOTTRehmgaXVUVTcfhrnHNNNSSRUYblejkkxnzjqonkYgjSOSWRaYcachgzonnonzxtoluvvQTbaVZaaYaXegjjgbWffTWVWZfRTTYRRbYdfgtszrzrzvztzvtssUQXeRVYbyhnomwwqonltlqxumsOSWQLYQXXhbbktoljrfmlmwkmvOWUJadVfmhgostszrxqzrzyzzxiabSfjnecdlihrullpsopuprmwXXPWfumsqtwzzzztrvsxwzsrszdabmVWYeYZUfivoovttkmqikmpOKQYZZYUcggepujqlkecXbYbpuPViejgafdkdno','ejilmpporszzpglknkhgfedbdVVebaedYbedYaZbbkcdaYWWaWWZVWXYWWZXSTSNOQTOLLNQYJGIPOMMKGGHCAACGHMLHIIKDEFLMVNRRJJFDEHHWMOQOaRTQWRbTaWWXSZQNXYbTjZXXaiOPXSZRUSVPRSQbaadjaZecZgcfVXYbXYOKNRebZQQWkcTSQTbVULMOMJRJJPSVWTXjnjhcZacutposROQXUVZdXbVPZqjaWWYefsnkjiMSKHNUXQdgYbbhWRYbfbhopYhhPLPMQWVWfieefTXaVQOOLLKJNNKNQZTQVPSSVVcjcdZXWWUcfhrlGLLPdXSfZXbncnooppupzxbbqeSUZfTZacngfgdwmutqpqpoktqvVdbeYccdeZdadjlgdUeWSXUVZfUXXaVTTcnZlknrptmutvnzfjmuWQRYRRSacfjxkqvmhofsjuuossbNRSORTTYddemupiilfulmrlqkSRTQXbbZjihttpsyorxutzsqyvaZaQbjjbdefkoopmknpmmojwztWUQTioqizqyvszuwsqszzzrszshZbfVbXhZdSbdosxuponyoomopVPSaYWaWbihbfflgljcZXgVahfRUihfeYfelXql'],mid:['MMNQQPPQRRRUTbafhbbaZYYXabCCCEGHHHFFFHIkZWVVdbTTVUYXBBAEFDDCAAABCYSQWaYdlXXaccOUQMMMLMOPQQRYNLOKLPQQPQUYJOIIKPTTSQSXbbRPNaUWWbYhfgPSPRZRhWaXbfkYdWXXVZWXWcaddVUehcegmpopmXYZcgbgioikmoPOUfaZijhigjzSaTddbljljunqVZhbXadjmqryzcaqkfklnvmqzvfcVYgccfnonotezlvzzuvuqzyyrsjmqypuzzzzyftvzsvvxyzrzuqmuqztvwuzvzzfzxrzyzzvyzytzsvzzzztwzyzzvvtyzzvzzzywyfqrqzzsyuyzzyaswrzzzzvyyzylsxryzzwzztuzktswuyzvwzyyvhmvszxszzzzuyhvvzzzwwzxzzzftsrssrnnpyzrknvryzwvxzzyymsyzzvzzzzzxspzzyzvuzzyzzzlrxzzzuzzwwzzwzzyzzyxztyzzsxvuzzywszxyvxuzuzyzxyzzzynzzwwzyzyzyzzntwvzzzzxzzvynsrrzuzvvzvzvzwzuzwvuzzzxzwzyzzzzzzzxuzzxzzzwxzwzxvwzzywzzzvzxzuxwzzzzxzvywzzz'],high:['QQRQSTVWXabdfZYXWVVYbhgccbPSRUUSTYaZYafWLKNPRSQQSSUWXcTWVURRTVSQRaXUSTTTUTRVaVVbUSQQQPOiOOTaSNMMNNfKHLQYRQKFFGFBAEMbTbWWRNMKKMUdbdSYaTWUUWbhovoaOIDBCFIWTUTbTXLDBDFKOSQXgXZIFGIKLQOUXsuhVbojqlkkhnzYbXUSUTSRVUgfXYUPRVUcKKUkoccUSQSVfPUghllqcVUWVQSgpuzhnlZZecZhqtyzmoiaYWVWkoozzttmcbaZcorvwzhumcYXZdnnvzzttpjehkoryyvzvyvutpzzzzzzztzvopvzzzzzzzzzvrwywzzzzxzuzwrwztxuzzzzzzzwuzwzzyzzzxzzyzzzzzzzzzzzzzzyzzzyzzzzzsoomrwutzzzpzzuvvuuzzzzztzzzzyzzzzzzzjxzrtvzzxzzzzzzzxzzzzzzzzzrzyzvxzyvyzzzzzylrxuqnzzzzvzzwzzwzzzzzzzzyprztzzzzzz']};
+const HEARDAT=[.04,.12,.22,.34,.48,.64,.82,1.02,1.25,1.5,1.8,2.1,2.4],loud1=c=>{const v=c<'a'?c.charCodeAt()-65:c.charCodeAt()-71;return v>50?0:10**(-v*.06)};
+const TWANGHZ={low:65.41,mid:98,high:130.81},twangs={};
+function twang(kind,turn){
+  const all=HEARD[kind],i=turn%all.length,id=kind+i;if(twangs[id])return twangs[id];
+  const text=all[i],T=HEARDAT.length,f=TWANGHZ[kind],rows=[];
+  for(let n=0;n<text.length/T;n++)rows.push([...text.slice(n*T,n*T+T)].map(loud1));
+  return twangs[id]=pluckedString(22050,6.5,f,rows.length,(n,t)=>{
+    const row=rows[n-1];if(t<=HEARDAT[0])return row[0]*Math.min(1,t/.012);
+    const k=HEARDAT.findIndex(x=>x>=t);
+    if(k<0)return Math.min(row[T-1],row[T-2]*1.2)*Math.exp(-(t-2.4)*(.45+.018*n));   // no longer heard by itself: let it die away
+    const a=HEARDAT[k-1],u=(t-a)/(HEARDAT[k]-a);return row[k-1]+(row[k]-row[k-1])*u;
+  },n=>n*n*.045);
+}
 const makeWire=()=>wire=pluckedString(32000,3.2,C4,26,(n,t)=>n**-.75*(.25+.75*Math.abs(Math.sin(n*.45)))*Math.exp(-t*(1+.16*n)/1.1));
 const strung=new Set();                              // strings now ringing
 function ring(buffer,rate,t,level,out,side){          // returns a function that damps the string
@@ -1751,12 +1779,13 @@ function pluck(p){
     const set=strings(k),i=p.i++%(set.length+1),t=apart(p.next,k,.12);p.next=t+between(k);
     if(i===set.length)continue;                       // the low Sa rings on for one more step
     p.damp[i]?.(t,.03);
-    p.damp[i]=ring(twang,hertz(tanSa(k)+set[i])/130.81*(1+(i%2?.0006:-.0006)),t,(set[i]===-12?.75:.6)*(.92+.16*Math.random()),outs['pvol'+k],(i/(set.length-1)-.5)*.5);
+    const kind=set[i]===-12?'low':set[i]<0?'mid':'high';
+    p.damp[i]=ring(twang(kind,p.round=(p.round|0)+(i?0:1)),hertz(tanSa(k)+set[i])/TWANGHZ[kind]*(1+(i%2?.0006:-.0006)),t,(set[i]===-12?.75:.6)*(.92+.16*Math.random()),outs['pvol'+k],(i/(set.length-1)-.5)*.5);
     const go=setTimeout(()=>{p.marks.delete(go);[...$('strings'+k).children].forEach((el,n)=>el.classList.toggle('on',n===i))},Math.max(0,(t-now)*1000));p.marks.add(go);
   }
 }
 function startTanpura(k=''){
-  if((k?tanpura2:tanpura)||!audio())return;if(!twang)makeTwang();
+  if((k?tanpura2:tanpura)||!audio())return;
   const p={k,next:apart(ctx.currentTime+.08,k,.5),i:0,damp:[],marks:new Set(),timer:setInterval(()=>pluck(p),80)};
   if(k)tanpura2=p;else tanpura=p;pluck(p);paintTabla();awake();
 }
@@ -1805,15 +1834,20 @@ $('strumup').onclick=$('strum').onclick=()=>strum(true);$('strumdown').onclick=(
   for(const x of ['pointerup','pointercancel'])$('harp').addEventListener(x,()=>last=null);
 }
 // ---------- backing buttons and volumes ----------
-const outs={},pans={};                                       // one volume for each instrument, all under the main Volume
-const loudness=id=>(S[id]/100)**2*{tvol:1.6,dvol:1.8,mvol:1.3,pvol:3.6,pvolb:3.6,svol:2.4}[id];
+const outs={},pans={},tones={},toneHz=()=>900*2**(S.ttone/28);                                       // one volume for each instrument, all under the main Volume
+const loudness=id=>(S[id]/100)**2*{tvol:1.6,dvol:1.8,mvol:1.3,pvol:1.9,pvolb:1.9,svol:2.4}[id];
 function makeOuts(){
   parts4rec.rdrum=[];parts4rec.rstr=[];
   const room=ctx.createGain();room.gain.value=.14;room.connect(roomIn);
   for(const id of ['tvol','dvol','mvol','pvol','pvolb','svol']){
     let end=outs[id]=ctx.createGain();end.gain.value=loudness(id);
     const side={pvol:'pan',pvolb:'panb'}[id];
-    if(side&&ctx.createStereoPanner){end=pans[side]=ctx.createStereoPanner();end.pan.value=S[side]/100;outs[id].connect(end)}
+    if(side){                                         // the gourd, then the Tone slider
+      const body=ctx.createBiquadFilter(),tone=tones[id]=ctx.createBiquadFilter();
+      body.type='lowshelf';body.frequency.value=240;body.gain.value=9;tone.type='lowpass';tone.Q.value=-3;tone.frequency.value=toneHz();
+      end=end.connect(body).connect(tone);
+      if(ctx.createStereoPanner){const p=pans[side]=ctx.createStereoPanner();p.pan.value=S[side]/100;end=end.connect(p)}
+    }
     end.connect(vol);end.connect(room);parts4rec[id[0]==='p'||id==='svol'?'rstr':'rdrum'].push(end);
   }
 }
@@ -1838,9 +1872,10 @@ $('taal').onchange=e=>{
   if(run&&playing!=='hear'){const keep=on;stopTabla();on=keep;startTabla()}else if(run)S.beats[S.taal]=stretch.rate;
   paintSpeed();paintChords();if(along)chordRun();
 };
-for(const id of ['tvol','dvol','mvol','pvol','svol','tround','pvolb','troundb']){
+if(!Number.isFinite(S.ttone))S.ttone=55;
+for(const id of ['tvol','dvol','mvol','pvol','svol','tround','pvolb','troundb','ttone']){
   $(id).value=S[id];S[id]=+$(id).value;$(id).onchange=e=>e.target.blur();
-  $(id).oninput=e=>{S[id]=+e.target.value;outs[id]?.gain.setTargetAtTime(loudness(id),ctx.currentTime,.03);save()};
+  $(id).oninput=e=>{S[id]=+e.target.value;outs[id]?.gain.setTargetAtTime(loudness(id),ctx.currentTime,.03);if(id==='ttone')for(const t in tones)tones[t].frequency.setTargetAtTime(toneHz(),ctx.currentTime,.03);save()};
 }
 for(const id of ['climb','climbEvery']){
   $(id).value=S[id];if(!$(id).value)$(id).value=S[id]=id==='climb'?0:4;
@@ -1874,12 +1909,55 @@ $('rec').onclick=()=>{
 
 // ---------- recording the voice with the music ----------
 let voice=null,takeNo=0;                             // the recording being made
+let mixing=null,mixRun=null;                         // the recording chosen on the Mix tab, and its playing
 const MICSAYS={NotAllowedError:'The microphone is not allowed. Allow it in your browser’s settings for this page, or record the music only.',NotFoundError:'No microphone was found. Connect one, or record the music only.'};
 // With a voice, the music starts well below it. By itself it is as loud as at the normal Volume.
-const MIX={rharm:.22,rdrum:.35,rstr:.3},partGain=(id,mic)=>(S[id]/50)**2*(mic?MIX[id]:.79);
-const micGain=()=>(S.miclevel/50)**2,mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const MIX={rharm:.22,rdrum:.35,rstr:.3},partGain=(id,mic)=>level4(id,S[id],mic);
+const micGain=()=>level4('miclevel',S.miclevel),mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const level4=(id,v,mic)=>id==='miclevel'?(v/50)**2:(v/50)**2*(mic?MIX[id]:.79);
+// Unchanged up to .8, then a soft ceiling below 1.
+const ceiling=x=>{const a=Math.abs(x);return a<.8?x:Math.sign(x)*(.8+.2*Math.tanh((a-.8)/.2))};
+const ceilingCurve=()=>Float32Array.from({length:4097},(_,i)=>ceiling((i/2048-1)*4));   // input is scaled to -4..4
+// Beside the finished recording, each part is kept by itself, so that the Mix tab can balance them again.
+// Samples are 16 bit at half size, in pieces of PIECE frames. A silent piece is null; one alike left and right is kept once.
+const TRACKS=['miclevel','rharm','rdrum','rstr'],PIECE=65536,KEEP=240e6;let tapes=[];
+const TAPER=`registerProcessor('taper',class extends AudioWorkletProcessor{
+  constructor(){super();this.fresh();this.port.onmessage=()=>this.end=true}
+  fresh(){this.n=0;this.b=[0,1,2,3].map(()=>[new Int16Array(${PIECE}),new Int16Array(${PIECE})])}
+  send(){
+    const parts=this.b.map(([l,r])=>{let any=false,same=true;for(let i=0;i<this.n;i++){if(l[i]||r[i])any=true;if(l[i]!==r[i])same=false}
+      return any?(same?[l]:[l,r]).map(x=>x.slice(0,this.n).buffer):null});
+    this.port.postMessage({n:this.n,parts},parts.flatMap(p=>p||[]));this.fresh()}
+  process(ins){
+    if(this.over)return false;
+    if(this.end){this.over=true;if(this.n)this.send();this.port.postMessage({end:true});return false}
+    ins.forEach((c,p)=>{if(c.length)for(let s=0;s<2;s++){const from=c[s]||c[0],to=this.b[p][s];for(let i=0;i<from.length;i++)to[this.n+i]=Math.max(-32767,Math.min(32767,Math.round(from[i]*16384)))}});
+    this.n+=128;if(this.n>=${PIECE})this.send();return true}})`;
+let taper=null;
+const loadTaper=()=>taper??=(async()=>{const u=URL.createObjectURL(new Blob([TAPER],{type:'text/javascript'}));try{await ctx.audioWorklet.addModule(u);return true}catch{return false}finally{URL.revokeObjectURL(u)}})();
+function startTape(from){                            // from: for each of TRACKS, the nodes to keep
+  const tape={rate:ctx.sampleRate,pieces:[],frames:0,bytes:0},node=new AudioWorkletNode(ctx,'taper',{numberOfInputs:4,numberOfOutputs:1,channelCount:2,channelCountMode:'explicit'});
+  let ended;const over=new Promise(f=>ended=f);
+  node.port.onmessage=({data:{n,parts,end}})=>{
+    if(end)return ended();
+    if(!tape.lost){
+      tape.pieces.push(parts.map(p=>p&&new Blob(p)));tape.frames+=n;for(const p of parts)for(const b of p||[])tape.bytes+=b.byteLength;
+      // Too much for a phone to hold: let go of the oldest first.
+      const all=()=>tape.bytes+tapes.reduce((a,t)=>a+t.bytes,0);
+      while(tapes.length&&all()>KEEP)dropTape(tapes[0]);
+      if(all()>KEEP){tape.lost=true;tape.pieces=[]}
+    }
+  };
+  from.forEach((nodes,i)=>nodes.forEach(x=>x.connect(node,0,i)));node.connect(vol);   // silent, but it must lead somewhere to run
+  tape.stop=async()=>{
+    node.port.postMessage('end');await Promise.race([over,new Promise(f=>setTimeout(f,1500))]);
+    for(const nodes of from)for(const x of nodes)try{x.disconnect(node)}catch{}
+    node.disconnect();return tape.frames&&!tape.lost?tape:null;
+  };
+  return tape;
+}
 const voiceSays=t=>{$('vrecsays').textContent=t;if(t&&!voice)showTakes()};
-const quietTakes=()=>{for(const a of document.querySelectorAll('#takes audio'))a.pause()};
+const quietTakes=()=>{for(const a of document.querySelectorAll('#takes audio,#mixes audio'))a.pause();stopMix()};
 function closeMic(me){
   if(!me.mic)return;
   me.stream?.getTracks().forEach(t=>t.stop());
@@ -1919,9 +1997,7 @@ async function recordVoice(me,mic){
   if(voice!==me)return closeMic(me);
   // Only the recording gets the voice. A delay on the music here moves the voice earlier against it.
   const out=ctx.createMediaStreamDestination(),late=ctx.createDelay(1),sum=ctx.createGain(),cap=ctx.createWaveShaper(),nodes=[late,sum,cap];
-  late.delayTime.value=mic?S.early/1000:0;sum.gain.value=.25;
-  // Unchanged up to .8, then a soft ceiling below 1. Input is scaled to -4..4.
-  cap.curve=Float32Array.from({length:4097},(_,i)=>{const x=(i/2048-1)*4,a=Math.abs(x);return a<.8?x:Math.sign(x)*(.8+.2*Math.tanh((a-.8)/.2))});
+  late.delayTime.value=mic?S.early/1000:0;sum.gain.value=.25;cap.curve=ceilingCurve();
   late.connect(sum).connect(cap).connect(out);
   me.parts={};for(const id in MIX){const g=me.parts[id]=ctx.createGain();g.gain.value=partGain(id,mic);g.connect(late);nodes.push(g);for(const n of parts4rec[id])n.connect(g)}
   if(mic){
@@ -1930,7 +2006,7 @@ async function recordVoice(me,mic){
     // Even out the voice, so that soft words are heard over a chord: less rumble, then a compressor, which also lifts the whole.
     const low=ctx.createBiquadFilter(),even=ctx.createDynamicsCompressor();low.type='highpass';low.frequency.value=80;
     even.threshold.value=-34;even.ratio.value=4;even.knee.value=12;even.attack.value=.005;even.release.value=.2;
-    src.connect(low).connect(even).connect(me.gain).connect(sum);src.connect(ear);nodes.push(src,low,even,me.gain,ear);
+    me.even=even;src.connect(low).connect(even).connect(me.gain).connect(sum);src.connect(ear);nodes.push(src,low,even,me.gain,ear);
     me.stream.getTracks()[0].addEventListener('ended',()=>{if(voice===me){stopVoiceRec();voiceSays('The microphone stopped, so the recording ended.')}});
   }
   // MP4 first: it opens on the most devices.
@@ -1938,17 +2014,20 @@ async function recordVoice(me,mic){
   const rec=me.rec=new MediaRecorder(out.stream,{...type&&{mimeType:type},audioBitsPerSecond:192000}),parts=[],t0=ctx.currentTime;
   me.secs=()=>ctx.currentTime-t0;
   rec.ondataavailable=e=>parts.push(e.data);
-  rec.onstop=()=>{
+  rec.onstop=async()=>{
     if(voice===me)stopVoiceRec();
+    const tape=await me.tape?.stop();
     for(const id in MIX)for(const n of parts4rec[id])n.disconnect(me.parts[id]);
     for(const n of nodes)n.disconnect();
     if(mic)playbackAgain();
     const blob=new Blob(parts,{type:rec.mimeType});
     if(!blob.size)return voiceSays('Nothing was recorded. Close other apps that use sound, then try again.');
-    addTake(blob,me.length);if(mic&&!me.heard)voiceSays('This recording has no voice in it: the microphone gave no sound. Check that no other app is using it, and which microphone your headphones chose.');
+    if(tape){Object.assign(tape,{mic:!!mic,was:Object.fromEntries([...TRACKS,'early'].map(k=>[k,S[k]]))});tape.now={...tape.was};if(!mic)tape.was.early=tape.now.early=0}
+    addTake(blob,me.length,tape);if(mic&&!me.heard)voiceSays('This recording has no voice in it: the microphone gave no sound. Check that no other app is using it, and which microphone your headphones chose.');
   };
   rec.onerror=()=>{if(voice===me){stopVoiceRec();voiceSays('The recording stopped because of a fault in the browser. What was recorded is kept.')}};
   rec.start();voiceSays('');
+  loadTaper().then(ok=>{if(ok&&voice===me)me.tape=startTape([mic?[me.even]:[],...['rharm','rdrum','rstr'].map(id=>parts4rec[id])])}).catch(()=>{});
   // Show that the microphone hears something, and say so when it does not.
   const wave=new Float32Array(16384),tick=()=>{
     $('vrectime').textContent=mmss(me.secs());$('crec').lastChild.textContent=mic&&!me.heard&&me.secs()>3?'No voice':mmss(me.secs());if(ctx.state!=='running')ctx.resume().catch(()=>{});
@@ -1965,21 +2044,26 @@ function stopVoiceRec(){                             // ends the recording and k
   if(me.rec){me.length=mmss(me.secs());if(me.rec.state!=='inactive')me.rec.stop()}
   closeMic(me);paintVoiceRec();
 }
-function addTake(blob,length){
-  const url=URL.createObjectURL(blob),li=document.createElement('li'),name=`Recording ${++takeNo}`;
-  const file='harmonium-'+new Date().toLocaleString('sv').replace(/[^\d]+/g,'-')+(blob.type.includes('mp4')?'.m4a':'.webm');
-  li.innerHTML=`<b>${name}, ${length}</b><audio controls src="${url}" aria-label="${name}"></audio><div class="row"><a class="btn go" href="${url}" download="${file}" aria-label="Download ${name}">Download</a><button class="btn" aria-label="Delete ${name}">Delete</button></div>`;
+function addTake(blob,length,tape,mixOf){
+  const url=URL.createObjectURL(blob),li=document.createElement('li'),name=mixOf?`${mixOf.name}, mix ${++mixOf.mixes}`:`Recording ${++takeNo}`;
+  const file='harmonium-'+new Date().toLocaleString('sv').replace(/[^\d]+/g,'-')+(mixOf?'-mix.wav':blob.type.includes('mp4')?'.m4a':'.webm');
+  li.innerHTML=`<b>${name}, ${length}</b><audio controls src="${url}" aria-label="${name}"></audio><div class="row"><a class="btn go" href="${url}" download="${file}" aria-label="Download ${name}">Download</a>${tape?`<button class="btn" data-mix aria-label="Rebalance ${name}">Rebalance</button>`:''}<button class="btn" data-del aria-label="Delete ${name}">Delete</button></div>`;
   // A home-screen app on an iPhone cannot download a file: its share sheet has Save to Files.
   const sent=matchMedia('(pointer:coarse)').matches&&new File([blob],file,{type:blob.type.split(';')[0]});
   if(sent&&navigator.canShare?.({files:[sent]})){
     const a=li.querySelector('a');a.textContent='Save or share';a.setAttribute('aria-label',`Save or share ${name}`);
     a.onclick=e=>{e.preventDefault();navigator.share({files:[sent]}).catch(e=>{if(e.name!=='AbortError')voiceSays('Sharing did not work here. Try again, or record in Safari.')})};
   }
-  const del=li.querySelector('button');
+  if(tape){
+    Object.assign(tape,{name,length,li,mixes:0});tapes.push(tape);
+    li.querySelector('[data-mix]').onclick=()=>{pickTape(tape);location.hash='#mixer'};pickTape(tape);
+  }
+  const del=li.querySelector('[data-del]');
   del.onclick=()=>{
     if(del.textContent==='Delete'){del.textContent='Tap again to delete';del.setAttribute('aria-label','Tap again to delete '+name);return}
-    li.querySelector('audio').pause();li.remove();URL.revokeObjectURL(url);
+    li.querySelector('audio').pause();li.remove();URL.revokeObjectURL(url);if(tape)dropTape(tape);
   };
+  if(mixOf)return $('mixes').prepend(li);
   $('takes').prepend(li);showTakes();
 }
 if(S.hear!=='speaker')S.hear='phones';$('hear2').value=S.hear;$('hear2').onchange=e=>{S.hear=e.target.value;save();e.target.blur()};
@@ -1994,6 +2078,91 @@ for(const [id,normal] of [['miclevel',50],['early',0],['rharm',50],['rdrum',50],
   $(id).oninput=e=>{S[id]=+e.target.value;show();voice?.gain?.gain.setTargetAtTime(micGain(),ctx.currentTime,.03);
     if(MIX[id])voice?.parts?.[id].gain.setTargetAtTime(partGain(id,voice.mic),ctx.currentTime,.03);save()};
 }
+// ---------- the Mix tab ----------
+const heldPart=(t,i)=>t.pieces.some(p=>p[i]);
+function dropTape(t){                                // its finished recording stays
+  tapes=tapes.filter(x=>x!==t);t.pieces=[];t.li.querySelector('[data-mix]')?.remove();
+  if(mixing===t){stopMix();pickTape(tapes.at(-1)||null)}else paintMix();
+}
+function pickTape(t){if(mixing!==t){stopMix();mixing=t;$('mpos').value=0;$('msays').textContent=''}paintMix()}
+function paintMix(){
+  const t=mixing;$('mixnone').hidden=!!t;$('mixer').hidden=!t;if(!t)return;
+  $('mtake').innerHTML=tapes.map((x,i)=>`<option value="${i}">${x.name}, ${x.length}</option>`).reverse().join('');$('mtake').value=tapes.indexOf(t);
+  for(const l of document.querySelectorAll('#mparts label')){
+    const id=l.dataset.part;l.hidden=id==='early'?!heldPart(t,0):!heldPart(t,TRACKS.indexOf(id));l.querySelector('input').value=t.now[id];
+  }
+  $('mearly').textContent=t.now.early+' ms';$('mpos').max=t.frames/t.rate;paintMixTime();
+}
+function paintMixTime(){
+  if(!mixing)return;const p=$('mpos');p.setAttribute('aria-valuetext',mmss(+p.value));
+  $('mtime').textContent=mmss(+p.value)+' / '+mmss(mixing.frames/mixing.rate);$('mplay').textContent=mixRun?'Pause':'Play';
+}
+const bringSamples=async(t,k,i)=>{const b=t.pieces[k]?.[i];if(!b)return null;const n=k<t.pieces.length-1?PIECE:t.frames-k*PIECE,a=new Int16Array(await b.arrayBuffer());return a.length>n?[a.subarray(0,n),a.subarray(n)]:[a]};
+function stopMix(){
+  const m=mixRun;if(!m)return;mixRun=null;clearInterval(m.timer);
+  for(const x of m.going)try{x.stop()}catch{}
+  m.cap.disconnect();paintMixTime();awake();
+}
+function playMix(){
+  if(voice){$('msays').textContent='Stop the recording first.';return}
+  if(!audio()||!mixing)return;
+  const t=mixing,end=t.frames/t.rate;let pos=+$('mpos').value;if(pos>=end-.15)pos=0;
+  quietTakes();
+  const cap=ctx.createWaveShaper(),sum=ctx.createGain(),m=mixRun={cap,going:new Set(),gains:TRACKS.map(id=>{const g=ctx.createGain();g.gain.value=level4(id,t.now[id],t.mic);g.connect(sum);return g})};
+  sum.gain.value=.25;cap.curve=ceilingCurve();sum.connect(cap).connect(ctx.destination);
+  let next=Math.floor(Math.max(0,pos-.4)*t.rate/PIECE),t0=null,busy=false;
+  const feed=async()=>{
+    if(busy)return;busy=true;
+    while(mixRun===m&&next<t.pieces.length&&(t0===null||t0+next*PIECE/t.rate-pos<ctx.currentTime+4)){
+      const k=next++,got=await Promise.all(TRACKS.map((_,i)=>bringSamples(t,k,i)));if(mixRun!==m)return;
+      t0??=Math.ceil((ctx.currentTime+.12)*t.rate)/t.rate;
+      got.forEach((chs,i)=>{
+        if(!chs)return;
+        const b=ctx.createBuffer(chs.length,chs[0].length,t.rate);chs.forEach((c,s)=>{const d=b.getChannelData(s);for(let q=0;q<c.length;q++)d[q]=c[q]/16384});
+        const at=t0-pos+k*PIECE/t.rate+(i?Math.round(t.now.early*t.rate/1000)/t.rate:0),now=Math.max(t0,ctx.currentTime),skip=Math.max(0,now-at);if(skip>=b.duration)return;
+        const x=ctx.createBufferSource();x.buffer=b;x.connect(m.gains[i]);x.start(at+skip,skip);m.going.add(x);x.onended=()=>{m.going.delete(x);x.disconnect()};
+      });
+    }
+    busy=false;
+  };
+  m.timer=setInterval(()=>{
+    feed();if(t0===null||mixRun!==m)return;const at=pos+ctx.currentTime-t0;
+    if(!m.held)$('mpos').value=Math.max(pos,Math.min(end,at));paintMixTime();
+    if(at>=end){stopMix();$('mpos').value=0;paintMixTime()}
+  },100);
+  feed();paintMixTime();awake();
+}
+$('mplay').onclick=()=>mixRun?stopMix():playMix();
+$('mpos').oninput=()=>{if(mixRun)mixRun.held=true;paintMixTime()};
+$('mpos').onchange=()=>{if(mixRun){stopMix();playMix()}};
+$('mtake').onchange=e=>{pickTape(tapes[e.target.value]);e.target.blur()};
+for(const l of document.querySelectorAll('#mparts label')){
+  const id=l.dataset.part,el=l.querySelector('input');
+  el.oninput=()=>{
+    mixing.now[id]=+el.value;$('msays').textContent='';
+    if(id==='early')$('mearly').textContent=el.value+' ms';else mixRun?.gains[TRACKS.indexOf(id)].gain.setTargetAtTime(level4(id,+el.value,mixing.mic),ctx.currentTime,.03);
+  };
+  el.onchange=()=>{if(id==='early'&&mixRun){stopMix();playMix()}el.blur()};
+}
+$('mback').onclick=()=>{const on=!!mixRun;stopMix();mixing.now={...mixing.was};paintMix();if(on)playMix()};
+$('msave').onclick=async()=>{
+  const t=mixing,b=$('msave'),now={...t.now},pieces=t.pieces,late=Math.round(now.early*t.rate/1000);stopMix();b.disabled=true;
+  try{
+    const out=[],gains=TRACKS.map(id=>level4(id,now[id],t.mic));let before=[];
+    for(let k=0;k<pieces.length;k++){
+      const n=k<pieces.length-1?PIECE:t.frames-k*PIECE,l=new Float32Array(n),r=new Float32Array(n);
+      const add=(chs,g,at)=>{if(chs)for(const [d,c] of [[l,chs[0]],[r,chs[1]||chs[0]]])for(let i=Math.max(0,at),e=Math.min(n,at+c.length);i<e;i++)d[i]+=c[i-at]*g};
+      const got=await Promise.all(TRACKS.map((_,i)=>bringSamples(t,k,i)));
+      got.forEach((chs,i)=>{const g=gains[i]/16384;if(!i)return add(chs,g,0);add(chs,g,late);if(late)add(before[i],g,late-PIECE)});before=got;
+      const w=new Int16Array(n*2);for(let i=0;i<n;i++){w[2*i]=ceiling(l[i])*32767;w[2*i+1]=ceiling(r[i])*32767}
+      out.push(new Blob([w]));$('msays').textContent=`Saving: ${Math.round((k+1)/pieces.length*100)}%`;
+    }
+    const h=new DataView(new ArrayBuffer(44)),put=(at,x)=>[...x].forEach((c,i)=>h.setUint8(at+i,c.charCodeAt())),size=t.frames*4;
+    put(0,'RIFF');h.setUint32(4,36+size,true);put(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,2,true);h.setUint32(24,t.rate,true);h.setUint32(28,t.rate*4,true);h.setUint16(32,4,true);h.setUint16(34,16,true);put(36,'data');h.setUint32(40,size,true);
+    addTake(new Blob([h,...out],{type:'audio/wav'}),t.length,null,t);$('msays').textContent='Saved below. Download it to keep it.';
+  }catch(e){console.warn(e);$('msays').textContent='It could not be saved. Your device may be short of memory: download and delete some recordings, then try again.'}
+  b.disabled=false;
+};
 // ---------- large beat display ----------
 let drums={...SILENT,tabla:true};                    // what Start brings back
 function paintBig(){                                 // a copy of the beat that is lit on the Backing tab
@@ -6028,17 +6197,17 @@ $('swaras').innerHTML='<tr><th>Letter</th><th>Name</th><th>On C</th></tr>'+['Sa'
 $('checked').textContent=Object.keys(RAGAS).filter(n=>!NOTESONLY.has(n)&&n!=='Mishra Shivranjani').join(', ');
 $('notesonly').textContent=Object.keys(RAGAS).filter(n=>NOTESONLY.has(n)).join(', ');
 $('sources').innerHTML=SOURCES.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
-const PAGES={playing:'tabPlay',learning:'tabLearn',chording:'tabChords',ragas:'tabRaga',backing:'tabBacking',settings:'tabSettings',guide:'tabHelp'};
+const PAGES={playing:'tabPlay',learning:'tabLearn',chording:'tabChords',ragas:'tabRaga',backing:'tabBacking',mixing:'tabMix',settings:'tabSettings',guide:'tabHelp'};
 const HELP=['#voice-help','#terms','#songs','#backing-help','#chords-help'];
 function tab(){                                      // whatever is playing carries on
   const h=location.hash,was=here;
-  here={'#learn':'learning','#chords':'chording','#raga':'ragas','#backing':'backing','#tabla':'backing','#settings':'settings','#help':'guide'}[h]||(HELP.includes(h)?'guide':'playing');
+  here={'#learn':'learning','#chords':'chording','#raga':'ragas','#backing':'backing','#tabla':'backing','#mixer':'mixing','#settings':'settings','#help':'guide'}[h]||(HELP.includes(h)?'guide':'playing');
   if(was!==here)releaseAll();
   // One recorder, on whichever of the two pages is open.
   if(here==='chording')$('chording').firstElementChild.after($('voicerec'));else if(here==='playing')$('keysrec').before($('voicerec'));
   document.body.dataset.at=here;
   for(const id in PAGES){$(id).hidden=id!==here;$(PAGES[id]).setAttribute('aria-current',id===here?'page':'false')}
-  $('stage').hidden=!['playing','learning','chording'].includes(here);$('choose').hidden=here==='guide'||here==='settings';
+  $('stage').hidden=!['playing','learning','chording'].includes(here);$('choose').hidden=['guide','settings','mixing'].includes(here);if(here!=='mixing')stopMix();
   if(!$('stage').hidden){layout();mark()}
 }
 if('serviceWorker' in navigator&&isSecureContext&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});

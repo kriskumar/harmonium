@@ -157,3 +157,24 @@ def test_bad_saved_values_fall_back(page):
     plucks(page, 2)
     assert page.locator("#tone1b").input_value() == "auto"
     assert page.locator("#pan").input_value() == "0"
+
+
+def test_each_string_swells_after_the_pluck_and_dies_away(page):
+    """As measured on real tanpuras: the low Sa is louder a second after the pluck than at first."""
+    page.click("#tabBacking")
+    page.evaluate("()=>{const s=AudioBufferSourceNode.prototype.start;window.bufs=new Set();AudioBufferSourceNode.prototype.start=function(...a){bufs.add(this.buffer);return s.apply(this,a)}}")
+    page.fill("#tround", "25")
+    page.click("[data-start=tanpura]")
+    page.wait_for_function("[...bufs].filter(b=>b.length===143325).length>=4", timeout=20000)
+    got = page.evaluate("""()=>[...bufs].filter(b=>b.length===143325).map(b=>{const d=b.getChannelData(0),at=t=>{let s=0;for(let i=t*22050|0,e=i+4410;i<e;i++)s+=d[i]*d[i];return Math.sqrt(s/4410)};
+      return{first:at(0),swell:Math.max(at(.5),at(.9),at(1.1)),late:at(5.8),peak:d.reduce((a,x)=>Math.max(a,Math.abs(x)),0)}})""")
+    for g in got:
+        assert g["late"] < g["swell"] / 3 and g["peak"] < .81
+    assert sum(g["swell"] > g["first"] for g in got) >= 3
+
+
+def test_tone_is_remembered(page):
+    page.click("#tabBacking")
+    page.fill("#ttone", "20")
+    page.reload()
+    assert page.input_value("#ttone") == "20"

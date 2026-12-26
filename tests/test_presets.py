@@ -187,7 +187,7 @@ def test_playing_tabla_and_tanpura_carry_on_with_the_new_setup(page):
     assert page.text_content("#playing [data-back=tanpura]") == "Tanpura: on"
     page.wait_for_function("rates.length>0")
     # First string Dha, 9 above a Sa of E an octave up, less an octave: key 61, tuned 5/3 above Sa.
-    want = 440 * 2 ** ((64 - 69) / 12) * (5 / 3) / 2 / 130.81
+    want = 440 * 2 ** ((64 - 69) / 12) * (5 / 3) / 2 / 98
     assert page.evaluate("rates[0]") == pytest.approx(want, rel=.002)
     assert page.evaluate("aims.some(x=>Math.abs(x-.064)<1e-6)")          # tabla volume 20
     go(page, "backing")

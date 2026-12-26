@@ -144,11 +144,11 @@ def test_play_download_and_delete(app):
     kind = app.evaluate("fetch(document.querySelector('#takes a').href).then(r=>r.blob()).then(b=>b.type)")
     ext = {"audio/mp4": "m4a", "audio/webm": "webm"}[kind.split(";")[0]]
     assert re.fullmatch(r"harmonium-[\d-]+\." + ext, d.value.suggested_filename)
-    app.click("#takes button")
-    assert app.inner_text("#takes button") == "Tap again to delete"
-    app.click("#takes button")
+    app.click("#takes [data-del]")
+    assert app.inner_text("#takes [data-del]") == "Tap again to delete"
+    app.click("#takes [data-del]")
     assert app.locator("#takes li").count() == 0
-    assert app.evaluate("gone.length===1&&gone[0]===made[0]")
+    assert app.evaluate("gone.at(-1)===made.at(-1)")
 
 
 @pytest.mark.parametrize("kinds,ext", [(["audio/mp4"], "m4a"), (["audio/webm;codecs=opus"], "webm")])

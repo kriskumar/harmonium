@@ -16,10 +16,10 @@ iPhone, Android and desktop, and works offline; `sw.js`, `manifest.webmanifest` 
 - **Tuning:** fine tuning in cents, and a tuner that listens and can set Sa.
 - **Practice:** a large beat display, a daily goal and history, saved setups and playlists.
 - **Songs:** scales, tunes and bhajans to hear and follow, and your own songs typed in sargam.
-- **Voice recording:** your voice together with the music, kept in the browser until you download it.
+- **Voice recording:** your voice together with the music, kept in the browser until you download it. Afterwards, the Mix tab can rebalance the voice, harmonium, drums and strings.
 - **Also:** choose which key is Sa, transpose, record and play back, and follow guided scales and tunes.
 
-The sound is synthesized with the Web Audio API, except the drums. Tabla: real strokes recorded by dio_333 (Freesound, CC0), taken from the Sonic Pi sample set. Dholak: real strokes from [gbajpai10/Dholak](https://github.com/gbajpai10/Dholak), used with permission.
+The sound is synthesized with the Web Audio API, except the drums and tanpura. Tanpura: rebuilt from measurements of real strings recorded by sankalp and luckylittleraven (Freesound, CC0). Tabla: real strokes recorded by dio_333 (Freesound, CC0), taken from the Sonic Pi sample set. Dholak: real strokes from [gbajpai10/Dholak](https://github.com/gbajpai10/Dholak), used with permission.
 The Help tab explains every control and lists the sources for the ragas.
 
 Bhajan melodies come from [Sai Rhythms](https://sairhythms.sathyasai.org/) sheet music (Sai Samarpan), which allows non-commercial use for devotional singing, learning and teaching, and from the book *The Gift of Love and Song*. Each song shows its source.
