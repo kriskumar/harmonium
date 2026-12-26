@@ -13,5 +13,5 @@ iPhone, Android and desktop, and works offline; `sw.js`, `manifest.webmanifest` 
 - **Backing:** tabla and manjira in nine taals, in step with the tunes; a tanpura tuned to the raga; and a swarmandal to strum.
 - **Also:** choose which key is Sa, transpose, record and play back, and follow guided scales and tunes.
 
-The sound is synthesized with the Web Audio API; there are no samples.
+The sound is synthesized with the Web Audio API, except the tabla: real strokes recorded by dio_333 (Freesound, CC0), taken from the Sonic Pi sample set.
 The Help tab explains every control and lists the sources for the ragas.
