@@ -10,7 +10,7 @@ iPhone, Android and desktop, and works offline; `sw.js`, `manifest.webmanifest` 
 - **Sound:** classic, mellow, bright, nasal or old, with brightness, shimmer and echo sliders.
 - **Ragas:** choose one of 78 ragas (or ten thaats) and the key Sa starts on; its keys are marked and a guide walks up and down it.
 - **Chord mode:** one-touch chords that the chosen raga's notes can form, on brass pads or `Z`–`/`, with the keys free for melody.
-- **Chords tab:** 30 bhajans with their words and chords, moved to any Sa, to step through by button or keyboard, or play along with the taal in a timing you tap yourself.
+- **Chords tab:** 399 bhajans with their words, chords and (for most) raga, found by words, number or raga, moved to any Sa, to step through by button or keyboard, or play along with the taal in a timing you tap yourself.
 - **Backing:** tabla, dholak and manjira in 15 taals, in step with the tunes, with patterns such as laggi, fills and an ending on sam; two tanpuras tuned to the raga; and a swarmandal to strum.
 - **Speed:** tap it, halve or double it, or let the taal speed up on sam every few cycles.
 - **Tuning:** fine tuning in cents, and a tuner that listens and can set Sa.

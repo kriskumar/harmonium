@@ -60,7 +60,7 @@ def test_tunes_and_ragas_can_be_tapped_too(page):
     dial = page.locator('.speed[data-speed="tune"]')
     tap(dial, [600, 600])
     assert bpm(dial) == 100
-    assert page.locator('.speed[data-speed="raga"] [data-tap]').count() == 1
+    assert page.locator('#about .speed[data-speed="raga"] [data-tap]').count() == 1
 
 
 def set_speed(dial, v):

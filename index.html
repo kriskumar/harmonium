@@ -74,16 +74,16 @@ p{margin:0}
 #ragas{padding:14px 0 48px}#noraga{font-size:18px}
 #about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0 0 20px;font-size:18px}
 #about dt{font-weight:600}#about dd{margin:0;font-weight:700;overflow-wrap:break-word;word-spacing:4px}
-#phrases{list-style:none;margin:0;padding:0;max-width:840px}
-#phrases li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 0;border-top:2px solid color-mix(in srgb,var(--ink) 22%,transparent)}
-#phrases h3{margin:0;font-size:20px;grid-column:1/-1}
-#phrases .line{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
-#phrases .line span{display:flex;flex-wrap:wrap;gap:4px}
-#phrases i{font-style:normal;font-weight:700;font-size:24px;line-height:1.2;min-width:34px;padding:3px 4px 2px;border-radius:7px;text-align:center;display:grid}
-#phrases i small{font-size:13px;font-weight:500;line-height:1.1}
-#phrases i.on{background:#e8234f;color:#fff}
-#phrases .do{display:flex;gap:8px}#phrases .sub{grid-column:1/-1;margin:0;font-size:15px}
-@media(max-width:560px){#phrases li{grid-template-columns:minmax(0,1fr)}}
+.phrases{list-style:none;margin:0;padding:0;max-width:840px}
+.phrases li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 0;border-top:2px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.phrases h3{margin:0;font-size:20px;grid-column:1/-1}
+.phrases .line{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.phrases .line span{display:flex;flex-wrap:wrap;gap:4px}
+.phrases i{font-style:normal;font-weight:700;font-size:24px;line-height:1.2;min-width:34px;padding:3px 4px 2px;border-radius:7px;text-align:center;display:grid}
+.phrases i small{font-size:13px;font-weight:500;line-height:1.1}
+.phrases i.on{background:#e8234f;color:#fff}
+.phrases .do{display:flex;gap:8px}.phrases .sub{grid-column:1/-1;margin:0;font-size:15px}
+@media(max-width:560px){.phrases li{grid-template-columns:minmax(0,1fr)}}
 
 nav{flex:1 0 100%;display:flex;gap:6px}
 nav a{min-height:44px;display:grid;place-items:center;padding:0 22px;border-radius:8px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--field)}
@@ -95,7 +95,7 @@ nav a.live::after{content:"";width:8px;height:8px;border-radius:50%;background:#
 body:is([data-at=learning],[data-at=chording]) #hint{margin:8px 0}body:is([data-at=learning],[data-at=chording]) #hint:empty{min-height:0}
 body:is([data-at=learning],[data-at=chording]) #stops,body:is([data-at=learning],[data-at=chording]).pumped :is(#bellows,#lid){display:none}
 #chording{padding-top:16px}#chording section+section{margin-top:32px}#tapping{margin:12px 0;padding:14px;border-radius:12px;background:var(--field)}#tapping p{margin:0 0 12px;font-weight:600}#taphere{width:100%;min-height:96px;font-size:24px;margin-bottom:10px;white-space:normal}#chording{padding-bottom:110px}@media(hover:none),(pointer:coarse){#ckeys{display:none}}
-kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#bshow{margin:8px 0 12px;width:auto}
+kbd{font:600 14px/1 inherit;font-family:inherit;padding:2px 7px;border-radius:5px;background:var(--field)}#bcount{font-weight:500;margin-left:8px}#braga{display:inline-block;font-weight:600;margin:12px 14px 10px 0}#cquick{display:flex;gap:8px;margin-bottom:12px}#cquick[hidden]{display:none}#cquick .btn{width:auto}#bshow{margin:8px 0 12px;width:auto}
 #ckeys{line-height:2;margin-bottom:14px}
 body[data-at=chording] #stage{position:sticky;top:0;z-index:3;background:var(--bg);box-shadow:0 8px 0 var(--bg),-12px 0 0 var(--bg),12px 0 0 var(--bg),0 10px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}body[data-at=chording] #shift{display:none}
 #cstep{position:fixed;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:minmax(64px,.5fr) 1fr 1.6fr;gap:8px;padding:10px max(14px,env(safe-area-inset-right),50vw - 380px) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left),50vw - 380px);background:var(--bg);box-shadow:0 -2px 0 color-mix(in srgb,var(--ink) 25%,var(--bg))}
@@ -285,7 +285,7 @@ kbd{font:inherit;font-weight:700}
     <h2>Bhajan chords</h2>
     <div class="row"><label style="flex:3 1 150px">Find a bhajan<input type="search" id="bfind" placeholder="Words or number" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" id="bonly" style="flex:1 1 150px;padding:0 6px;align-self:end"></button></div>
     <div class="row"><label style="flex:3 1 260px"><span>Bhajan<span id="bcount" role="status"></span></span><select id="bhajan"></select></label></div>
-    <p id="braga"></p><button class="btn" id="bshow" hidden></button>
+    <p id="braga"></p><button class="btn" id="bshow" hidden></button><div id="cquick" hidden></div>
     <ol id="chordset" aria-label="Chords in this bhajan"></ol>
     <ol id="sheet"></ol>
     <p class="note" id="alsotry" hidden></p>
@@ -303,6 +303,11 @@ kbd{font:inherit;font-weight:700}
     <p class="note" id="ctaal"></p>
     <p class="note" id="cfrom"></p>
   </section>
+  <section id="cragas" hidden><h2></h2>
+    <p class="note" style="margin:0 0 12px">Phrases of the raga at the top, to hear before you sing or between verses. Loop repeats them.</p>
+    <div class="speed" data-speed="raga"><span>Speed</span><button class="btn" type="button" data-by="-5" aria-label="Slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Faster by 5">+5</button><output></output></div>
+    <ul id="cphrases" class="phrases"></ul>
+  </section>
   <section>
     <h2>Key</h2>
     <p id="ckey"></p>
@@ -313,7 +318,7 @@ kbd{font:inherit;font-weight:700}
 </div>
 <div id="ragas" hidden>
   <p id="noraga">Choose a raga at the top to see its aaroha, avaroha, pakad and sapat taan, and to hear or learn each one.</p>
-  <section id="about" hidden><h2></h2><dl></dl><div class="speed" data-speed="raga"><span>Speed</span><button class="btn" type="button" data-by="-5" aria-label="Slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Faster by 5">+5</button><output></output></div><div class="row"><button class="btn" data-loop>Loop: off</button><button class="btn" data-back="tabla"></button><button class="btn" data-back="dholak"></button></div><ul id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
+  <section id="about" hidden><h2></h2><dl></dl><div class="speed" data-speed="raga"><span>Speed</span><button class="btn" type="button" data-by="-5" aria-label="Slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Faster by 5">+5</button><output></output></div><div class="row"><button class="btn" data-loop>Loop: off</button><button class="btn" data-back="tabla"></button><button class="btn" data-back="dholak"></button></div><ul class="phrases" id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
 </div>
 <div id="backing" hidden>
 <section>
@@ -492,8 +497,9 @@ kbd{font:inherit;font-weight:700}
     <p>A playlist puts setups in order. Press New, name it, then add setups one by one. Next and Previous load them in turn, or tap a name to go straight to it.</p>
   </section>
   <section id="chords-help"><h2>Bhajan chords</h2>
-    <p>The Chords tab has 30 bhajans with their chords above the words. Choose one, sing, and tap a chord when you reach its word. The keys stay at the top while the words scroll, and the large buttons at the bottom show the chord behind and the chord ahead. On a computer, Space or the right arrow is next, the left arrow is back, down and up move by a line, and Home starts again. Tap a line to jump to its first chord.</p>
+    <p>The Chords tab has 399 bhajans with their chords above the words. Choose one, sing, and tap a chord when you reach its word. The keys stay at the top while the words scroll, and the large buttons at the bottom show the chord behind and the chord ahead. On a computer, Space or the right arrow is next, the left arrow is back, down and up move by a line, and Home starts again. Tap a line to jump to its first chord.</p>
     <p>Under the bhajan is the raga it is based on, as Sai Rhythms lists it. Choosing a bhajan puts that raga at the top, so its keys are marked. To go the other way, press Only this raga and choose a raga at the top: the list then shows only the bhajans in it. Close to and mixed mean the tune does not keep strictly to the raga. A bhajan can be sung to more than one tune, so yours may differ.</p>
+    <p>The Pakad and Sapat taan buttons beside it play those phrases of the raga at the top on your Sa, and light the keys. All its phrases, with their notes and speed, are further down the page. The sapat taan is made by this app from the raga’s notes, and neither phrase is taken from the bhajan’s own tune.</p>
     <table><tr><th>Sa</th><td>The chords move to the Sa you choose at the top. Use the book’s key brings back the printed one.</td></tr>
       <tr><th>All chords</th><td>Every chord the book prints.</td></tr>
       <tr><th>Fewer chords</th><td>Leaves out chords the book puts in brackets, which it says may be omitted.</td></tr>
@@ -1347,7 +1353,7 @@ function paintRaga(){
     c.toggle('in',!!scale&&inScale.has(n));c.toggle('out',!!scale&&!inScale.has(n));c.toggle('sa',!!scale&&n===0);
   }
   $('more').hidden=!scale;if(scale)$('more').querySelector('a').textContent=scale.title;
-  $('noraga').hidden=!!scale;$('about').hidden=!scale;if(!scale)return;
+  $('noraga').hidden=!!scale;$('cragas').hidden=$('cquick').hidden=!scale;$('about').hidden=!scale;if(!scale)return;
   const say=n=>SARGAM[(n+12)%12]+(n>11?'\u0307':n<0?'\u0323':''),west=n=>WEST[(n+12+S.sa)%12];
   $('about').querySelector('h2').textContent=`${scale.title}, starting on ${WEST[S.sa]}`;
   const facts=[['Keys to use',[...inScale].sort((a,b)=>a-b).map(west).join(' ')]];
@@ -1358,11 +1364,13 @@ function paintRaga(){
     +(scale.pakad?row(-4,pakadName(),scale.pakad,scale.loose?'Sample phrases from a source. No agreed pakad was found.':'The phrase people know it by. Other teachers may give a different one.'+(scale.pakad.flat().every(n=>inScale.has((n+12)%12))?'':' It touches a note outside the basic set.')):'')
     +row(-5,'Sapat taan',[taanOf()],S.raga==='r:Mishra Shivranjani'?'A fast straight run, from the bhajan sheet.':'A fast straight run, made by this app from the notes above.');
   $('phrases').insertAdjacentHTML('beforeend',scale.raga&&!scale.pakad?'<li><h3>Pakad</h3><p class="sub">No source found yet. If your teacher gave you one, use that.</p></li>':'');
+  $('cphrases').innerHTML=$('phrases').innerHTML;$('cragas').querySelector('h2').textContent=scale.title;
+  $('cquick').innerHTML=parts().filter(i=>i<-3).map(i=>{const n=i===-4?pakadName():PARTS[i][0];return`<button class="btn" data-hear="${i}" data-say="\u25b8 ${n}">\u25b8 ${n}</button>`}).join('');
   $('about').querySelector('.note').textContent='A dot above a letter is the higher octave, a dot below the lower. On the keyboard this raga’s keys are marked, with Sa in red.'
     +(inScale.has(7)?'':' It has no Pa, so use the Sa drone without the Pa drone.');
 }
 const setLesson=n=>{stopPlay();S.lesson=n;step=0;$('lesson').value=n;drawTune();save()};
-$('phrases').addEventListener('click',e=>{
+for(const id of ['phrases','cphrases','cquick'])$(id).addEventListener('click',e=>{
   const {hear,learn}=e.target.closest('button')?.dataset||{};if(!hear&&!learn)return;
   const again=hear&&playing==='hear'&&S.lesson===+hear;setLesson(+(hear||learn));if(again)return;
   if(hear)$('hear').click();else location.hash='#learn';
@@ -1403,10 +1411,10 @@ let timers=[],playing='';
 function stopPlay(){
   timers.forEach(clearTimeout);timers=[];playing='';
   for(const m of [...sounding.keys()])release(m,'play');
-  for(const i of document.querySelectorAll('#phrases .on,#tune .on'))i.classList.remove('on');
+  for(const i of document.querySelectorAll('.phrases .on,#tune .on'))i.classList.remove('on');
   if($('tune').classList.replace('playing','rest'))mark();
   $('hear').textContent='Hear it';$('play').textContent='Play back';restChord();
-  for(const b of document.querySelectorAll('#phrases [data-hear]'))b.textContent='Hear';
+  for(const b of document.querySelectorAll('[data-hear]'))b.textContent=b.dataset.say||'Hear';
   awake();
 }
 function run(events,which){                          // events: [ms, midi, 1|0]
@@ -1474,11 +1482,11 @@ function retime(){
 function hear(){
   stopPlay();if(!audio())return;playing='hear';$('hear').textContent='Stop';
   $('tune').classList.remove('rest');$('tune').classList.add('playing');
-  const b=document.querySelector(`#phrases [data-hear="${S.lesson}"]`);if(b)b.textContent='Stop';
+  for(const b of document.querySelectorAll(`[data-hear="${S.lesson}"]`))b.textContent='Stop';
   const {notes,pickup=0}=tune(),part=S.lesson,per=counts();
   // Light each written note as it sounds, on both pages. The list scrolls along only while the person is looking at it.
   const seen=el=>{const r=el.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight};
-  const list=()=>$('tune').querySelectorAll('li:not(.words)'),marks=i=>[list()[i],document.querySelectorAll(`#phrases [data-part="${part}"] i`)[i]];
+  const list=()=>$('tune').querySelectorAll('li:not(.words)'),marks=i=>[list()[i],...['phrases','cphrases'].map(id=>$(id).querySelectorAll(`[data-part="${part}"] i`)[i])];
   // Look at the clock again every few ms, so a change of speed counts at once.
   const at=(slot,n,early,f)=>{const go=()=>{const d=(timeOf(n)-early()-clock())*1000;if(d<1)f();else timers[slot]=setTimeout(go,Math.min(d,40))};go()};
   let place=-pickup,off=null;
@@ -2174,12 +2182,88 @@ $('listItems').onclick=e=>{
 for(const l of S.playlists){if(!Array.isArray(l.items))l.items=[];if(!Number.isInteger(l.at)||l.at<-1||l.at>=l.items.length)l.at=-1}
 setups.draw();
 // ---------- bhajan chords ----------
-// Bhajans 9 to 38 of the chord book for beginners "Bhajan: Canto Devozionale" (Mother Sai Publications, 1999), pages 40 to 54.
-// number|page|key|o: a drone is enough, t: triple time. Then for each line: how often it is sung the first and second time
+// All 399 bhajans of the chord book for beginners "Bhajan: Canto Devozionale" (Mother Sai Publications, 1999), from page 35 on.
+// number|page|key|o: a drone is enough, t: triple time, s: 6 beats according to Sai Rhythms, e: sung through once|raga|the raga or thaat to show. Then for each line: how often it is sung the first and second time
 // through, and the words, with each chord where the book prints it. "~" marks a chord the book puts in brackets: it may be left out.
 // The book's brackets that run over several lines mean only that the drone can replace those chords, so they are not marked.
 const BHAJANS={};
-for(const b of `9|40|Bb|o|Kirwani|r:Kirwani
+for(const b of `1|35|Bb|o|Jaunpuri|r:Jaunpuri
+22 [Bbm]Alakha Nirañjana [Ab]Bhava Bhaya Bhañjana [Fm]Nārāyaṇ Nārā[Bbm]yaṇ
+22 Nārā[Ab]yaṇ Nārā[Bbm]yaṇ [Ab]Nārā[Bbm]yaṇ [~Gb]Shiva Nā[~Ab]rā[~Bbm]yaṇ
+
+2|35|G||Natabhairavi (minor scale)|t:Asavari
+22 [Gm]Allāh Allāh [Eb]Karo Pu[Gm]kār
+21 [Eb]Sarva [Cm]Dharma Kī [F]Jai Jai [Gm]Kār
+21 [Eb]Sathya [~Cm]Sāī [F]Kī Jai Jai [Gm]Kār
+11 [Eb]Rāma [Cm]Krishna [F]Kī Jai Jai [Gm]Kār
+01 Allāh Allāh [Eb]Karo Pu[Gm]kār
+11 [Eb]Yeshu Pi[~Cm]tā [F]Kī Jai Jai [Gm]Kār
+11 [Eb]Mahā[~Cm]vīra [F]Kī Jai Jai [Gm]Kār
+21 [Eb]Guru Nā[~Cm]nak [F]Kī Jai Jai [Gm]Kār
+02 [F]Om Jai Jai [Gm]Kār
+01 [Eb]Guru Nā[~Cm]nak [F]Kī Jai Jai [Gm]Kār
+11 [Eb]Zorāshṭ[Cm]ra Kī [F]Jai Jai [Gm]Kār
+14 [Eb]Sab San[~Cm]ton [F]Kī Jai Jai [Gm]Kār
+20 [F]Om Jai Jai [Gm]Kār
+20 [Eb]Sab San[~Cm]ton [F]Kī Jai Jai [Gm]Kār
+
+3|36|A|ot|Dharmavati|
+21 [Am]Allāh Nāma Bha[F]jo Bhajore Bha[Am]jo [~E]Maula [F]Nā[E]ma Bha[Am]jo Bhajore Bhajo
+21 Nānaka [~F]Yeshu Ma[E]hāvīra [Am]Nāma Bhajo
+21 Shrī Buddha [~F]De[~Am]va [~E]Bha[~Am]jo [E]Bhajore Bha[Am]jo [E]Shirḍī Sāī [~F]Bā[~E]bā Bha[Am]jo Bhajore Bhajo
+21 Shrī Raghu Rāma Bhajo [B]Govinda [~C]Krishna Bha[Am]jo
+11 [E]Shirdī Sāī [~F]Bā[~E]bā Bha[Am]jo Bhajore Bhajo
+11 [E]Sathya Sāī [~F]Bā[~E]bā Bha[Am]jo Bhajore Bhajo
+
+4|37|G||Natabhairavi (minor scale)|t:Asavari
+21 [Gm]Allāh Tuma Ho [Eb]Īshvara [Gm]Tuma Ho
+11 [F]Tumhī Ho Rāma Ra[Eb]hīm (Sāī)
+11 Sāī [F]Tumhī Ho [Eb]Rāma Ra[Gm]hīm
+21 [Gm]Mere Rām [~Eb]Mere Rām [F]Rāma Rahīm
+11 [Eb]Mere Rām [F]Mere Rām [~Dm]Rāma Ra[Gm]hīm
+11 [F]Mere Rām [Gm]Mere Rām [Eb]Rāma Ra[Gm]hīm
+22 Yeshu [F]Tuma Ho Nānaka [Gm]Tuma Ho
+11 Zorā[F]shṭra Bhī Ho Mahāvīra [Gm]Tuma Ho
+11 [F]Gautama Buddha Ka[Eb]rīm
+11 Sāī [F]Gautama [Eb]Buddha Ka[Gm]rīm
+12 [Gm]Mere Rām [~Eb]Mere Rām [F]Rāma Rahīm
+11 [Eb]Mere Rām [F]Mere Rām [~Dm]Rāma Ra[Gm]hīm
+11 [F]Mere Rām [Dm]Mere Rām [Eb]Rāma Ra[Gm]hīm
+
+5|38|Bb|o|Jaunpuri|r:Jaunpuri
+22 [Bbm]Ambā Bha[Ab]vānī Shiva [Bbm]Shambhu Ku[~Gb]mārā
+21 Shrī Gaṇa[~Bbm]nāthā Shāntākārā
+21 Pu[Fm]rāṇa Purushā Sathya Sāī[Gb]nāthā
+01 [Gb]Sathya Sāīnāthā
+01 Pu[Ab]rāṇa Purushā Sathya Sāī[Gb]nāthā
+22 [F]Praṇava Svarūpā [Gb]Par[~Ab]thī[Bbm]shā
+
+6|38|G|o|Bageshri|r:Bageshri
+21 [G]Ambā Mandahasa Vada[C]nī Ma[G]noharī [F]Sāī Ja[C]ga Jana[G]nī
+21 Mā[~Eb]tā Mā[~G]tā Mā[D]tā Ja[G]ga Jananī
+20 Jaga Jana[F]nī [C]Shubha Kā[G]rinī
+20 Sathya Sāī Jagan Mā[C]tā[G]
+20 Sathya [F]Sāī Ja[G]gan Mātā
+
+7|39|G|o|Pahadi|r:Pahadi
+21 [G]Ambikā Tanayā [~D]Gajāna[G]nā
+21 [C]Gajavada[~D]nā Gaṇanātha Ga[G]jānanā
+21 [D]Pāhi Gaṇeshā Vināya[G]kā
+10 Ambikā Tanayā [~D]Gajāna[G]nā
+21 Tribhuvana [C]Pālaka [~D]Maṅgala [G]Dāyakā
+21 Vidyā [C]Buddhi [F]Sid[~A]dhi Pra[G]dāyakā
+11 [C]Sāī Ga[~D]ṇeshā Vināya[G]kā
+22 [D]Sāī Gaṇeshā Vināya[G]kā
+
+8|39|G|ot|Malkauns|r:Malkauns
+22 [Gm]Ānanda Sāgarā [F]Muralīdha[Gm]rā
+21 Mīrā Prabhu [F]Rādhe Shyāma [~Eb]Veṇu[~F]gopā[Gm]lā
+11 Ānanda Sāgarā [F]Muralīdha[Gm]rā
+21 [Gm]Nanda Yashodā Ānanda Kishorā
+11 Jai Jai Gokula [F]Bālā Jai [Eb]Veṇu[~F]gopā[Gm]lā
+11 Jai Jai Gokula [Eb]Bālā Jai [F]Sāī Gopā[Gm]lā
+
+9|40|Bb|o|Kirwani|r:Kirwani
 22 [Bbm]Anātha Bandho Sāī Pra[F]bho
 21 Apa[Ebm]rādha Ksha[Eb°]mā Karo [~F]Sāī Pra[Bbm]bho
 10 [Bbm]Anātha Bandho Sāī Pra[F]bho
@@ -2436,15 +2520,3218 @@ for(const b of `9|40|Bb|o|Kirwani|r:Kirwani
 21 [Dbm6]Sāma Ghāna Priyakarā [Bb°]Sāī Shaṅka[Eb]rā
 21 Hara Hara Hara [Dbm]Shiva Shambho Natana She[Eb]kharā
 21 Parthī Vāsa [Bb°]Sāī Deva Sāī Shaṅ[Eb]karā
-22 Sāī Shaṅka[E]rā Sathya [Dbm]Sāī Shaṅka[Eb]rā`.split('\n\n')){
+22 Sāī Shaṅka[E]rā Sathya [Dbm]Sāī Shaṅka[Eb]rā
+
+39|54|D|o|Basant Mukhari|r:Basant Mukhari
+22 [D]Bhasma Vibhūshitā [Eb]Bhavānī [D]Shaṅkara
+22 Bhava Bhaya [Eb]Nāshaka Bholā [D]Shaṅkara
+11 Bhasma Vibhūshitā [Eb]Bhavānī [D]Shaṅkara
+22 Hara Hara Shaṅkara [Bb]Samba Shi[D]va
+22 Hara Hara [Eb]Shaṅkara Sāī Shi[D]va
+63 Om Namaḥ Shivāya [Eb]Shivāya [D]Namaḥ Om
+
+40|55|G#|o|Bhairavi|r:Bhairavi
+22 [G#m]Bhava Bhaya [F#]Haraṇā [~E]Vandita [G#m]Charaṇā
+11 [A]Jaya Rādhā [~F#m]Jaya Mādha[G#m]vā Sā[~D#]ī
+11 [A]Jaya Rādhā [~E]Jaya Mādha[G#m]vā
+21 [G#m]Maṅgala Charaṇā [E]Kalimala [F#]Da[~G#m]hanā
+21 [G#m]Nārāya[C#]ṇā Kesha[E]vā (Sā[F#]ī)
+11 [A]Jaya Rādhā [~F#m]Jaya Mādha[G#m]vā [~D#]Sāī
+11 [G#m]Jaya Rādhā [E]Jaya Mādha[G#m]vā
+
+41|55|F|o|Bhairav|r:Bhairav
+21 [F]Bholā [~C°]Bhaṇḍārī [Gb]Bābā [~C°]Shiva Shiva Shiva Sāī [F]Bābā
+21 [Bbm]Anātha Rakshaka [F]Dīna Dayāla [Db]Patita Pāvana [Gb]Sāī [F]Bābā
+11 Bholā [~C°]Bhaṇḍārī [Gb]Bābā [~C°]Shiva Shiva Shiva Sāī [F]Bābā
+21 [F]Yo[Gb]geshvara [C]Sāī Mu[F]rārī [G°]Yogeshvara Hey Tripu[F]rārī
+22 [Db]Nityānandā [F]Brahmā[~Gb]nandā [F]Premā[Bbm]nandā [~C°]Sāī Bā[F]bā
+
+42|56|C#|o|Natabhairavi (minor scale)|t:Asavari
+21 [C#m]Bholā Nātha Hare [A]Jaga[C#m]dīshā
+21 [C#m]Sāīlesh[B]vara [A]Hara [G#]Umā [~A]Mahe[~C#m]shā
+11 [C#m]Bholā Nātha Hare [A]Jaga[C#m]dīshā
+21 Bhava Bhaya Hārī [A]Hey Tripu[C#m]rārī
+21 [A]Shiva Gaṅgā Dhara [B]Sāī Mu[C#m]rārī
+11 [C#m]Bholā Nāth Bholā [B]Nāth
+11 Sāī [F#m]Nāth Sāī [C#m]Nāth
+11 [C#m]Bholā Nāth Bholā [G#m]Nāth
+11 Sāī [A]Nāth [B]Sāī [C#m]Nāth
+
+43|56|G#|o|Natabhairavi (minor scale)|t:Asavari
+22 [G#m]Bolo [~F#]Bolo [~G#m]Sab Mil Bolo [F#]Om Namaḥ Shi[G#m]vāyā
+21 Om Namaḥ Shi[~E]vāya [F#]Om Namaḥ Shi[G#m]vāyā
+11 Bolo [~F#]Bolo [~G#m]Sab Mil Bolo [F#]Om Namaḥ Shi[G#m]vāyā
+11 [G#m]Jūṭaja[~E]ṭā Men [F#]Gaṅgā Dhārī
+11 [G#m]Trishūla [E]Dhārī [F#]Ḍamarū Ba[G#m]jāve
+11 [G#m]Ḍama Ḍama [~E]Ḍama Ḍama [F#]Ḍamarū Bajā
+12 [E]Gūnja U[C#m]ṭhā Om [F#]Namaḥ Shi[G#m]vāyā
+11 Om Na[~E]maḥ Shi[~G#m]vāyā
+11 [F#]Om Namaḥ Shivāyā
+22 Hari [G#m]Om Na[E]maḥ Shi[F#]vā[G#m]yā
+
+44|57|Bb|o|Pahadi|r:Pahadi
+21 [Bb]Bolo Jai Jai Kār Bolo Jai Jai [F]Kār
+21 [Eb]Bolo Jai Jai Kār Sāī [Bb]Bābākī
+21 Patita Pāvanā [Eb]Hey Ghana[Bb]shyāmā
+21 Sāī Gopāla [Eb]Hey Ghana[Bb]shyāmā
+21 Prema Bhaga[Eb]vān Sāī Bhaga[Bb]vān
+22 Sāī [Eb]Rām Sāī [Bb]Rām
+
+45|57|G|os|Bilawal|t:Bilawal
+21 [G]Bolo Nārāyaṇā [D]Jai Jai [G]Viṭṭhalā
+21 [D]Sāī Nārāyaṇā [G]Raṅga Raṅga [D]Viṭṭhalā
+11 [G]Bolo Nārāyaṇa [D]Jai Jai [G]Viṭṭhalā
+21 [G]Govinda Viṭṭhalā Rakumāī Viṭṭhalā
+21 [C]Gopāla Viṭṭhalā [G]Pāṇḍuraṅga Viṭṭhalā
+22 [D]Shrī Raṅga Viṭṭhalā [~C]Sāī Raṅga [G]Viṭṭhalā
+
+46|58|Ab|o|close to Pilu|r:Pilu
+21 [Ab]Bolo Rām Sāī Rām [Abm]Sathya Sāī [Eb]Rām
+21 [Ab]Sathya Nām Sāī [Eb]Nām Hari Kā [Ab]Nām
+21 Shrī Hari Hari Om [Eb]Hari Nā[Ab]rāyaṇa
+21 [Eb]Bhaja Manu[Abm]vā [Eb]Tū Sathya Nā[Abm]rāyaṇa
+21 [Ab]Shirdī Rām Hey Ghanashyām [D°]Sathya Sāī [Eb]Rām
+22 Sathya [Ab]Nām Sāī [Eb]Rām Hari Kā [Ab]Nām
+
+47|58|G#||Bhairavi|r:Bhairavi
+22 [G#m]Chandra Shekharāya [~C#m]Namaḥ [~G#m]Om
+22 Gaṅ[E]gā Dha[A]rāya Namaḥ [G#m]Om
+10 Chandra Shekharāya [~C#m]Namaḥ [~G#m]Om
+10 [C#m]Gaṅgā Dha[A]rāya Namaḥ [G#m]Om
+22 [C#m]Om Namaḥ Shivāya [G#m]Namaḥ Om
+22 [A]Hara Hara [F#m]Harāya [G#m]Namaḥ Om
+02 [C#m]Om Namaḥ Shivāya [G#m]Namaḥ Om
+01 [A]Hara Hara [~F#m]Harāya [G#m]Namaḥ Om
+22 [F#m]Shiva Shiva Shivāya Namaḥ [G#m]Om
+22 Sā[A]īshva[F#m]rāya Namaḥ [G#m]Om (Sathya)
+01 [C#m]Om Namaḥ Shivāya [G#m]Namaḥ Om
+01 [A]Hara Hara [F#m]Harāya [G#m]Namaḥ Om
+02 [F#m]Shiva Shiva Shivāya Namaḥ [G#m]Om
+02 Sā[A]īshva[F#m]rāya Namaḥ [G#m]Om (Sathya)
+
+48|59|D|o|Natabhairavi (minor scale)|t:Asavari
+22 [Dm]Charaṇa Kamala Bandho Sāīnātha Ke [C]Charaṇa Kamala Bandho
+22 [Dm]Charaṇa Kamala Ban[~Am]dho Sāīnātha Ke [Bb]Charaṇa Kamala Ban[Dm]dho
+21 [Dm]Jotrishāvantho Piyā Charaṇāmrita [Gm]Jīvana Me [Bb]Pāve A[C]nando
+11 [Gm]Jīvana Me [Bb]Pāve A[C]nando
+01 [Dm]Jotrishāvantho Piyā Charaṇāmrita [Gm]Jīvana Me [Bb]Pāve A[C]nando
+01 [Gm]Jīvana Me [Bb]Pāve A[C]nando
+
+49|59|C#|o|Bilawal|t:Bilawal
+22 [C#]Chitta Chorā [G#]Muralī [C#]Vālā
+21 Nanda[F#]lālā [G#]Nanda Go[C#]pālā
+21 Nanda[G#]lālā Nanda[C#]lālā
+21 Brindāvana [F#]Shyāma Go[C#]pālā
+21 Mathura Vraja [F#]Gokula [C#]Bālā
+21 Mana [~F#]Mohana [G#]Madana Go[C#]pālā
+22 Nanda[F#]lālā [G#]Nanda[C#]lālā
+21 Mana [~F#]Mohana [G#]Madana Go[C#]pālā
+21 Nanda[F#]lālā [G#]Nanda Go[C#]pālā
+24 Nanda[G#]lālā Nanda[C#]lālā
+
+50|60|F#|oe|Pilu|r:Pilu
+21 [C#]Chitta Chorā Yashodā Ke Bāl Nava[~Bm]nīta [~D]Chora [~C#]Go[F#m]pāl
+11 Gopāl Go[C#]pāl [~Bm]Go[~C#]pāl Govardhana Dhara Go[F#m]pāl
+11 Chitta [C#]Chora Yashodā Ke Bāl Navanīta Chora [F#m]Gopāl
+11 Gopāl Go[C#]pāl [~Bm]Go[~C#]pāl Govardhana Dhara Go[F#m]pāl
+11 Gopāl Go[~A]pāl Go[C#]pāl [~Bm]Go[~C#]pāl Govardhana Dhara Go[F#m]pāl
+21 Chitta [C#]Chora Yashodā Ke Bāl Nava[~Bm]nīta [~D]Chora [~C#]Go[F#m]pāl
+11 Navanīta Chora Go[Bm]pāl
+
+51|60|G|o|Bilawal|t:Bilawal
+21 [G]Ḍam Ḍam Ḍam Ḍam [D]Ḍamaru Ba[G]je
+11 Bholā Nātha Shiva [D]Shambho Bha[G]je (Hara)
+11 Hara Sāī Nātha Shiva [D]Shambho Bha[G]je
+21 [G]Ghana Ghana Ghana Ghana [D]Ghaṇṭā Ba[~C]je
+11 [G]Gaurī Nātha Shiva [D]Shambho Bha[G]je (Hara)
+11 Hara Sāī Nātha Shiva [D]Shambho Bha[G]je
+
+52|61|C#|o|Pilu|r:Pilu
+22 [C#m]Dānava Bhañjana [B]Rāma Sāī [~G#m]Shyāmala [G#]Komala [C#m]Rām
+21 Hey [C#]Rāma Rāma Jaya [C#m]Rāma Sāī [G#m]Rāma Rāma [C#m]Rām
+11 Dānava Bhañjana [B]Rāma Sāī [G#m]Shyāmala Komala [C#m]Rām
+21 [C#]Dasharatha Nan[~F#]dana [B]Rāma [F#]Sāī [F#m]Dayā Sāgara [C#]Rām
+22 [C#]Dīnon Ke Prabhu [C#m]Rāma Sāī [B]Rāma Rāma [C#m]Rām (Hey)
+
+53|61|A|o|Khamaj|r:Khamaj
+22 [A]Dayābhirāmā Jānakī [D]Rāmā
+22 [G]Madhura Ma[D]nohara [E]Prabhu Sāī [A]Rāmā
+22 [A]Ātmarāmā Nayanabhi[D]rāmā
+22 [E]Kodaṇḍa Rāmā Paṭṭābhi[A]rāmā
+21 [E]Raghupati Rāghava Rājā[A]rāmā
+01 [E]Rājā[A]rāmā
+01 [E]Raghupati Rāghava Rājā[A]rāmā
+22 [G]Madhura Ma[D]nohara [E]Prabhu Sāī [A]Rāmā
+
+55|62|G#||Bhairavi|r:Bhairavi
+22 [G#m]Dayā Karo Bhagavān [C#m]Kripā Ka[F#]ro Bhaga[G#m]vān
+21 [F#]Dayā Karo Bhagavān [D#]Kripā Karo Bhagavān
+22 Bhaga[B]vān [C#]Bhaga[D#m]vān
+22 Hey [~G#m]Sāī [E]Nātha Bhaga[F#]vān
+22 Hey [E]Kripā Ni[~F#]dhe Bhaga[G#m]vān
+
+56|62|C#|o|Bhairavi|r:Bhairavi
+21 [C#m]Dayā Ka[D]ro Bhaga[C#m]vān Shaṅkara Da[D]yā Karo Bhaga[C#m]vān (Sāī)
+11 Trinetra Dhārī Trishūla Dhārī [A]Gaṅgā [E]Dhārī [C#m]Dayā Ka[~A]ro[~B][~C#m]
+11 Dayā Ka[D]ro Bhaga[C#m]vān Shaṅkara Da[D]yā Karo Bhaga[C#m]vān (Sāī)
+11 Pārvatī Ramaṇā Pannaga Bhūshaṇa [A]Nīla[B]kaṇṭhā [C#m]Dayā Karo
+11 Dayā Ka[D]ro Bhaga[C#m]vān Shaṅkara Da[D]yā Karo Bhaga[C#m]vān
+12 Chandra Shekhara Chandra Kalādhara [A]Vibhūti [E]Sundara [C#m]Dayā Karo
+
+57|63|B||Todi|r:Todi
+21 [Bm]Dayā Ka[C]ro [Em]Hey Dayāni[D]dhe [C]Hey Bhaga[Bm]vān
+21 Tana Mana [C]Dhana Sa[Bm]b [Bb]Charaṇa Tum[C]hā[Bm]re
+11 Dayā Karo Hey Dayāni[D]dhe [F]Hey Bhaga[Em]vān
+21 [Bm]Ādi Ananta Hari [~C]Avi[~Bm]nāshī
+01 Hari [~C]Avi[Bm]nāshī
+01 Ādi Ananta Hari [~C]Avi[Bm]nāshī
+21 [F#m]Sadā Ni[D]rantara [E]Ghaṭa Ghaṭa [F#m]Vāsī
+11 [G]Dīna Da[~G]yālā Sa[~F#m]dā Kri[Bm]pālā
+21 [C]Dīna Da[~Bm]yā[~C]lā Sadā Kri[Bm]pālā (Sai)
+
+58|63|G|o|Malkauns|r:Malkauns
+21 [Gm]Dayā Karo Shiva [F]Gaṅgā [Gm]Dhārī
+21 Kripā Ka[Eb]ro Shiva [F]Hey Tripu[Gm]rārī
+11 Dayā Karo Shiva [F]Gaṅgā [Gm]Dhārī
+21 Nāma Ma[~Eb]dhura Shubha [~F]Maṅgala[~Gm]kārī
+21 [F]Alakha Nirañjana [Gm]Trishūladhārī
+22 Dayā Karo [~Eb]Kripa Karo [~Gm]Rakṣā Karo [~F]Bholā Bhan[~Gm]ḍārī
+
+59|64|F|o|Yaman|r:Yaman
+21 [F]Dayā Sāgarā Ka[G]ruṇā Ka[F]rā
+21 [C]Jagadīshva[F]rā [G]Sāīsh[F]varā
+11 Dayā Sāgarā Ka[G]ruṇā Ka[F]rā
+21 [F]Bhuvaneshvarā A[G]khileshvarā
+22 [F]Guṇa Gambhīrā [G]Sāīsh[F]varā
+
+60|64|Db||Yaman|r:Yaman
+21 [Ab]Deva De[Db]vottama [Ab]Dīna Sam[Db]rakshakā
+21 [Ab]Devādhi[Db]devā [Db5b]Dayāma[Db]yā
+11 [Eb]Shrī Sāī Devā [Db]Kripā Māyā
+10 [Eb]Shrī Sāī [Db]Deva [Ab]Kripā Mā[Db]yā
+21 [Ab]Pathīthod[Db]dhā[Eb]rā Pāpa [Db]Vidurā
+21 [Ab]Parthīvi[Db]hāra [Db5b]Parameshva[Db]rā
+21 Bhasmod[Eb]bhavakara Bhava Bhaya [Db]Nāshakā
+11 [Eb]Shrī Sāī Devā [Db]Kripā Māyā
+11 [Eb]Shrī Sāī [Ab]Devā Kripā Mā[Db]yā
+
+61|65|G||Yaman Kalyan|r:Yaman
+21 [D]Devakī [G]Tanayā [D]Dayā Ni[G]dhe
+21 [D]Dayā Nidhe Kripā Ni[G]dhe
+21 Darshana Dījo[~A] [D]Deva[G]devā
+21 Darshana Dījo[~A] [D]Sāī [G]Devā
+21 [G5b]Darshana [G]Dījo Sāī Devā
+22 Dīnā [C]Nāthā [D]Sāī [G]Nāthā
+
+62|65|D||Natabhairavi (minor scale)|t:Asavari
+21 [Dm]Devī Bhavānī [C]Mā Hey Sāī Bhavānī [Dm]Mā
+22 Dayā Karo Sāī [Bb]Mā [C]Kripā Karo Sāī [Dm]Mā
+11 Jaya Mā Jaya [C]Mā Jaya [Bb]Devī Bha[C]vānī [Dm]Mā
+11 Jaya Mā Jaya [C]Mā Jaya [Bb]Sāī Bha[C]vānī [Dm]Mā
+22 Jaya Parthī Nivāsinī [Bb]Mā Jaya [F]Sāī Bha[~C]vānī [Dm]Mā
+
+63|66|Ab||Kalavati and Jansammohini|r:Kalavati
+21 [Ab]Devī Sāī [Db]Mā [~Gb]Devī Sa[~Db]rasvatī [Ab]Mā
+21 [Ab7]Durgā Bhavānī [~Gb]Mā [~Ebm]Kālī Kapālini [~Ab]Mā
+01 [Ab7]Kālī Kapālini [Ab]Mā
+01 [Ab7]Durgā Bhavānī [~Gb]Mā [~Ebm]Kālī Kapālini [~Ab]Mā
+21 [Db]Jagado[~Gb]dhāriṇi [Ab]Mā
+11 Sāī Da[~Ab7]yā Karo [~Ab]Mā
+11 [Ab]Sathya Sāī Da[~Ab7]yā Karo [~Ab]Mā
+
+64|66|G#|o|Bhairavi|r:Bhairavi
+22 [G#m]Dhanya Ho [C#m]Īshvā[G#m]rambā
+22 Jaga Ko [A5b]Dījo Lāla [G#m]Bābā
+22 Dhanya [~E]Ho [~F#]Dhanya [~G#m]Ho
+12 [G#m]Kaliyuga [~E]Men Ava[~F#]tāra Li[~G#m]ye
+12 [A]Sakala Cha[F#m]ra Chara [B]Ke Bhaga[C#m]vān
+10 [G#m]Kaliyuga Men Avatāra Liye
+10 [A]Sakala Cha[F#m]ra Chara [B]Ke Bhaga[C#m]vān
+22 [G#m]Jagadodhārā Sāī Nārāyaṇa
+22 Dhanya [~E]Ho [~F#]Dhanya [~G#m]Ho
+02 Dhanya [~E]Ho [~F#]Īshva[~G#m]rāmbā
+02 Dhanya [A]Ho [~B]Īshva[C#m]rāmbā
+
+65|67|F#|o|Malkauns|r:Malkauns
+21 [F#m]Dhimita Dhimita Dhim [E]Dhimita Dhimita Dhim [D]Nāche [E]Bholā [F#m]Nāth (Om)
+11 Nāche [~D]Bholā [~F#m]Nāth
+11 [A]Nāche [~D]Bholā [~F#m]Nāth
+11 [E]Nāche [~Bm]Bholā [~E]Nāth
+11 [F#m]Nāche Bholā Nāth
+11 Om Dhimita Dhimita Dhim [E]Dhimita Dhimita Dhim [D]Nāche [E]Bholā [F#m]Nāth
+11 Mridaṅgā Bo[~E]le Shiva [~F#m]Shiva Shiva Om
+11 [A]Ḍama[D]rū [E]Bo[F#m]le [~D]Hara [~E]Hara [F#m]Hara Om
+11 [F#m]Mridaṅgā Bole Shiva Shiva Shiva Om
+11 Ḍamarū [C#m]Bole Hara Hara [F#m]Hara Om
+11 Vīṇā [~D]Bole [E]Sāī Rām Sāī [F#m]Rām
+11 Nāche [~D]Bholā [~F#m]Nāth
+11 [A]Nāche [~Bm]Bholā [~F#m]Nāth
+11 [E]Nāche Bholā Nāth
+11 [F#m]Nāche Bholā Nāth
+
+66|68|C#|o|Mishra Shivranjani|r:Mishra Shivranjani
+21 [C#m]Dīna Bāndha[A]vā [G#]Shrī Sāī [C#m]Devā
+21 Da[C#]yā Sāga[F#]rā [~B]Devā Adhi[~C#m]devā
+11 [C#m]Dīna Bāndha[A]vā [G#]Shrī Sāī [C#m]Devā
+21 Pāhi Prabho [F#]Sāīshva[C#m]rā
+21 [C#m]Dehī Vi[A]bho Ja[G#]gadīshvarā
+21 [G#]Sharaṇam Pra[C#m]bho [~F#]Sathya Sāī [~C#m]Devā
+
+67|68|F|o|Bilawal|t:Bilawal
+22 [F]Dīna Da[F4]yālā Hari [Bb]Parama Da[F]yālā
+21 [C]Rādhā Ra[F]maṇa [~Bb]Hari [C]Govinda Go[F]pālā
+10 Dīna Da[F4]yālā Hari [Bb]Parama Da[F]yālā
+21 Madhura Ma[Bb]nohara [Eb]Krishna Go[F]pālā
+22 [C]Rādhā Ra[Bb]maṇa Hari [C]Govinda Go[F]pālā
+22 [~Cm]Mīrā [Bb]Ke Prabhu [F]Giridhara Bālā
+21 [C]Vrindā[F]vana [~Bb]Ghana [C]Madana Go[F]pālā
+
+68|69|G||mixed Chandrakauns|r:Chandrakauns
+21 [Gm]Dīna Dukhiyon Ke [D]Tāraṇa [Gm]Kāraṇa
+21 [~Bb]Tū [F]Hai Īshā Ma[Gm]sihā O Sāī Bābā
+11 Dīna Dukhiyon Ke [D]Tāraṇa [Gm]Kāraṇa
+21 Dharma Uddhāraṇa [F]Bhakta Pa[Gm]rāyaṇa
+21 [Gm]Ādi Nārāyaṇa [F]Sāī
+21 [Gm]Alakha Ni[F]rañjana [~Dm]Bhava Bhaya [Gm]Bhañjana
+11 [Gm]Parthī Nārāyaṇa [F]Sāī
+11 [Gm]Parthī [F]Nārāyaṇa [Gm]Sāī
+
+69|69|C||Tilang|r:Tilang
+21 [C]Dīnā [~Bb]Nātha [~F]Shaṅka[~C]rā
+21 [C]Karuṇā Sāgara Shaṅka[Bb]rā
+21 [C]Parthī Pu[~Bb]rīshvara [Db]Shaṅka[C]rā
+21 Bholā Nāthā [~Bb4]Kailāsa[C]vāsā
+21 Parthī Pu[F]rīshvara Hey Para[C]meshā
+22 Sāīshvara [~Bb]De[~C]vā (Sathya)
+
+70|70|Bb|o|Natabhairavi (minor scale)|t:Asavari
+21 [Bbm]Durge [Ab]Durge [Gb]Durge [Ab]Jai Jai [Bbm]Mā
+21 Durge [Ab]Durge [Gb]Durge [Ab]Sāī [Bbm]Mā
+11 Karuṇā [~Db]Sāgari [~Bbm]Mā
+11 Kālī [~Gb]Kapālini [~Bbm]Mā
+21 [Ab]Jagadodhāriṇi Mā
+11 Ambā [Db]Durge [Ab]Jai Jai [Bbm]Mā
+11 Ambā [Gb]Durge [Ab]Sāī [Bbm]Mā
+
+71|70|Ab||Bilawal|t:Bilawal
+21 [Ab]Eka Bār Kshamā Karo [Eb]Sāī Mere Bābā Shrī Sathya [Ab]Sāī
+20 [Db]Shirdī Ke Sāī Terī [Eb]Dvārakā Māyī
+20 [Eb]Parthī Ke Sāī Terī [Ab]Yād Mujhe Aayi
+22 Kshamā Mūrti Sāī [Eb]Bābā Prema [Ab]Mūrti Sathya Sāī
+11 Eka Bār Kshamā Karo [Eb]Sāī Mere Bābā Shrī Sathya [Ab]Sāī
+01 [Db]Shirdī Ke Sāī Terī [Eb]Dvārakā Māyī
+01 [Eb]Parthī Ke Sāī Terī [Ab]Yād Mujhe Aayi
+02 Kshamā Mūrti Sāī [Eb]Bābā [~Db]Prema [~Eb]Mūrti Sathya [Ab]Sāī
+
+72|71|C#|o|Nattai|
+21 [C#]Gajamukha Gajamukha Gaṇanā[B]thā
+21 [C#]Sura Muni Vandita Guṇa Shī[E]lā
+10 [C#]Gajamukha Gajamukha Gaṇanā[~B]thā
+11 [C#]Gajamukha Gajamukha Gaṇanā[C#m]thā
+10 [C#]Gajamukha Gajamukha Gaṇanā[C#m]thā
+11 Sura Muni [~C#]Vandita Guṇa Shī[G#]lā
+11 [C#m]Gajamukha Ga[~C#]jamukha Gaṇanā[G#]thā
+22 [C#]Sura Muni Vandita Guṇa Shī[E]lā
+
+73|71|D||Kedar|r:Kedar
+21 [A]Gajāna[D]nā [A]Gajāna[D]nā
+21 [D]Prathama Pūjana Gaṇa[G]rāyā
+11 [A]Gajāna[D]nā [A]Gajāna[D]nā
+21 Prathama Prārthanā [A]Shrī Gaṇa[G]rā[D]yā
+22 [D]Lambodharā Gaṇa[G]rāyā
+
+74|72|C#|o
+22 [C#m]Gajānanā [~A]Hey [~G#]Shubhāna[~C#m]nā
+22 Gaurī Ma[G#]no[A]hara [C°]Priya Nanda[C#m]nā
+11 [C#m]Gajānanā [~A]Hey [~G#]Shubhāna[~C#m]nā
+22 [G#]Pashupati Tanaya [B]Gajāna[G#]nā
+01 Hey [B]Gajāna[G#]nā
+22 [C#m]Parama Ni[A]rañjana [G#]Shubhāna[C#m]nā [~A](Hey)
+01 [G#]Pashupati Tanaya [B]Gajāna[G#]nā
+01 Hey [B]Gajāna[G#]nā
+01 [G#]Pashupati Tanaya [C°]Gajāna[G#]nā
+02 [C#m]Parama Ni[A]rañjana [G#]Shubhāna[C#m]nā [A](Hey)
+
+75|72|E|o|Bilawal|t:Bilawal
+21 [E]Gajavadanā Gaṇa[A]nāthā [E]Gajavada[B]nā [~A]Dīnānā[E]thā
+21 Siddhi Dātā [B]Shiva Tana[E]yā
+21 Buddhi Pra[A]dāyaka [B]Gajāna[E]nā
+21 [E]Pārvatī [B]Nandana [E]Bhava Bhaya [A]Bhañjana
+22 [E]Yuga Yuga [A]Vandita [B]Jaya Shrī Ga[E]ṇeshā
+
+76|73|F#||Bilawal|t:Bilawal
+21 [F#]Gajavadanā Gaṇanāthā Nā[C#]thā
+21 [F#]Gaurī Vara Tana[C#]ya Guṇāla[F#]yā
+11 [F#]Gajavadanā Gaṇa[D#m]nāthā [F#]Nā[C#]thā
+21 Vidyā Dāyaka [B]Buddhi Pra[F#]dāyakā
+22 Siddhi Vi[D#m]nāyaka [~C#]Hey Shubha [F#]Dāyakā
+
+77|73|A||Bhairavi|r:Bhairavi
+21 [Am]Gaṇanāthā [Bb]Gaṇanā[Am]thā
+21 [Bb]Mūṣhika [Am]Vāhana Jaya Gaṇanāthā
+21 [~F]Sharaṇam Sharaṇam [Bb]Gajāna[Am]nā
+11 Gaṇanāthā [Bb]Gaṇanā[Am]thā
+11 Siddhi Vi[F]nāyaka [G]Gaṇanā[Am]thā
+11 [Bb]Mukti Pra[~Gm]dāyaka Gaṇanā[Am]thā
+11 Siddhi Vi[F]nāyaka [G]Gaṇanā[Am]thā
+11 [Bb]Mukti Pra[~Gm]dāyaka Gaṇanā[Am]thā
+21 [Bb]Jagado[Am]dhārā Jaya Gaṇanāthā
+22 [~F]Sharaṇam Sharaṇam [Bb]Gajāna[Am]nā
+
+78|74|G|o|Bhairavi|r:Bhairavi
+21 [Gm]Gaṇesha Sharaṇam Parama Pāvanam Sathya Sāī Nām [D5]Gajāna[G5]nam
+21 [Dm]Nityam Smaranam [F]Parama [C]Pāva[F]nam [Bb]Sathya [Eb]Sāī Nām Gajāna[Gm]nam
+22 [F]Sadguru Charaṇam [Gm]Parama Pāvanam [~F]Sathya [~Gm]Sāī Nām [Eb]Gajāna[F]nam
+22 [Dm]Bhava Bhaya [F]Haraṇam Parama [~C]Pāva[~F]nam [Bb]Sathya [Eb]Sāī Nām Gajāna[Gm]nam
+
+79|74|Db|o|Hamsadhwani|r:Hamsadhwani
+11 [Db]Gaṇesha Sharaṇam [Ab]Sharaṇam Ga[Db]ṇeshā
+11 [Ab]Gaṇesha Sharaṇam Sharaṇam Gaṇeshā
+11 [Db]Gaṇesha Sharaṇam [~Ab]Sharaṇam Ga[~Db]ṇeshā
+11 [Ab]Gaṇesha Sharaṇam [Db]Sharaṇam Gaṇeshā
+11 Sāīsha Sharaṇam [Ab]Sharaṇam Sāī[Db]shā
+11 [Ab]Sāīsha Sharaṇam Sharaṇam Sāīshā
+11 [Db]Sāīsha Sharaṇam [~Bbm]Sharaṇam Sāī[~Db]shā
+11 [Ebm]Sāīsha Sharaṇam [Ab]Sharaṇam Sāī[Db]shā
+
+80|75|Ab|o|Pilu|r:Pilu
+21 [Abm]Gaṅga Ja[Eb]ṭādhara [Abm]Gaurī [Gb]Shaṅkara [Eb]Girijā Mana Rama[Abm]ṇā
+11 Mrityum [Eb]Jaya Mahā[Abm]deva Ma[Gb]heshvara [Eb]Maṅgala Shubha Chara[Abm]ṇā (Jaya)
+21 [Ab]Nandī Vāhanā [Db]Nāga Bhūshaṇā
+11 [Gb]Nirupama Guṇa Sada[Eb]nā (Sāī)
+22 [Abm]Naṭana Ma[E]nohara [Dbm]Nīla[Db°]kaṇṭha Hari
+11 [Abm]Nīraja [E]Dala Naya[Abm]nā (Sāī)
+
+81|75|C|o
+22 [Cm]Garuḍa [D]Vāhanā [Eb]Nārāya[D]ṇā
+21 Hey Sesha [~Gm]Shayanā [D]Nā[~Eb]rāya[~D]ṇā
+11 [Cm]Garuḍa [D]Vāhanā [Eb°]Nārāya[D]ṇā
+11 Shrī Lakshmī Ramaṇā [Gm]Nārāya[D]ṇā
+11 Shrī Lakshmī [Gm]Ramaṇā [~Eb]Nārāya[D]ṇā
+22 Hari [Gm]Om Hari [D]Om [Eb°]Nārāya[D]ṇā
+
+82|76|G|o|Bilawal|t:Bilawal
+21 [G]Gaurī Gaṇesh [~Em]Umā Gaṇesh
+21 [D]Pārvatī [G]Nandana [D]Shrī Ga[G]ṇesh
+21 [G]Sharaṇam Gaṇesh [C]Sharaṇam Ga[D]ṇesh
+22 [D]Shiva Nandana Gaṇapatī Ga[G]ṇesh
+
+83|76|G#|o|Malkauns|r:Malkauns
+11 [G#m]Gaurī Nandana [F#]Bāla Ga[G#m]jānanā
+10 Gaurī Nandana [F#]Sāī Ga[G#m]jānanā
+21 Gajavadanā Gaṇa[F#]nātha Ga[G#m]jānanā
+11 Gaurī Nandana [F#]Sāī Ga[G#m]jānanā
+21 Mahā Gaṇapatī [E]Sāī Ga[G#m]jānanā
+22 Gajāna[E]nā Sāī [F#]Gajāna[G#m]nā
+
+84|76|G#|o|Puriya Dhanashree|r:Puriya Dhanashree
+21 [G#5]Gaurī Nan[C#5]dana Gajānanā
+21 Girijā Nandana Nirañjanā (Hey)
+10 Gaurī Nandana Gajānanā
+21 Pārvatī Nandana Shubhānanā
+22 [G#]Pāhi Pra[A]bho [C#]Mām Pāhi Pra[G#]sannā
+
+85|77|C||Bhupali|r:Bhupali
+21 [C]Ghana Shyāmā [G]Sunda[C]rā
+20 [C]Bansī Dhara Hey Krishna Kan[G]haiyā
+10 [G]Tūmhī [~F]Mere [~G]Mā Bāp [C]Bhaiyā
+10 Ghana Shyāmā [G]Sunda[C]rā
+21 [F]Devakī Tanayā [~C]Hey Nanda[~F]lālā
+21 Dīna [G]Bāndhavā [~F]Dvārakā [~G]Nāthā
+21 Rādhā [C]Hridaya Ni[~Am]vāsā Ha[G]re Krishnā
+21 Madhusuda[C]nā Muralīdha[F]rā
+22 [C]Parthīshva[F]rā Sathya [G]Sāīshva[C]rā
+
+86|77|A|o|Bhupali|r:Bhupali
+21 [A]Giridhara Gopālā Hey Giridhara Gopā[E]lā Hey [A]Giridhara [D]Go[E]pā[A]lā (Hey)
+21 Mīrā Ke Prabhu [D]Giridhara [A]Nāgara
+22 Sūradāsa Ke Shyāma Ma[~D]noha[~A]ra
+22 Bhakton [D]Ke Sathya [E]Sāī Ma[A]nohara
+
+87|78|D|t|Nat Bhairav|r:Nat Bhairav
+21 [D]Giridhara Go[A]vinda Go[D]pāla Ghana [G]Shyāma [Gm]Nanda[D]lāla
+21 Mana Mohanā Madhu[Gm6]sudanā [G°]Hey Mādha[D]vā
+10 Giridhara Go[A]vinda Go[D]pāla Ghana [G]Shyāma [Gm]Nanda[D]lāla
+22 Damodharā Ja[A]nārdhanā Mura[D]lī Dha[Gm]rā Mana [G°]Moha[D]nā
+22 Namo Sāī Nārāya[Gm]ṇāya Namo Sathya [G°]Nārāya[D]ṇāya
+22 Na[Gm6]mo Sāī [G°]Nārāya[D]ṇāya
+
+88|78|E||Yaman Kalyan|r:Yaman
+21 [E]Giridhārī Lāl [~A]Shyāma Go[B]pāl
+21 [B]Naṭavara [~F#m]Lāl [~B]Madana Go[E]pāl
+21 Mathurā [A]Nāthā [B]Krishna Go[E]pāl
+21 Shrī Madhu[B]sudana [~E5b]Muralī Go[E]pāl
+21 [A]Yashodā Ke Bāl [B]Nanda Go[E]pāl
+21 [B]Īshvarāmba [~F#m]Priya Sāī Go[E]pāl
+
+89|79|D||Tilang|r:Tilang
+21 [D]Giridhārī [~C]Hey Nanda[~D]lālā
+21 Yashodā Ke [G]Bālā [C]Tribhuvana [D]Pālā
+22 Jagado[~G]dhārā [A]Gokula [D]Bālā
+22 Rādhā [G]Lolā [C]Munijana [D]Pālā
+22 [D]Parthī Vihārā [G]Sāī Go[D]pālā[~C]
+
+90|79|G|o|close to Bilawal|t:Bilawal
+21 [G]Giri[C]dhārī Mu[G]rārī [D]Govin[G]dā
+21 Ghanashyāma Murārī [D]Gopā[G]lā
+11 Giri[C]dhārī Mu[G]rārī [D]Govin[G]dā
+21 Sāī Krishna Murārī [~C]Govin[G]dā
+22 Sathya [C]Sāī Mu[G]rārī [D]Gopā[G]lā
+
+91|80|F|o
+10 [F]Gopā[Bb]lā [~Eb]Gopā[F]lā [~Eb]Devakī [Bb]Nandana [F]Gopā[Bb]lā
+20 [Bb]Gopālā Gopā[F]lā
+10 [Eb]Vāsudeva [Bb]Nandana [F]Gopā[Bb]lā
+10 [Eb]Devakī [Bb]Nandana [F]Gopā[Bb]lā
+12 [F]Gopā[Bb]lā [~Eb]Gopā[F]lā
+11 [Eb]Devakī [Bb]Nandana [F]Gopā[Bb]lā
+11 [Eb]Vāsudeva [Bb]Nandana [F]Gopā[Bb]lā
+10 [F]Gopā[Bb]lā [~Eb]Gopā[F]lā
+11 [Eb]Devakī [Bb]Nandana [F]Gopā[Bb]lā
+22 [Bb]Gopālā Gopā[F]lā
+10 [Eb]Vāsudeva [Bb]Nandana [F]Gopā[Bb]lā
+11 [Eb]Devakī [Bb]Nandana [F]Gopā[Bb]lā
+01 [Eb]Vāsudeva [Bb]Nandana [F]Gopā[Bb]lā
+01 [Eb]Devakī [Bb]Nandana [F]Gopā[Bb]lā
+01 [Eb]Vāsudeva [Bb]Nandana [F]Gopā[Bb]lā
+
+92|81|C#|o|Jaunpuri|r:Jaunpuri
+22 [C#m]Gopāla [B]Gopāla [C#m]Nācho Go[B]pālā
+10 [C#m]Nācho Go[B]pālā
+22 [A]Nācho Nā[B]cho Sāī [C#m]Nandalālā
+22 [B]Rumajhuma Rumajhuma [C#m]Nācho Gopālā
+22 [A]Nācho Nā[B]cho Sāī [C#m]Nandalālā
+
+93|81|A|o|Bilawal|t:Bilawal
+22 [A]Gopāla Gopāla [~E]Rādhe Nanda[~A]lālā
+21 [E]Govinda Gopālā Rādhe Nanda[A]lālā
+11 [D]Gopāla Go[A]pāla [~E]Rādhe Nanda[~A]lālā
+01 [E]Rādhe Nanda[A]lālā
+01 [D]Gopāla Go[A]pāla [~D]Rādhe [~E]Nanda[~A]lālā
+20 [D]Brindāvana Sanchāra [E]Rādhe Nanda[A]lālā
+22 [E]Muralī Manohara [~D]Rādhe Nanda[A]lālā
+
+94|82|C#|
+22 [C#m]Gopāl Gopāl
+22 Vrin[A]dāva[~B]nā Go[C#m]pāl
+22 Nanda [F#m]Nanda Ā[C#m]nanda Go[D]vinda Go[C#m]pāl
+11 [C#m]Gopāl Gopāl
+22 [F#m]Govardha[E]nodhara [C#m]Gopāla [F#m]Bāl
+22 Gopā [D]Gopī Ja[Bm]nodhārī [E]Hey Nanda [F#m]Lāl
+22 [C#m]Nitya [D]Nanda Ā[C#m]nanda Hey [D]Sāī Go[C#m]pāl
+
+95|82|E|o|Maand|
+20 [E]Gopālā [~A]Rādhā Lo[~E]lā
+01 Gopālā [~A]Nanda Lā[~E]lā
+21 Mura[A]lī [E]Lolā [B]Nanda [E]Lālā (Sāī)
+10 Gopālā [~A]Nanda Lā[~E]lā
+21 [E]Keshava Mādhava Janārdha[B]nā
+21 [E]Vana[A]mālā [B]Brindāvana [E]Bālā
+22 Muralī [B]Lolā Nanda [E]Lālā (Sāī)
+
+96|83|F#|o|Bilawal|t:Bilawal
+21 [F#]Gopāla Rādhe Krishna [C#]Govinda Govinda Go[F#]pāl
+21 Gopāl Go[B]pāl [~C#]Go[F#]pāl
+11 Gopāla Rādhe Krishna [C#]Govinda Govinda Go[F#]pāl
+11 [F#]Govinda Govinda Gopāla Rādhe Krishna
+11 [B]Govinda Go[~E]vinda Go[F#]pāla Sāī Krishna
+11 [B]Govinda Govinda Go[F#]pāl
+22 [B]Govinda Go[C#]vinda Go[F#]pāl (Sāī)
+
+97|83|D|
+22 [D]Govinda Bo[G]lo Go[D]pāla Bo[A]lo
+21 [A]Mukunda Mādhava Shyāma Bo[D]lo
+01 [A]Hari Shyāma Bo[D]lo
+01 [A]Mukunda Mādhava Shyāma Bo[D]lo
+22 [A]Krishna Bolo Krishna Bo[D]lo
+22 Vrin[G]dāvana Dvārakā [A]Krishna Bo[D]lo
+22 [D]Krishna Bolo [G]Krishna Bo[A]lo
+22 Sathya [A]Rājā Rāma Dhara Krishna Bo[D]lo
+
+98|84|Bb|ot|Yadukula Kamboji|
+22 [Bb]Govinda [F]Gopāla [Ab]Hey [~Eb]Nanda[Bb]lālā
+22 Rādhe Go[Ab]pālā Gopī Go[Bb]pālā (Jaya)
+22 [Eb]Mīrā Ke [Ab]Nātha Prabhu [Eb]Mura[F]lī Go[Bb]pālā
+22 [~F]Govardha[F]nodhara [Ab]Go[~Eb]pāla [Bb]Bālā
+22 Rādhe Go[Ab]pāla Gopī Go[Bb]pālā (Jaya)
+
+99|84|G|o|Natabhairavi (minor scale)|t:Asavari
+21 [Gm]Govinda Gopāla [F]Prabhu Giri[Gm]dhārī
+21 [F]Govinda Gopāla [~Eb]Hridaya Vi[~F]hārī
+11 [Gm]Govinda [~Eb]Gopāla [F]Prabhu Giri[Gm]dhārī
+21 [Gm]Nanda Ku[Bb]mārā [F]Navanīta Chorā
+11 [Gm]Parthī [Eb]Vihārā Ba[F]ḍā Chitta [Gm]Chorā
+11 [Eb]Hridaya Vi[Cm]hārā Ba[F]ḍā Chitta [Gm]Chorā
+
+100|85|D|o|Bilawal|t:Bilawal
+21 [D]Govinda Govin[A]da
+21 [D]Mukunda Mādhava [A]Govin[D]da
+21 [D]Gopāla Hari Gopā[A]la
+21 [D]Mukunda Mādhava [A]Govin[D]da
+02 [A]Jai Jai [D]Govinda [A]Jai Jai [D]Gopāla
+02 Jai Jai Govinda [A]Jai Jai [D]Gopāla
+05 [A]Jai Jai [D]Govinda [A]Jai Jai [D]Gopāla
+
+101|85|F|t|Pahadi|r:Pahadi
+21 [F]Govinda [~Dm]Govinda [C]Gāyiye [~Bb]Bhajo [F]Rādhe Go[Bb]pāla [~C]Krishna [F]Gāyiye
+22 Muralī Ma[~Dm]nohara [C]Gāyiye [~Bb]Bhajo [F]Nanda Ke [Bb]Lāla [~C]Prabhu [F]Gāyiye
+22 Giridhārī Giridhārī [G]Gāyiye [F]Māī Mīrā Ke [~Dm]Nātha Prabhu [C]Gāyi[F]ye
+12 [Bb]Giridhārī Giridhārī Gāyiye [F]Māī Mīrā Ke [~Dm]Nātha Prabhu [C]Gāyi[F]ye
+
+102|86|Eb|o|Pilu|r:Pilu
+22 [Ebm]Govinda Hare Go[~B]pāla Hare Hey [Bb]Gopī Gopa Bā[Ab]lā
+21 Go[Ebm]vinda Hare Go[Gb]pāla Ha[B]re Hey [Gb]Muralī [Db]Gāna Lo[Ebm]lā
+21 [Eb]Govinda Hare Gopāla Hare Hey [Abm]Rādhā Ramaṇa Lo[~Ab]lā
+22 [Eb]Govinda Ha[Gb]re Go[Db]pāla Hare [~B]Hey [Bb]Nanda Gopa Bā[Ebm]lā
+
+103|86|Eb||Yaman|r:Yaman
+22 [Eb]Govinda Jai Jai Gopāla Jai Jai
+21 [Eb5b]Rādhā Ramaṇa Hari Govinda [Eb]Jai Jai
+11 [Eb]Govinda Jai Jai Gopāla Jai Jai
+22 [Eb]Govinda Jai Jai [Eb5b]Gopāla [Eb]Jai Jai
+22 [F]Govinda Jai Jai Gopāla Jai Jai
+22 [Eb]Govinda Jai Jai [Bb]Gopāla [Eb]Jai Jai
+22 [Bb]Rādhā Ra[Ab]maṇa Hari [Eb]Govinda Jai Jai
+22 [Eb5b]Rādhā Ramaṇa Hari Govinda [Eb]Jai Jai
+
+104|87|B|ot
+21 [B]Govinda Krishna Jai Go[F#]pāla Krishna [B]Jai Gopāla Bāla Bāla [F#]Rādhā Krishna [B]Jai
+20 Krishna Jai Krishna [F#]Jai Krishna [B]Jai Krishna Krishna [F#]Krishna Krishna [B]Jai
+21 Gopīka Mālā Hari Pyārī Māī [F#]Mīrā Mana Vihārī Madana [B]Mohana Muralī [F#]Dhārī Krishna [B]Jai
+11 Krishna Jai Krishna [F#]Jai Krishna [B]Jai Krishna Krishna [F#]Krishna Krishna [B]Jai
+11 Krishna Jai [F#]Rāmā Krishna Jai [G#m]Rādhā Krishna Jai [F#]Bāla Krishna Krishna Krishna Krishna [B]Jai
+21 Krishna Jai Krishna [F#]Jai Krishna [B]Jai Krishna Jai Krishna Krishna [F#]Krishna Krishna [B]Jai
+
+105|87|Bb||Mishra Shivranjani|r:Mishra Shivranjani
+21 [Bbm]Govinda Krishna Viṭṭha[Gb]le Veṇu Go[Ebm]pāla Krishna Viṭṭha[F]le
+21 [Bbm]Raṅga [~Gb]Raṅga Viṭṭha[~Bbm]le Shrī [Gb]Paṇḍu[Ab]raṅga Viṭṭha[Bbm]le (Shrī)
+21 [Bbm]Govinda Krishna Viṭṭha[Gb]le Veṇu Go[Ebm]pāla Krishna Viṭṭha[F]le
+21 [Bbm]Raṅga [~Gb]Raṅga Viṭṭha[~Bbm]le Shrī [Gb]Paṇḍu[Ab]raṅga Viṭṭha[Bbm]le (Shrī)
+
+106|88|D|o|mixed Darbari Kanada|r:Darbari Kanada
+21 [Dm]Govinda [Bb]Mādhavā [C]Gopāla [Dm]Keshavā
+21 Govinda Mādhavā [Bb]Gopāla [Dm]Keshavā
+11 Govinda [Bb]Mādhavā [C]Gopāla [Dm]Keshavā
+21 [~Bb]Krishnā [~C]Krish[Dm]nā [~Bb]Sāī Krish[C]nā
+21 [Bb]Krishnā Krish[Gm]nā [C]Gopā[Dm]la
+21 Gokula [G]Bālā Sāī [Bb]Rama[Dm]nā
+21 Mana [G]Mohanā Madhu [F]Sūdanā Jaya [C]Mādhavā Jaya Kesha[Dm]vā
+
+107|88|Eb|o|Yaman|r:Yaman
+21 [Eb]Govinda Mādhava Go[~F]pāla [~Bb]Ke[Eb]shavā
+21 Jaya Nanda Mukun[F]dā [Eb]Shyāma Govin[F]dā Sāī [~Bb]Go[Eb]pālā
+10 Govinda Mādhava Go[F]pāla Kesha[Eb]vā
+21 [Bb]Giridhārī [F]Giridhā[Eb]rī Jaya [F]Sāī Go[Eb]pālā
+22 Ghana [Bb]Shyāma [Eb]Shyāma [Bb]Shyāma Jaya [Eb]Jaya [~F]Sāī [Bb]Gopā[Eb]lā
+
+108|89|G#|ot|Pilu|r:Pilu
+22 [G#]Govinda Murahari [C#m]Mādhavā (Hari)
+21 [C#]Govinda [F#]Gopāla [C#]Keshavā
+11 [G#]Govinda Murahari [C#m]Mādhavā
+21 [C#]Janārdhanā Sāī Parthī Vihārī
+21 [F#]Govardhanodhārī [C#]Mādhavā (Sāī)
+21 [C#]Mādhavā [F#]Keshavā [C#]Hari Nā[G#]rāyaṇā
+
+109|89|A|o|Bhairavi|r:Bhairavi
+21 [Am]Govinda Nārāya[~F]ṇa [Dm]Gopāla [~G]Nārāya[Am]ṇā
+21 Govinda [F]Govinda Nārāya[Am]ṇā
+21 [G]Govinda Gopāla Nārāyaṇā
+21 [Am]Govinda Govinda Nārāyaṇā
+22 Govinda [G]Gopāla [F]Nārāya[Am]ṇā (Sāī)
+
+110|90|Eb|o|Natabhairavi (minor scale)|t:Asavari
+21 [Ebm]Govinda Rādhe [~B]Govinda Rā[Db]dhe Govinda [Bbm]Govinda Gopāla [Ebm]Rādhe
+21 Veṇu Vilolā [~Gb]Hridaya Go[Db]pāla [~Ebm]Govinda [Bbm]Govinda [~Db]Gopāla [Ebm]Rādhe
+21 Govinda Rādhe [~B]Govinda Rā[Db]dhe [Gb]Govinda [Db]Govinda [~B]Go[~Db]pāla [Ebm]Rādhe
+22 Bhakta Vatsala [~Gb]Bhagava[Db]ta Priya [~Ebm]Govinda [Bbm]Govinda [~Db]Gopāla [Ebm]Rādhe
+
+111|90|F#|o|Harikamboji (Khamaj scale)|t:Khamaj
+21 [F#]Guru Bābā Guru Bā[C#]bā
+21 [C#]Charaṇa Na[F#]mostute [C#]Guru Bā[F#]bā
+21 Vidyā [~C#m]Dāyaka [F#]Guru Bābā
+11 [F#]Shānta Svarūpā Guru Bā[C#]bā
+10 Pra[F#]shānta Svarūpā Guru Bā[C#]bā
+22 [C#]Guruvara [F#]Guruvara [C#]Guru Bā[F#]bā (Jai)
+
+112|91|B||Pilu|r:Pilu
+21 [Bm]Guru De[G]vā [~F#]Guru De[F#]vā
+21 [F#]Guruvayur Mura Hari De[Bm]vā
+22 [B]Hari Nārāyaṇa [E]Sathya Nā[B]rāyaṇā
+22 [F#]Sharaṇam Sharaṇam Sāī De[Bm]vā
+
+113|91|E||Bhairavi|r:Bhairavi
+21 [Em]Guru Dev Guru [D]Dev
+11 Hey [Em]Sathya [C]Sāī Sadguru[B]dev
+11 [Em]Sharaṇam Sharaṇam Guru Sharaṇam
+11 [D]Sharaṇam [~B]Sharaṇam Brahmā Shara[~D]ṇam
+11 [Em]Sharaṇam [~C]Sharaṇam [~D]Vishṇu Shara[~Em]ṇam
+11 [D]Sharaṇam Sharaṇam Shiva Shara[Em]ṇam
+11 Guru [Em]Dev Guru [D]Dev
+11 Hey [B]Sathya [C]Sāī Sadguru[Em]dev
+11 [Em]Om Namaḥ Shivāya Shivāya Namaḥ Om
+11 [Bm]Om Namaḥ Shivāya [D]Shivāya [Bm]Namaḥ Om
+11 [Em]Om Namaḥ [~C]Shivāya [~Em]Shivāya Namaḥ Om
+12 [Bm]Om Namaḥ [D]Shivāya Shivāya [Em]Namaḥ Om
+
+114|92|D||Darbari Kanada|r:Darbari Kanada
+22 [Dm]Guru De[Gm]vā [C]Jaya De[Dm]vā [Bb]Sāī De[~Gm]vā [C]Dayāma[Dm]yā
+21 [Dm]Vibhūti Sundara Sheshānka Shekhara
+22 [Dm]Sāī [Bb]Shaṅkara [C]Dayā Ka[F]ro
+11 [Dm]Guru De[Gm]vā [C]Jaya De[Dm]vā [Bb]Sāī De[~Gm]vā [C]Dayāma[Dm]yā
+21 [C]Gokula Nandana [~Bb]Sāī Go[~C]pālā
+21 [Gm]Raghukula Bhūshaṇa [C]Sāī Rā[Dm]mā
+22 [Dm]Prema Ja[Bb]nārdana [C]Dayā Ka[F]ro
+
+115|92|E|o|Shivranjani|r:Shivranjani
+22 [Em]Gurudevā [E°]Sharaṇam [Em]Devā
+22 Pāhi Prabho [E°]Sharaṇam [Em]Devā
+22 Gurude[~C]vā [A]Sharaṇam [Em]Devā
+22 Sundara Rūpa [A]Shrī Sāī [Em]Devā
+22 Sharaṇam [~C]Sharaṇam [A]Sadguru [Em]Devā
+
+116|93|Ab|o|Yaman|r:Yaman
+21 [Eb]Gurude[Ab]vāya [Eb]Namo Na[Ab]mo
+11 [~Db]Hey Para[Eb]meshvara [~Ab]Namo Na[Ab]mo
+11 [Eb]Gurude[Ab]vāya [Eb]Namo Na[Ab]mo
+22 Omkā[Bb7]rāya [~Ab]Namo Na[Ab]mo
+11 Parthī Purīshvara [Eb]Namo Na[Ab]mo (Putta)
+11 [Eb]Jagadīshvarāya Namo Na[Ab]mo
+22 [Eb]Prashānti [Ab]Īshvara [Eb]Namo Na[Ab]mo
+
+117|94|Ab|o|close to Bilawal|t:Bilawal
+11 [Ab]Guru Nānak Jī Kī [Eb]Jai Jai [Ab]Kār
+11 Jo Bole So [Eb]Hoye Ni[Ab]hāl
+11 [Ab]Allāh Sāī [Db]Lelo Sa[Eb]lām
+11 [Ab]Maulā Sāī [Db]Lelo Sa[Eb]lām
+21 [Eb]Salām Sa[Ab]lām [Eb]Lākhon Sa[Ab]lām
+21 Yeshu Pi[~Gb]tā Prabhu [~Eb]Sāī [~Ab]Rām
+21 [Eb]Buddha Zo[~Ab]rāshṭra Ma[Eb]hāvīra [Ab]Nām
+11 [Ab]Salām Salām [Db]Lākhon Sa[Eb]lām
+11 Sāī [Db]Lelo Sa[Eb]lām
+11 [Eb]Salām Sa[Ab]lām [Eb]Lākhon Sa[Ab]lām
+11 Salām Salām [Eb]Merā Sa[Ab]lām
+
+118|94|Eb||close to Kafi|r:Kafi
+21 [Ebm]Guru Vara [Db]Nām Pāvana [Ebm]Nām
+21 Sadguru [Db]Nām Guru Nānak [Ebm]Nām
+21 [~Gb]Guru Vara [Ebm]Nām [Db]Pāvana [Ab]Nām
+21 [Ab]Sadguru Sā[Ebm]ī [Db]Bābā [Ebm]Nām
+02 [Db]Jai Guru Sadguru Nānak Nām [Gb]Jai Bolo Sāī [Db]Bābā [Ebm]Nām
+01 [Gb]Jai Bolo Sāī [Db]Bābā [Ebm]Nām
+
+119|95|C#|o|Maand|
+21 [C#]Guruvāyurpura [G#]Shrī Hari [C#]Krishna [F#]Nārā[G#]yaṇa Go[C#]pāl
+11 Mukunda Mādhava [~F#]Muralī [~C#]Dhārī [G#]Nārāyaṇa Go[C#]pāl
+21 [C#]Nārāyaṇa Gopāl [~G#]Sāī [~C#]Nārāyaṇa Gopāl
+21 [G#]Nārāyaṇa Go[~G#5b]pāl Sāī [C#]Nārā[G#]yaṇa Go[C#]pāl
+11 Govardhana Giri[G#]dhārī Mu[C#]rārī [F#]Nārā[G#]yaṇa Go[C#]pāl
+11 [C#]Mukunda Mādhava [~F#]Muralī [~C#]Dhārī [G#]Nārāyaṇa Go[C#]pāl
+
+120|95|C||close to Natabhairavi (minor scale)|t:Asavari
+22 [Cm]Hara Hara [Ab]Gaṅge [Bb]Hara Hara Gaṅ[Cm]ge
+21 Hey Naṭarājā Hey Shivarājā [Ab]Hara Hara Hara Hara [Cm]Gaṅge
+21 Hara Hara Gaṅ[Ab]ge [Bb]Hara Hara Gaṅ[Cm]ge
+21 Naṭana [Bb]Shekha[Cm]rā [~Bb]Hey Shiva [Bb]Sunda[Cm]ra
+21 [Ab]Hara Hara [~Fm]Hara [Bb]Hara [~Ab]Gaṅ[Cm]ge
+21 Hara Hara Gaṅ[Ab]ge [Bb]Hara Hara Gaṅ[Cm]ge
+21 Shaṅkara Shiva [~Ab]Shaṅkara Shiva [G]Shaṅkara Shaṅkara [Cm]Sāī
+
+121|96|C#|o
+11 [G#]Hara Hara Hara Hara [C#m]Bholā Nāth (Om)
+11 [G#]Hara Hara Hara Hara [C#m]Sāī Nāth
+11 [C#m]Shiva Shiva Shambho [A]Kailāsa [G#]Nāth
+11 [C#m]Shiva Shiva Shambho [A]Hey Vishva[G#]nāth
+11 [G#]Hara Hara Hara Hara [C#m]Bholā Nāth (Om)
+11 [G#]Hara Hara Hara Hara [C#m]Sāī Nāth
+11 [C#m]Shiva Shiva Shambho [A]Kailāsa [G#]Nāth
+11 [C#m]Shiva Shiva Shambho [A]Hey Vishva[G#]nātha
+
+122|96|D|o|Kirwani|r:Kirwani
+21 [Dm]Hara Hara Hara Hara [~Bb]Mahāde[~Dm]vā
+21 [A]Shiva Shiva Shiva Shiva [~C]Sadā Shi[~A]vā
+21 [Dm]Hara [~C]Hara [~Dm]Hara [A]Hara [Dm]Mahādevā (Om)
+11 [Gm]Om Namo Namo Namaḥ Shi[Dm]vāyā
+22 [Dm]Brahmā Vishṇu [~F]Surāchitāya [Gm]Om Namo Na[~F]mo Namaḥ Shi[A7]vāya
+22 [A]Umā Gaṇesha [~C]Sharavaṇa Sevitā [Dm]Om Namo Namo [A]Namaḥ [Dm]Shivāyā
+12 [Gm]Om Namo Namo Na[~G°]maḥ Shi[Dm]vāyā
+
+123|97|B|o|Bhupali|r:Bhupali
+22 [B]Hara Hara Hara Hara [~G#m]Namāmi [~B]Shaṅkara [F#]Bhaja Mana Sāī [B]Rām
+22 Hara Hara Shiva Shiva [~G#m]Sadā Shivā [F#]Bhaja Mana Sāī [B]Rām
+12 [B]Hara Hara Shiva Shiva Sadā Shivā [F#]Bhaja Mana Sāī [B]Rām
+
+124|97|C||close to Darbari Kanada|r:Darbari Kanada
+21 [Cm]Hara Hara [~Ab]Shaṅkara [Bb]Sāmba Sa[Cm]dāshiva [Ab]Īshā [Bb]Mahe[Cm]shā
+21 Taṇḍava [~Ab]Priya[~Bb]kara [~Cm]Chandra Kalā Dhara [Ab]Īshā [Bb]Mahe[Cm]shā
+21 [Bb]Ambā Suta Lam[Ab]boda[Cm]ra Vandita Īshā Mahe[Ab]shā[~Bb][Cm]
+21 [F]Viṅdhya Himāchala Tunga Nivā[Cm]shita Īshā [~Eb]Mahe[Bb]shā[Cm]
+
+125|98|Bb|o|Bhupali|r:Bhupali
+22 [Eb]Hara Shiva [Bb]Shaṅkara [~Eb]Sheshāṅka [Bb]Shekhara [Eb]Hara Bam [Bb]Hara Bam [Eb]Bam Bam [Bb]Bolo
+22 [F]Bhava Bhayaṅkara Girijā Shaṅkara [Bb]Dimi Dimi [~Eb]Dimitaka [F]Narṭana [Bb]Khelo
+21 [Bb]Hara Shiva Shaṅkara Sheshāṅka Shekhara [F]Hara Bam [~Eb]Hara Bam Bam [~F]Bam [Bb]Bolo
+01 [F]Hara Bam [~Eb]Hara Bam Bam [~F]Bam [Bb]Bolo
+22 [F]Bhava Bhayaṅkara Girijā Shaṅkara [Bb]Dimi Dimi [~Eb]Dimitaka [F]Narṭana [Bb]Khelo
+
+126|98|F|o|Bilawal|t:Bilawal
+21 [F]Hare Krishnā Hare Krishnā Krishnā Krishnā [C]Hare Hare Hare [Bb]Rāmā Hare [F]Rāmā [C]Rāmā Rāmā [F]Hare Hare
+22 Hare Krishnā Hare Krishnā [~Bb]Krishnā Krishnā [~Gm]Hare Ha[C]re Hare [Bb]Rāmā Hare [F]Rāmā [C]Rāmā Rāmā [F]Hare Hare
+
+127|99|D|o|Bilawal|t:Bilawal
+21 [Dm]Hare Krishnā Hare Rāmā Hare Hare [A]Hare Ha[Dm]re
+21 [D]Hare Ha[G]re [A]Hare Ha[D]re
+21 [A]Krishnā Rāmā [~D]Rāmā [~A]Krishnā Hare Ha[D]re (Jai)
+21 Govinda Krishnā [A]Gopāla [D]Krishnā
+21 Govinda Krishnā [A]Gopāla [D]Krishnā
+01 [A]Gopāla [D]Krishnā
+01 Govinda Krishnā [A]Gopāla [D]Krishnā
+22 [A]Rādhe Krishnā [~D]Rādhe [~E]Krishnā [~A]Hare Ha[D]re (Jai)
+
+128|99|G#|o|close to Bhairav|r:Bhairav
+21 [G#]Hare Murāre [C#m]Sāī Rām [G#]Hare Mu[~A]rāre [~G#]Rām
+21 [C#m]Parama Su[G#]maṅgala Sāī [A]Rām [G#]Parama Su[~A]maṅgala [~G#]Rām (Hey)
+21 [G#]Īshvara Allāh Tere [C#m]Nām Saba Tuma [~A]Ho Bhaga[G#]vān
+22 [C#m]Parama Su[G#]maṅgala Sāī [A]Rām [G#]Parama [~A]Sumaṅgala [~G#]Rām (Hey)
+
+129|100|Eb||Sumanesa Ranjani / Madhukauns|
+22 [Ebm]Hari Bolo Ha[Gb°]re Rāma [Ebm]Nām
+21 Hari Bolo Ha[Gb°]re Krishnā [Ebm]Nām
+21 [Bbm]Hari Bolo Sathya Sāī Rām
+22 [Ebm]Hari Bolo Ha[Gb°]re Rāma [Ebm]Nām
+
+130|100|G||Bhairavi|r:Bhairavi
+22 [Gm]Hari Hara [Cm]Bol [F]Hari Hara [Bb]Bol
+21 Mukunda [F]Mādhava [~Eb]Govinda [Bb]Bol
+22 [Gm]Keshava [Cm]Bol [F]Mādhava [Bb]Bol
+22 Mukunda [F]Mādhava [~Eb]Govinda [Bb]Bol
+
+131|100|B|o
+22 [Bm]Hari Hari [~G]Bolo [A]Rādhe Krishnā [Bm]Bolo
+21 Rādhe Krishnā [G]Rādhe Krishnā [F#m]Prema Sāī [Bm]Bolo
+02 [F#m]Prema Sāī [Bm]Bolo
+11 Hari Hari [~G]Bolo [A]Rādhe Krishnā [Bm]Bolo
+21 Sītā Rāma [F#m]Bolo Shirdī Sāī [Bm]Bolo
+21 Megha Shyāma [A]Bolo [F#m]Sathya Sāī [Bm]Bolo
+02 [F#m]Sathya Sāī [Bm]Bolo
+01 Megha Shyāma [A]Bolo [F#m]Sathya Sāī [Bm]Bolo
+22 Sāī Krishnā [G]Sāī Krishnā [F#m]Sāī Krishnā [Bm]Bolo
+
+132|101|C|o|Ahir Bhairav|r:Ahir Bhairav
+22 [Fm]Hari Hari [C]Govinda [Fm]Hari Hari [C]Bol
+22 [Fm]Parthī Pu[C]rishā [G]Paṇḍu[C]raṅga
+22 Panḍāri [G]Nāthā Hari Ha[C]ri
+22 Parama Dayāla [~Fm]Panḍārī [~C]Sāī
+22 [C]Paramānanda [F°]Hari Ha[C]ri
+02 [Fm]Hari Hari [C]Govinda [Fm]Hari Hari [C]Bol
+
+133|101|D||Basant Mukhari|r:Basant Mukhari
+21 [Gm]Hari [Dm]Hari [Gm]Hari Hari Sma[G°]raṇa Karo[Dm]
+21 [Dm]Hari Chara[Bb]ṇa Kamala [A]Dhyāna Karo
+11 [Gm]Hari Hari Hari Hari [G°]Smaraṇa Ka[Dm]ro
+21 Murāli [Dm]Mādhava [Gm]Sevā Ka[A]ro
+22 [Dm]Murahara [A]Giri[Gm]dhārī Bhajana Ka[Dm]ro (Sāī)
+
+134|102|C#|o|Chandrakauns|r:Chandrakauns
+21 [C#m]Hari Hari [C#°]Nārāya[C#m]ṇā
+21 Hari [C#°]Govinda Nārāya[C#m]ṇā
+21 Hari [C#°]Gopāla Nārāya[C#m]ṇā
+21 Shrī [E]Hari [F#]Nārāya[C#m]ṇā
+11 Hari Hari [D#]Nārāya[C#m]ṇā
+21 Hrishī[E]keshā [F#]Nārāya[C#m]ṇā
+22 Par[E]thishā [D#]Nārāya[C#m]ṇā
+
+135|102|Db||close to Bilawal|t:Bilawal
+11 [Db]Hari Hari Om Shiva [~Gb]Shaṅ[~Ab]kara [~Db]Om
+11 [~Gb]Nārāyaṇa Hari [Ab]Om
+11 [Gb]Nārā[Ab]yaṇa Hari [Db]Om
+11 [Db]Keshava Hey Shiva [~Gb]Mā[~Ab]dhava [~Db]Hey
+11 [Gb]Nārāyaṇa Hari [Ab]Om
+11 [Gb]Nārā[Ab]yaṇa Hari [Db]Om
+11 [Db]Paramāt[Gb]mā [~Db]Antar[~Gb]yāmī
+11 [Gb]Nārāyaṇa Hari [Db]Om
+11 [Gb]Nārāyaṇa Hari [Ab]Om
+22 [Gb]Nārā[Ab]yaṇa Hari [Db]Om (Sāī)
+
+136|103|Db||Bilawal|t:Bilawal
+22 [Db]Hari Nāma Sumira Hari [Ab]Nāma Su[Gb]mira Hari [Db]Nāma Su[Ab]mira Bhajo[Db]re
+22 Tribhuvana Nāyaka [Ab]Saba Sukha [Gb]Dāya[Db]ka
+22 [Ab]Vinatī Sahāyaka [Db]Nāma Japo Re
+
+137|103|D|o|Mishra Shivranjani|r:Mishra Shivranjani
+21 [D]Hari Nārāyaṇā Hari Nārāyaṇā Hari Nārāya[B°]ṇā Bhajo [D]Re
+20 Hari [Bb]Nārāyaṇā Sāī [Gm]Nārāyaṇā Hari [Gm6]Nārāya[A]ṇā Bhajo [D]Re
+11 Shyāma Sundarā [~Gm]Madana Go[D]pālā
+11 Sacchidānandā [~Gm]Sāī Go[D]pālā
+10 Shyāma Sundarā [~Gm]Mādana Go[D]pālā
+10 Sacchidānandā [~Gm]Sāī Go[D]pālā
+11 Gopālanā Sāī Gopālanā Sāī Go[~Dm]pālanā Bha[~D]jo Re
+12 Hari [Bb]Nārāyaṇā Sāī [Dm]Nārāyaṇā Hari [F]Nārāya[A]ṇā Bhajo [Dm]Re
+
+138|104|G#|o|Kanada and Darbari Kanada|r:Darbari Kanada
+22 Hari [D#m]Om Hari [G#m]Om Hari [D#m]Om [F#]Nārāya[G#m]ṇā
+21 Hari [~C#]Om Hari [G#m]Om [D#m]Hari [~G#m]Om [F#]Nārāya[C#]ṇā[G#m]
+11 Hari [D#m]Om Hari [G#m]Om Hari [D#m]Om [F#]Nārāya[G#m]ṇā
+21 [F#]Shānta [C#]Kā[G#m]rā [C#]Bhujaṅga [D#m]Shaya[B]nā [D#m]Padma[B]nābhā [C#]Nārāya[G#m]ṇā
+22 [D#m]Lakshmī Ramanā Kamala Nayanā Sāī [G#m]Nāthā Nārāya[C#]ṇā
+22 Hari [~A#m]Om Hari [B]Om [D#m]Hari [~G#m]Om [F#]Nārāya[C#]ṇā[G#m]
+
+139|104|G#||Malkauns|r:Malkauns
+21 [G#m]Hari Om [F#]Namaḥ Shi[G#m]vāya
+21 [B]Hari [~E]Om [F#]Namaḥ Shi[G#m]vāya
+21 Hari [E]Om Hari [B]Om Hari [F#]Om Namaḥ Shi[G#m]vāya
+22 Hari [F#]Om Hari [G#m]Om Hari [E]Om [F#]Namaḥ Shi[G#m]vāya
+
+140|105|C#||Natabhairavi (minor scale)|t:Asavari
+32 [C#m]Hari Om Na[~B]maḥ Shi[~A]vā[~C#m]yā
+22 [F#m]Shiva Shiva Hara Hara [~B]Parthī Purishā [C#m]Sāī Shaṅkara Hari Om
+22 Sāī Shaṅ[~G#]kara Hari [C#m]Om
+22 [C#m]Sāī [~A]Shaṅkara [~G#]Hari [~C#m]Om
+21 Shiva Shiva Hara Hara [~E]Parthī Purisha [~A]Sāī Shaṅkara Hari [~C#m]Om
+12 [E]Sāī Shaṅkara Hari [C#m]Om
+22 [C#m]Sāī [~A]Shaṅkara [~G#]Hari [~C#m]Om
+
+141|105|Bb||Natabhairavi (minor scale)|t:Asavari
+21 [Bbm]Hari Om Na[Ab]maḥ Shi[Bbm]vāya
+22 Shiva Shiva Shaṅkara Hara Parameshvara [Gb]Sāīshvarāya Namaḥ [Bbm]Om
+22 [Ebm]Shiva Shiva Shaṅkara Hara Parameshvara [Bbm]Sāīshvarāya Namaḥ Om
+
+142|106|F#|o|Bilawal|t:Bilawal
+22 [F#]Hari Om Namo Shiva [C#]Shakti Na[F#]mo
+22 Jaya Sadguru Shrī Sathya [B]Sāī Na[F#]mo
+11 Hari Om Namo Shiva [C#]Shakti Na[F#]mo
+21 Hari Om Namo Sītā [C#]Rāma Na[F#]mo
+01 Sītā [C#]Rāma Na[F#]mo
+01 Hari Om Namo Sītā [C#]Rāma Na[F#]mo
+22 Jaya [C#]Sadguru Shrī Sathya Sāī Na[F#]mo
+21 Hari [~D#m]Om Namo Rādhe Shyāma [F#]Namo
+01 Rādhe [~D#m]Shyāma Na[F#]mo
+01 Hari [~D#m]Om Namo Rādhe Shyāma Na[F#]mo
+22 Jaya Sadguru [C#]Shrī Sathya [B]Sai Na[F#]mo
+
+143|107|D|o|Basant Mukhari|r:Basant Mukhari
+21 [D]Hari Om Tat Sat [Eb]Namaḥ Shi[D]vāyā
+20 Sāī [Gm]Om Tat Sat [~Eb]Namaḥ Shi[D]vāyā
+21 Shiva Shiva Shivāya [Gm]Namaḥ Shi[D]vāyā
+01 Sāī [Gm]Om Tat Sat Namaḥ Shi[D]vāyā
+10 Hari [Gm]Om Tat Sat Namaḥ Shi[D]vāyā
+21 Hari Om Tat Sat [Eb]Namaḥ Shi[D]vāyā
+01 [Eb]Namaḥ Shi[D]vāyā
+01 Hari Om Tat Sat [D#°]Namaḥ Shi[D]vāyā
+21 [F]Sāī Om Tat Sat [~Bb]Namaḥ Shi[D]vāyā
+21 Shiva Shiva Shivāya [Gm]Namaḥ Shi[D]vāyā
+22 Hari [Gm]Om Tat Sat [~Eb]Namaḥ Shi[D]vāyā
+
+144|108|C#||Bhairavi|r:Bhairavi
+22 [C#m]Hey Dīna Dayālu Sāī [A]Rāma [C#m]Rām
+21 Parama Kri[A]pālu Sāī [D]Rāma [C#m]Rām (Hey)
+11 Sāī [F#m]Rāma [~B]Rāma Rāma [C#m]Rām
+11 Sāī [E]Rāma [D]Rāma Rāma [C#m]Rām
+22 Hey Patita Pāvana Sāī [F#m]Rāma [C#m]Rām
+21 [C#m]Bhakta Vat[A]sala Sāī [D]Rāma [C#m]Rām (Hey)
+11 Sāī [F#m]Rāma [~B]Rāma Rāma [C#m]Rām
+12 Sāī [A]Rāma [D]Rāma Rāma [C#m]Rām
+
+145|108|D||Kirwani|r:Kirwani
+21 [A]Hey Gaṇa[Gm]nātha [A]Gajāna[Dm]nā
+21 [A]Hey Rambā Ga[F]jāna[A]nā
+11 [A]Hey Gaṇa[Gm]nātha [A]Gajāna[Dm]nā
+21 [Gm]Gaurī Nandana [A]Gajānanā Gajāna[Dm]nā Hey Gajāna[A]nā
+22 [Dm]Hey Siddhi Vi[Bb]nāyaka [A]Gajāna[Dm]nā
+
+146|109|Ab|e
+21 [Abm]Hey Giridhara Gopā[Db]lā Hey [Gb]Giridhara Gopā[Abm]lā Hey [E]Giridhara [Eb]Gopā[Abm]lā
+21 Mādhava Murahara [~E]Madhura Manohara [~Gb]Giridhara [Eb]Gopā[Abm]lā
+11 [Ab]Nanda Kumārā Sundara [Db]Kā[Ab]rā Vṛn[~Abm]dāvana San[Db]chārā [Abm]Muralī Lolā [D°]Muni Jana [Eb]Pālā [C#°]Giridhara Gopā[Abm]lā
+21 Hey Giridhara Gopā[Db]lā Hey [Gb]Giridhara Gopā[Abm]lā Hey [E]Giridhara [Eb]Gopā[Abm]lā [Abm]Oh Giridhara Gopā[Dbm]lā Mā [Gb]Giridhara Gopā[Abm]lā Priya Giridhara [Eb]Gopā[Abm]lā
+11 [Ab]Kaustubha Hārā Mauktikā [Db]Dhā[Ab]rā Rādhā [~Abm]Hridayā Vi[Db]hārā [Dbm]Bhaktodhā[Abm]rā [D°]Bāla Go[Eb]pālā Giridhara Gopā[Abm]lā
+21 Hey Giridhara Gopā[Db]lā Hey [Gb]Giridhara Gopā[Abm]lā Hey [E]Giridhara [Eb]Gopā[Abm]lā
+11 [C#°]Gopari[Abm]pālā Gopī Lolā [C#°]Gopari[Abm]pālā Gopī Lolā [D°]Govardhana Giri[Eb]dhārā [Ab]Nanda Kumārā Navanīta [Db]Cho[Ab]rā Vṛn[~Abm]davana Vi[Db]hā[Abm]rā Yashodā Bālā [D°]Yadu Kula [Eb]Lolā Giridhara Gopā[Abm]lā
+21 Hey Giridhara Gopā[Db]lā Hey [Gb]Giridhara Gopā[Abm]lā Hey [E]Giridhara [Eb]Gopā[Abm]lā
+11 Mādhava Murahara Madhura Manohara Giridhara [Eb]Gopā[Abm]lā
+21 Hey [Ab]Giridhara [C#°]Gopā[Abm]lā
+
+147|110|E|o|close to Desh|r:Desh
+21 [E]Hey Mādha[A]vā Hey [E]Madhusūda[A]nā
+21 [E]Damodha[D]rā Hey [A]Muralī Dha[E]rā
+11 [E]Hey Mādha[D]vā Hey [E]Madhusūda[A]nā
+21 [E]Mana Moha[A]nā Hey [D]Yadu Nanda[E]nā
+22 [E]Dīnava[~A]nā Bhava [~D]Bhaya [~E]Bhañja[~A]nā
+
+148|110|F#|o|close to Bilawal|t:Bilawal
+21 [F#]Hey Nanda Nanda Go[C#]pālā Ānanda Nanda Go[F#]pālā
+21 Hey Nanda Nanda Gopālā Ā[B]nanda Nanda Go[F#]pālā
+21 Hey [B]Nanda Nanda Ā[F#]nanda Nanda Yadu [C#]Nanda Nanda Go[F#]pālā
+
+149|110|F||close to Darbari Kanada|r:Darbari Kanada
+21 [Fm]Hey Nirākārī Allāh Hey [Bbm]Avatārī [~Db]Prabhu [Eb]Rām[Fm]
+20 [Fm]Janam Ja[~Db]nam Mere [~Fm]Sāth Raho Tum [Bbm]Sathya [Eb]Sāī Bhaga[C]vān
+10 Hey [Fm]Nirākārī Allāh Hey [Db]Avatā[~Ab]rī Prabhu [Eb]Rām[Fm]
+22 [Eb]Nānak Yeshu [~Db]Buddha Ma[Fm]hāvīra
+11 [Db]Sab Hai Sāī Bhaga[C]vān[Fm]
+22 [Fm]Janam Ja[~Db]nam Mere [~Fm]Sāth Raho Tum [Bbm]Sathya [Eb]Sāī Bhaga[Fm]vān
+
+150|111|G|o|Basant Mukhari|r:Basant Mukhari
+21 [G]Hey Parthī Purīshā [~Eb]Prashānti [G]Vāsā [F]Sadguru Sāī [G]Rām
+11 [G]Sadguru Sāī [~F]Rā[G]m (Hey)
+11 [G]Sadguru [F]Sāī [G]Rām (Hey)
+10 Hare [Ab]Rām Hare Rām Hare [G]Rām Hare Rām
+10 Hare [C]Rā[Ab]m Hare [G]Rām
+21 Hey Anātha Nāthā [~Eb]Dīna [~G]Bandho [F]Sadguru Sāī [G]Rām
+11 [G]Sadguru Sāī [~F]Rā[G]m (Hey)
+11 [Cm]Sadguru [~C°]Sāī [G]Rām (Hey)
+11 Hare [Ab]Rām Hare Rām Hare [G]Rām Hare Rām
+12 Hare [C]Rā[Ab]m Hare [G]Rām
+
+151|111|F#|o
+20 [F#m]Hey Rām Bhaga[C#]vān Hey [F#]Karuṇā Sindhu [D]Rām [~F#m]Hey [~D]Dīna [E]Bandhu Sāī [F#m]Rām
+01 [F#m]Hey Rām Bhaga[E]vān
+01 Hey [F#]Karuṇā Sindhu [D]Rām
+01 [~F#m]Hey [D]Dīna [E]Bandhu Sāī [F#m]Rām
+22 [F#]Bhakta Premī Ko [B]Karuṇā Ka[F#]ro
+22 [B]Kripā Ka[~E]ro Raghu [F#]Rām (Mujhe)
+21 Hey [D]Jānakī Jīvana [E]Rām
+11 Hey [F#]Parthī Purīshvara [D]Rām
+21 [~F#m]Hey [Bm]Dīna [C#]Bandhu Sāī [F#m]Rām
+
+152|112|Db|o|Bilawal|t:Bilawal
+21 [Db]Hey Sāī Jagan Nāthā Hey [Ab]Sāī Jagan Nā[Gb]thā Hey [Db]Sāī Ja[Ab]gan Nā[Db]thā
+21 Dīna Bandhu Sāī Nā[Gb]thā [Ab]Karuṇā Sindhu Jagan Nā[Db]thā
+21 Hey Sāī Jagan Nā[Ab]thā Hey [~Ebm]Sāī Ja[~Ab]gan Nā[Db]thā
+22 Hey Shirḍī Jagan Nāthā Puṭṭa[Ab]parthī Jagan Nā[Gb]thā Hey [Db]Sāī Ja[Ab]gan Nā[Db]thā
+
+153|112|D|o|close to Harikamboji (Khamaj scale)|t:Khamaj
+21 [D]Hey Shiva Shaṅkara [G]Namāmī [D]Shaṅkara Shiva [A]Shaṅkara Sham[D]bho
+21 Hey Girijāpati [G]Bhavānī [D]Shaṅkara
+11 [D]Shiva Shaṅkara Shambho
+11 [D]Sāī Shiva Shaṅkara Sham[A]bho
+21 Sāī Shiva [G]Shaṅkara [A]Sham[D]bho
+
+154|112|G|
+21 [D]Īshvarāmbā Priya Tanayā [Cm]Sāī Nārāya[D]ṇā
+21 [G]Sāī Nārāya[Eb]ṇā Sathya Nārāya[D]ṇā
+21 [G]Kaliyuga Men Ava[~Cm]tāra Li[~G]ye
+43 [G]Kaṇa Kaṇa [Eb]Men Terā [G]Nām
+
+155|113|Gb|o|Ahir Bhairav|r:Ahir Bhairav
+21 [Gb]Jagadāshraya [D]Shrī [Db]Raghu [Gb]Rāmā
+11 [Gb]Ja[~D]gadod[~Gb]dhārā [Db]Sītā Rāmā
+10 [Gb]Ja[~D]gadod[~Gb]dhārā [Db]Sāī Rāmā
+11 Jaga[Gb]dāshraya [~D]Shrī [Db]Raghu [Gb]Rāmā
+21 [Gb]Parama Pāvana Tāraka [D]Nā[Gb]mā
+11 Shrī Rā[D]mā Shata [Gb]Koṭī Praṇāmā
+21 Sāī Rā[D]mā Koṭī Pra[Gb]ṇāmā
+21 [Gb]Sharaṇam Sharaṇam [Db]Ātmārā[Gb]mā
+
+156|113|C||close to Kirwani|r:Kirwani
+21 [G]Jaga[Cm]dīsha Hare Hey [G]Shiva Shambho
+21 Sambha Shi[Fm]va Hara [G]Sāī Shi[Cm]va
+22 [Cm]Hey Tripurārī [G]Bhava Bhaya Hari
+22 [D]Parthī Purīshvara Shiva [Cm]Sham[G]bho (Hey)
+22 Sambha Shi[Fm]va Hara [G]Sāī Shi[Cm]va
+
+157|114|C#|o|Chandrakauns|r:Chandrakauns
+21 [C#m]Jagadīsha Hare [~B]Jaya [~C#m]Ho
+11 Jagadod[C#°]dhārā [~B]Jaya Jaya [C#m]Ho
+11 [C#m]Jagadīsha Hare [~B]Jaya [~C#m]Ho
+11 Allāh [~A]Yeshu [B]Nānak [C#m]Sāī
+11 Antar[~A]yāmī [B]Buddha Ma[C#m]hāvīra
+11 [C#°]Zorāshṭra Sarva Dharma [C#m]Priya Devā
+11 [C#m]Shānti Nivāsā [~C#°]Sathya Sāī [~C#m]Devā
+11 [C#m]Prashānti Nivāsā [~C#°]Sathya Sāī [~C#m]Devā
+11 Jaya [B]Ho [~A]Jaya [C#m]Ho
+11 Jaya [C#°]Ho Jaya [C#m]Ho
+10 Jaya [B]Ho Jaya [C#m]Ho
+10 Jaya [C]Ho [~C#°]Jaya [C#m]Ho
+
+158|114|G|ot|Charukeshi|r:Charukeshi
+21 [G]Jagadīshva[C]ri [G]Dayā Karo [F]Mā
+21 Shiva Shaṅka[G]rī [Dm]Kripā Karo [G]Mā
+21 Sāīshvarī [Eb]Rakshā Karo [G]Mā
+21 [G]Parthīshva[C]rī [G]Dayā Karo [F]Mā (Puṭṭa)
+22 [Dm]Shiva Shaṅka[G]rī [F]Kripā Karo [G]Mā
+
+159|115|D|o|Shankara|
+21 [D]Jagadod[A]dhārinī [G]Mātā [~A]Dur[D]gā Jagadod[A]dhārinī [D]Mā
+21 Jāgo Jāgo Mā Jāgo Jāgo [A]Mā Jāgo Jāgo Mā Jana[D]nī
+21 Jaya Durgā Devī Raṇa [A]Chanḍī Devī Hey [~G]Shiva Rama[~A]ṇā Jāgo [D]Mā
+21 [D]Hey [~A]Shiva Ramaṇā Jāgo [~D]Mā
+22 Jāgo Jagadod[A]dhārinī [D]Mā
+
+160|115|C#||Shivranjani|r:Shivranjani
+21 [C#m6]Jagame Sarvam Vishṇu Mayam
+11 [C#m6]Sadguru Shrī Sathya [~G°]Sāī Ma[G#]yam
+21 [C#m6]Sadguru [Eb]Shrī Sathya [G#]Sāī Ma[C#m6]yam
+11 [C#m6]Omkāra [~F#]Rādhā Ma[~C#m6]yam
+11 [C#m6]Om Shiva [G°]Shakti Ma[G#7]yam
+10 [C#m6]Omkāra [~F#]Rādhā Ma[~C#m6]yama
+10 [C#m6]Om Shiva [~G°]Shakti Ma[G#7]yam
+21 [C#m6]Prema Ma[~A]yam Sāī [G°]Nāma Ma[G#7]yam
+22 [C#m6]Praṇavā Kārā Brahma Ma[~G#]yam
+
+161|116|D||Maand|
+21 [D]Jananī [G]Sāī [~A]Devī Da[D]yā Māyi
+21 Jananī [A]Mā Kri[~G]pālinī [D]Mā
+11 Tuma [G]Ho Prema Sva[A]rūpinī [Bm]Mā
+11 [Bm]Tuma [G]Ho Prema Sva[A]rūpinī [G]Mā
+11 [~D]Dayā Ka[G]ro Sathya [A]Sāī [Bm]Mā
+10 [Bm]Dayā Ka[G]ro Sathya [A]Sāī [G]Mā
+22 Jana[G]nī Prema [A]Sāī [D]Mā
+
+162|116|A|
+21 [Am6]Jaganmāte Jaga Jananī
+21 [E]Jaya Jaga[D]dambe Devī Bha[E]vānī
+11 [Am6]Jaganmāte Jaga Jananī
+11 [~Dm6]Devī Sa[Am6]rasvatī [A]Durgā [Fm6]Lakshmī
+10 [Am]Devī Sa[Am6]rasvatī [A]Durgā [Am6]Lakshmī
+22 [Am6]Mahishā[~D]sura Sam[~Fm6]hāriṇī [~Am6]Mātā
+
+163|117|C#||Shivranjani|r:Shivranjani
+21 [C#m]Jagat Pālanā [G#]Jagan Moha[C#m]nā
+20 [C#]Sundara Sāī [C#m6]Gopāla[~E°]nā
+10 [C#m6]Munijana Sevita [~E°]Madhusūda[G#]nā
+10 [C#m6]Munijana [F#]Se[~E]vita [G#]Madhusūda[C#m]nā
+10 Jagat Pāla[~A]nā [~G#]Jagan Moha[C#m]nā
+21 [F#]Keshavā Govinda Janārdhanā
+21 [C#m]Shrī Dharā Mādhavā [~F#]Damodha[~C#m]rā
+21 [C#m]Achyuta[A]nandā [G#]Nārāya[~C#m]ṇā
+11 [G#7]Shrī Sāī Krishnā Nārāya[C#m]ṇā
+11 [C#m]Shrī Sāī [F#]Krish[C#m]nā Nārāya[E]ṇā
+11 [C#m6]Munijana Sevita [~E°]Madhusūda[G#]nā
+10 [C#m6]Munijana [~E°]Sevita [G#7]Madhusūda[C#m]nā
+
+164|118|F|o|Yaman Kalyan|r:Yaman
+21 [F]Jagat Uddhāraṇa [C]Parthī Vi[F]hāraṇa
+21 Prabhu [F]Tuma Ho Maṅgala [C]Dhām
+21 [C]Jai Sāī [F]Rām [C]Jai Sāī [F]Rām
+21 Pāpa Vi[~Bb]mochana [C]Bhava Bhaya [F]Bhañjana
+21 [G]Sundara Nayanabhi[F]rām
+11 Prabhu [F]Tuma Ho Maṅgala [C]Dhām
+22 [C]Jai Sāī [F]Rām [C]Jai Sāī [F]Rām
+
+165|118|C#||close to Bilawal|t:Bilawal
+21 [C#]Jaya Devī Bha[G#]vānī [C#]Mā
+21 Jaya [G#]Sāī Bhavānī [C#]Mā
+11 Jaya Devī Bha[G#]vānī [C#]Mā
+21 Jaga[G#]dīshva[C#]rī Sāī [G#m]Mā Para[F#]meshvarī Sāī [C#]Mā
+21 Jaya Sāī Bhavānī [G#]Mā Jaya [~F#]Parthī Ni[~G#]vāsinī [C#]Mā
+21 Jaya [G#m]Sāī Bhavānī [F#]Mā Jaya Parthī Nivāsinī [C#]Mā
+
+166|119|G|o|Bilawal|t:Bilawal
+21 [G]Jai Durgā Lak[Em]shmī Sarasvatī [D]Sāī Jaganmā[G]thā
+21 [C]Sāī Jaganmā[G]thā Mām [D]Pāhi Jaganmāthā
+22 [D]Sāī Jaganmāthā Mām Pāhi Jaganmā[G]thā
+
+167|119|F#||mixed Bhimpalasi|r:Bhimpalasi
+21 [C#]Jaya Go[F#m]pālā [~D]Jaya Go[~F#m]pālā
+21 Jaya Sāī [~D]Govinda [E]Gopā[F#m]lā (Bolo)
+11 [C#]Jaya Go[F#m]pālā [~D]Jaya Go[~F#m]pālā
+21 [E]Chinmāyanandā Hey [B7]Sāī Go[C#m]pālā
+21 [F#m]Nityānan[D]dā Rūpa [E]Sāī Go[F#m]pālā
+22 Jaya Sāī [~D]Govinda [E]Gopā[F#m]lā (Bolo)
+
+168|120|Ab|o|Natabhairavi (minor scale)|t:Asavari
+21 [Abm]Jaya Guru Jaya Guru Sāī Rāma
+21 [Gb]Jagadguru Sathya Sāī [Abm]Rām
+11 [Abm]Jaya Guru [~E]Jaya Guru [~Gb]Sāī [~Abm]Rāma
+11 [Abm]Brahma Vishṇu Shiva [~E]Sāī [~Abm]Rām
+11 [Gb]Parabrahma Rūpa [~Ebm]Sāī [Abm]Rām
+11 [Abm]Brahma [E]Vishṇu Shiva [~Gb]Sāī [~Abm]Rām
+11 [Ebm]Parab[Gb]rahma Rūpa [C#m]Sāī [Abm]Rām
+22 Mātā Pi[Gb]tā Guru [Ebm]Sāī [Abm]Rām
+21 [Gb]Jagadguru Sathya Sāī [Abm]Rām
+
+169|120|B|o|Bilawal|t:Bilawal
+21 [B]Jaya Guru Omkā[F#]rā Jaya Jaya Sadguru Omkā[B]rā Om
+21 [B]Brahmā Vishṇu Sadā Shi[~A]vā
+22 [F#]Hara Hara [B]Hara Hara [F#]Mahāde[B]vā (Om)
+
+170|121|Bb|ot|Pahadi|r:Pahadi
+21 [Bb]Jai Hari Bolo Jai [F]Sītā Rām [~Eb]Gopī Go[~F]pāla Bhajo [Eb]Rādhe [Bb]Shyām
+21 Hare [Eb]Rām Rām Rām Ghana[Bb]shyām Shyām Shyām
+21 [Bb]Shrī Raghunandana Shrī Rāmā [~Gm]Dasharathe Jaya [F]Raghu Rāmā
+21 [Bb]Nanda Kishora [F]Navanīta Chora [Eb]Vrindā[F]vanā Go[Bb]vinda Lālā
+22 Hare [Eb]Rām Rām Rām Ghana[Bb]shyām Shyām Shyām
+
+171|121|Bb||close to Bilawal|t:Bilawal
+22 [F]Jai Hari [Bb]Krishna [F]Jai Hari [Bb]Krishna [~Gm]Govar[F]dhana Giri[Bb]dhārī
+22 [Eb]Rādhā Mohana [Bb]Rādhā Jīvana
+22 [F]Mañjula [~Eb]Kuñja Vi[F]hā[Bb]rī (Jaya)
+
+172|121|A|o|Bhupali|r:Bhupali
+21 [A]Jaya Jagadīsha Hare Jaya Govinda Ha[E]re
+21 [A]Nityananda [D]Brahmā[A]nanda [~E]Jaya Go[E]pāla Ha[A]re
+22 Aruṇāchala Shiva Om [E]Trishūla Dhārī Shiva [A]Om
+21 Hari Nārāyaṇa [E]Om [~D]Sāī Nā[~E]rāyaṇa [A]Om
+22 Jaya Devī Bhāratī [D]Vidyā [A]Dāyinī Anna[E]pūrṇā Mātā [A]Om
+
+173|122|Eb|ot|Bilawal|t:Bilawal
+21 [Eb]Jai Jai Bhavānī Mā [Bb]Ambe Bha[Eb]vānī Mā
+21 [Ab]Ambe Bhavānī Mā Sāī Bha[Eb]vānī Mā
+11 Jai Jai Bhavānī Mā [Bb]Ambe Bha[Eb]vānī Mā
+21 [Eb]Shirḍī Ni[~Ab]vāsī Mā [Bb]Parthī Ni[~Ab]vāsī Mā
+22 [Ab]Ātma Nivāsī Mā [Bb]Ambe Bha[Eb]vānī Mā
+
+174|122|E|o|Hamsadhwani|r:Hamsadhwani
+21 [E]Jaya Jaya Girijā [B]Bāla Ga[E]jānana
+21 [E]Jaya Shiva Shaṅkara Pārvatī [B]Nandana
+11 [E]Jaya Jaya Girijā [B]Bāla Ga[E]jānana
+21 Vighna Vināshaka [B]Vijaya Ga[E]jānana
+21 [E]Sharavana Sevita Sumukha Ga[B]jānana
+22 [E]Tava Pada [~A]Chara[B]ṇam Sharaṇam Ga[E]jānana
+
+175|123|G|o|mixed Bageshri|r:Bageshri
+21 [G]Jai Jai [D]Gopā[G]lā
+21 Sāī Go[Dm]pālā [F]Rādhe [~C]Gopā[G]lā
+11 [C]Jai Jai [D]Gopā[G]lā
+22 Hey Nanda Lālā [C]Gopī Lolā [G]Gokula Bālā
+21 [D]Vrindā[G]vana [~D]Go[G]pālā[~F]
+22 [G]Sāī Gopālā [F]Rādhe [~C]Gopā[G]lā
+
+176|123|D||close to Bhairav|r:Bhairav
+21 [D]Jaya Jaya [Cm]Govinda [A°]Jaya Nanda[D]lālā
+21 [Gm]Muralī Lolā [D]Rāsa Vilolā
+21 [Gm]Tribhuvana Paripāla Dīna Da[D]yālā
+11 Jaya Jaya [Cm]Govinda [D]Jaya Nandalālā
+20 [Gm]Sūradāsa Prabhu [F#]Karuṇā [Gm]Sāgara
+20 [Eb]Mīrā [~A°]Ke Prabhu [D]Giridhara [Gm]Nāgara
+20 Bhakta Sa[Gm]khā Bhaga[Eb]vān Go[D]pālā
+
+177|124|G#|o|Darbari Kanada|r:Darbari Kanada
+22 [G#m]Jai Jai [~F#]Gurude[~G#m]vā Shrī [F#]Sāī Ma[E]hāde[G#m]vā
+21 Jai Jai Gurude[E]vā Shrī [F#]Sāī [~E]Mahāde[G#m]vā
+11 Jai Jai Gurudevā Shrī [C#m]Sāī Ma[F#]hāde[G#m]vā
+21 Brahmā Vishṇu [F#]Maheshvarā [E]Sāī Ma[F#]hāde[G#m]vā
+22 Mātā Pitā [B]Gurude[F#]vā Shrī [E]Sāī Ma[F#]hāde[G#m]vā
+
+178|124|G|o|Natabhairavi (minor scale)|t:Asavari
+11 [Gm]Jai Jai Jai Gaṇa[Cm]nāyakā [F]Jai Jai [~Eb]Vighna Vinā[Gm]shakā
+11 Jai Shubha Maṅgala [Cm]Dāyakā [F]Vidyā [~Eb]Buddhi Pra[Gm]dāyakā
+11 [Gm]Gajavadanā Gauri Nandana
+11 [Eb]Gajavadanā Gauri [Gm]Nandana
+22 Gaṅgā [F]Dhara Shiva [~Eb]Shambho [Gm]Nandana
+
+179|125|G|o|Malkauns|r:Malkauns
+21 [Gm]Jaya Jaya Jaya Hey [F]Gajāna[Gm]nā
+21 Gajāna[Eb]nā Hey [F]Gajavada[Gm]nā
+11 Jaya Jaya Jaya Hey [F]Gajāna[Gm]nā
+21 [Eb]Pārvatī Nandana [F]Gajā[Gm]nanā
+21 [F]Pashupatī [Cm]Tanayā [Eb]Gajāna[Gm]nā
+22 [Gm]Adī [Bb]Pūjā Deva [F]Gajāna[Gm]nā
+
+180|125|F#||Kedar|r:Kedar
+22 [F#5]Jaya Jaya Jaya Ho [C#5]Sāī Nāthā
+21 [C#5]Jaya Jaya Jaya Ho Jagannā[F#5]thā
+11 [F#5]Jaya Jaya Jaya Ho [C#5]Sāī Nāthā
+21 [C#5]Jaya Jaya Jaya Ho Shirḍī Purīshvarā
+21 [C#5]Jaya Jaya Jaya Ho Parthī Purīshvarā
+21 Jaya Jaya Jaya Ho [F#5]Sathya Sā[C#5]īshvarā
+11 [C#5b]Jaya Jaya [C#5]Jaya Ho Jagadīshva[F#5]rā
+22 Jaya Jaya [C#5]Jaya Ho Sāīshva[F#5]rā
+
+181|126|G||Bilawal|t:Bilawal
+21 [D]Jai Jai [G]Jai Jai Gaṇa[~D]patī [~G]Devā
+21 [C]Jai Jai Jai Jai [G]Gaṇa[~C]patī [D]Devā
+11 [D]Jai Jai [G]Jai Jai Gaṇa[~D]patī [~G]Devā
+10 [D]Mātā [G]Pārvatī [D]Pitā Mahā [C]Devā
+10 [C]Mātā Pārvatī [G]Pitā Mahā [D]Devā
+10 [D]Jai Jai [G]Jai Jai Gaṇa[~D]patī [~G]Devā
+21 [C]Gajānanā [D]Gajānanā
+21 [G]Gajānanā Hey [~D]Gaṇapatī [~G]Devā
+21 [D]Gajāna[~G]nā [~D]Hey [G]Gaṇa[~D]patī [~G]Devā
+
+182|126|G|o|Natabhairavi (minor scale)|t:Asavari
+22 [Gm]Jai Jai Jai Mana[F]mohanā [Dm]Jai Jai Jai Madhu[Gm]sūdanā
+11 [Gm]Mādhavā Keshavā
+11 [Eb]Mādhavā [Gm]Keshavā
+22 Gopā[F]lā Go[~Eb]pāla[Gm]nā (Sāī)
+
+183|127|G||Bhupali|r:Bhupali
+22 [G]Jai Jai Jai [~C]Nārāya[~G]ṇā
+22 [C]Govinda [D]Gopāla Nārāya[G]ṇā (Sāī)
+10 [G]Jai Jai Jai [~C]Nārāya[~G]ṇā
+10 [C]Govinda [D]Gopāla Nārāya[G]ṇā (Sāī)
+22 [Em]Mukunda [C]Mādhava [D]Nārāya[Em]ṇā
+22 [G]Shrī Krishnā [~C]Govinda [D]Nārāya[G]ṇā
+11 Nārāya[C]ṇā Sathya [D]Nārāya[G]ṇā
+11 Nārāya[C]ṇā Sāī [D]Nārāya[G]ṇā
+
+184|127|G|o|Yaman Kalyan|r:Yaman
+21 [G]Jaya Jaya Krishnā [C]Yadu[D]nanda[G]nā
+21 Jaya Jaya [C]Vrindā[D]vana Chanda[G]nā
+11 Jaya Jaya [~Em]Krishnā [C]Yadu[D]nanda[G]nā
+21 [D]Jaya Jaya [G]Krishnā [~C]Manamoha[D]nā
+11 [D]Jaya Jaya [C]Sāī [D]Gopāla[G]nā
+21 [D]Jaya Jaya [A]Sā[G]ī [D]Gopāla[G]nā
+
+185|128|Eb||Pilu|r:Pilu
+21 [Ebm]Jai Jai Prabhu Giri[Ab]dhārī [Db]Naṭavara Nandalā[Ebm]lā
+21 [Eb]Hey Naṭavara Nandalā[Ab]lā Hey [Db]Giridhara [Gb]Gopā[Eb]lā
+10 [Ebm]Hey Naṭavara Nandalā[Abm]lā [~Ab]Hey [Db]Giridhara Gopā[Ebm]lā Hey [Abm]Giridhara [Db]Gopā[Ebm]lā
+12 Hey Giridhara Gopā[Abm]lā [~Ab]Hey [Db]Giridhara Gopā[Ebm]lā Hey [B]Giridhara [Db]Go[~Bb]pā[Ebm]lā
+
+186|128|G#|o|Todi|r:Todi
+21 [C#°]Jaya Jaya Sadguru [G#m]Sāī Sadā Shivā
+21 Hara Hara Shaṅkara Shambho Ma[~A]hāde[~G#m]vā
+11 [C#°]Jaya Jaya Sadguru [G#m]Sāī Sadā Shivā
+21 [G#m]Nīlakanṭha Sāī Bhasma Vi[~C#°]bhūshitā
+22 Hara Hara Shaṅkara [A]Shambho Ma[G#m]hādevā
+
+187|129|B||Parameshwari and Ahir Bhairav|r:Ahir Bhairav
+22 [B]Jai Jai Sāī Mā Hey [G]Sāī Sa[~Em]rasvatī [B]Mā
+21 [B]Vīṇā Vadinī [G]Mā [F#]Vid[Em]yā [~A#°]Dāyinī [F#]Mā
+11 [B]Jai Jai Sāī Mā Hey [G]Sāī Sa[~Em]rasvatī [B]Mā
+22 [~E][A]Mukti Pradayinī [~G]Mā [~Em]Shakti Pra[~G]dāyinī [~B]Mā
+12 [B]Vīṇā Vadinī [G]Mā [F#]Vid[Em]yā [~A#°]Dāyinī [B]Mā
+
+188|129|F#||Kanada|
+22 [F#]Jaya Jaya Sāī Na[D]mo [F#]Jaya Shubha [C#]Dāyī Na[F#]mo
+21 [C#m]Jaya Govinda Jaya Gopāla Jaya Mahādeva Na[F#m]mo[~C#m][~F#m]
+11 [F#]Jaya Jaya Sāī Na[G]mo [F#]Jaya Shubha [C#]Dāyī Na[F#]mo
+22 [B]Abhaya Pradātā [C#]Vishva Vi[F#]dhātā
+11 [~B]Jagadod[C#]dhāra Na[F#]mo
+22 [C#m]Jaya Shirḍīsha Jaya Parthīsha Jaya Paramesha Na[F#m]mo[~C#m][~F#m]
+
+189|130|G#|o|Bhairavi|r:Bhairavi
+21 [G#]Jai Jai Vaishnavī [F#m]Devī Mā Jai Jai Vaishnavī [G#]Devī Mā
+21 Jaya Mā Jaya [A]Mā Jaya [~F#m]Mā Sāī [G#]Mā
+11 Jai Jai Vaishnavī [F#m]Devī Mā Jai Jai Vaishnavī [G#]Devī Mā
+21 [G#m]Sherā Vālī [C#m]Mā [~F#m]Jyotā Vālī [G#m]Mā
+21 Pahāḍā Vālī [Bm]Mā Jai Jaga [~F#m]Jananī Sāī [G#m]Mā
+22 [G#]Jaya Mā Jaya [A]Mā Jaya [~F#m]Mā Sāī [G#]Mā
+
+190|130|E||Khamaj|r:Khamaj
+21 [E]Jaya Lambodara [A]Pāhi [E]Mām
+21 Jaga[A]damba Suta Rakshā [D]Mā[E]m
+11 Jaya Lambodara [A]Pāhi [E]Mām
+21 Sharanāga[A]ta [B]Rakshā [E]Mām
+21 Hey [B]Karuṇā Nidhe Pāhi [E]Mām
+21 Shrī [A]Gaṇanāya[B]kam Rakshā [E]Mām
+22 Nija [A]Bhakti Mudām Dehī [D]Mā[E]m
+
+191|131|Eb||Gavati|
+21 [Eb]Jaya Mā Jaya [Ab]Mā [Eb]Dayā Ka[Db]ro Sāī [Eb]Mā
+21 Mukthi Pradāyinī [Db]Prema Pradāyinī [Eb]Shānti Pra[Db]dāyinī [Eb]Mā
+21 [Db]Jananī Mā [Ab]Jananī Jaga [Db]Jananī Sāī [Eb]Mā
+11 Dayā Ka[Db]ro Sāī [Eb]Mā Jaya Mā
+11 Kripā Ka[Db]ro Sāī [Eb]Mā
+
+192|131|C#||Darbari Kanada|r:Darbari Kanada
+22 [C#m]Jaya [G#m]Mā Jaya [C#m]Mā Jaga[B]dīshva[A]rī Sāī [C#m]Mā
+21 Jagadīshvarī Ma[E]heshva[C#m]rī Sā[B]īshva[A]rī [~B]Sāī [C#m]Mā
+11 Jaya [G#m]Mā Jaya [C#m]Mā Jaga[F#m]dīshva[B]rī Sāī [C#m]Mā
+21 Jaya [A]Mā [~B]Jaya [C#m]Mā Jaga[B]dīshva[A]rī [~B]Sāī [C#m]Mā
+21 Jaga[B]dīshvarī Ma[C#m]heshvarī Sā[B]īshva[A]rī [~B]Sāī [C#m]Mā
+22 Jagadīshvarī Ma[E]heshva[C#m]rī Sā[B]īshva[A]rī [~B]Sāī [C#m]Mā
+
+193|132|F|o|close to Bhairavi|r:Bhairavi
+11 [Bbm]Jai Sāī Rām Jai Sāī Rām
+11 Jai Sāī [Ab]Rām Jai Jai [Bbm]Rām (Bolo)
+11 Bolo [Fm]Jai Sāī [Ab]Rām Jai Jai [Fm]Rām
+11 [Fm]Anātha [Db]Rakshakā [Eb]Sāī Rām
+11 [Db]Āpad[Bbm]bāndhava [Eb]Sāī [Fm]Rām
+11 [Fm]Anātha [Db]Rakshakā [Eb]Sāī Rām
+11 [Db]Āpad[Bbm]bāndhava [Eb]Sāī [Fm]Rām
+11 [Fm]Jai Sāī [Db]Rām [Fm]Jai Sāī Rām
+11 [Fm]Prema Sva[Db]rūpa [Eb]Sāī Rām
+11 [Db]Premāva[Bbm]tārā [Eb]Sāī [Fm]Rām
+11 [Fm]Prema Sva[Db]rūpa [Eb]Sāī Rām
+11 [Db]Premāva[Bbm]tārā [Eb]Sāī [Fm]Rām
+
+194|133|B|o|Hamsadhwani|r:Hamsadhwani
+22 [B]Jai Sāī [F#]Rām Jai Sāī [B]Rām
+22 Prema Avatāra [F#]Sāī Ava[B]tāra
+11 Jai Sāī [F#]Rām Jai Sāī [B]Rām
+22 Rāma Avatāra [F#]Sāī Raghu [B]Rām
+22 [F#]Krishna Avatāra Sāī Ghanashyām
+22 [B]Shiva Avatāra [F#]Sāī Shiva [B]Rām
+22 [F#]Sarva Avatāra Sāī Ava[B]tāra
+
+195|133|G#|o|close to Malkauns|r:Malkauns
+22 [G#m]Jai Sāī Shaṅkara [F#]Jaya Abha[G#m]yaṅkara
+22 [F#]Sāmba Sa[G#m]dāshiva [F#]Shiva Hara Hare [C#m]Shiva Hara Ha[F#]re [E]Shiva [F#]Hara Ha[G#m]re
+11 Jai Sāī Shaṅkara [F#]Jaya Abhan[G#m]yaṅkara
+22 [G#m]Jaya Gaṅgā Dhara [F#]Jaya Bimbādhara
+22 [B]Vyāghrām[C#]bara [~G#m]Dhara [F#]Shiva Hara Ha[C#m]re Shiva Hara Ha[F#]re [E]Shiva Hara Ha[G#m]re
+
+196|134|D#||Bhairavi|r:Bhairavi
+21 [D#m]Jai Santoshī [E]Mā Jai Jai Sāī [D#m]Mā
+21 [D#m]Jai Santoshī [E]Mā [F#]Jai Jai Sāī [G#m]Mā
+11 [D#m]Jai Santoshī [E]Mā Jai Jai Sāī [D#m]Mā
+21 [G#m]Maṅgala Karinī Mā Sāī [C#]Saṅkaṭa Harinī Mā
+22 [G#m]Triloka Pālinī [E]Mā Sāī [~F#]Trishūla Dharinī [G#m]Mā
+
+197|134|Ab|o|Yaman|r:Yaman
+22 [Ab]Jaya Vallabha Gaṇa[Eb]nāya[Ab]kā
+21 Jaya Guha Sodhara [Eb]Shubha Dā[Ab]tā
+21 [Ab]Jaya Hey Ishvarī Nanda[Eb]nā
+11 [Ab]Jaya Vara Dāyakā [Eb]Namostu[Ab]te
+22 Jaya Parthīshvara [Eb]Namostu[Ab]te
+
+198|135|C||Bilawal|t:Bilawal
+21 [C]Kab Loge Khabar More [F]Rām
+21 [C]Mujhe [F]Apnā Ba[G]nālo Ghana[C]shyām
+21 Sāī [C]Rām Sāī [G]Rām
+21 Ghana[G]shyām Ghana[C]shyām
+11 Sāī [C]Rām Rām Rām Sāī [G]Rām
+11 Ghana[G]shyām Shyām Shyām Ghana[C]shyām
+
+199|135|Db||Bhupali|r:Bhupali
+21 [Db]Kālātītāya [Ab]Siddhi Rūpāya [Fm]Yogishva[~Gb]rā[~Ab]ya Na[Db]mo
+21 [Gb]Jagadvitāya Vishvarū[~Bbm]pāya
+21 [Ab]Sāīshvarāya Na[Db]mo (Sathya)
+11 [Db]Om Namaḥ Shivāya [~Ab]Shivāya [~Db]Namaḥ Om
+11 [Gb]Om Namaḥ Shivāya Shivāya [Db]Namaḥ Om
+11 [Ab]Om Namaḥ Shivāya [Db]Shivāya Namaḥ Om
+11 Om Namaḥ Shivāya [~Ab]Shivāya [Db]Namaḥ Om
+11 [Ab]Om Namaḥ Shivāya [Gb]Shi[Ab]vāya [Db]Namaḥ Om
+
+200|136|E|o|Pahadi|r:Pahadi
+22 [E]Keshavā Mādha[B]vā Jaya [~A]Devā Ma[B]dhusūda[E]nā
+21 Netra Kamala [A]Dala Atīva Ma[E]nohara
+21 Antar[~C#m]yāmī [B]Prabhu [~A]Para[E]meshvara
+21 Māyā Mānusha [F#]Vesha Lī[E]lā Dhara
+21 [A]Māyā Mānusha [B]Vesha Lī[E]lā Dhara
+
+201|136|A|o|Yaman|r:Yaman
+11 [E]Koṭi Pra[A]ṇām Shata [B]Koṭi Pra[A]ṇām
+11 Hey [B]Dina[~E]nātha Sāī [A]Rām
+11 Hey [A]Dinanātha Sāī [~E]Rām
+11 Hey [B7]Dinanātha Sāī [A]Rām
+11 [E]Koṭi Pra[A]ṇām Shata [B]Koṭi Pra[A]ṇām
+10 Hey [B]Dina[~E]nātha Sāī [A]Rām
+11 Tuma Ho [B]Bhakton Ke Yuga Ava[A]tār
+11 Tuma Ho [B7]Nandā Nanda Ke [A]Lāl
+11 Parthīpurī Ke [B]Sāī Go[A]pāl
+11 Hey [B]Dina[~E]nātha Sāī [A]Rām
+11 Hey [A]Dinanātha Sāī [E]Rām
+11 Hey [B7]Dinanātha Sāī [A]Rām
+
+202|137|C#||Mishra Shivranjani|r:Mishra Shivranjani
+21 [C#m]Krishna Kanhaiyā [G#]Krishna Kanhaiyā
+21 [C#m]Naṭavara Nanda Ku[G#]mara Kan[C#m]haiyā
+10 [C#m]Krishna Kan[~A]haiyā [G#]Krishna Kanhaiyā
+21 [C#m]Vrindāvana Ke [~B]Ban[F#]sī A[C#m]dhariyā
+21 [E]Rādhā Ma[F#]nohara [C#]Rāsa Rachaiyā
+11 [C#m]Giridhara [B]Nāgara [F#]Shyāma Kan[~C#m]haiyā
+22 [F#]Shrī Madhusūdana [G#]Sāī Kan[C#]haiyā
+
+203|137|F#|o|Natabhairavi (minor scale)|t:Asavari
+21 [F#m]Krishna Krishna Go[E]vinda Krishna Go[D]pāla [E]Bāla Krish[F#m]nā
+21 Nanda Nandanā [~A]Bhakta Chandanā [D]Gāna Lola Krish[F#m]nā
+11 Krishna Krishna Go[E]vinda Krishna Go[D]pāla [E]Bāla Krish[F#m]nā
+21 Sundara Vadanā Saroja Nayanā [D]Rādhā Priya Krish[F#m]nā
+22 [F#m]Yādava [E]Krishnā [~D]Yashodā [F#m]Krishnā [E]Sathya [~D]Sāī Krish[C#]nā
+
+204|138|G|o
+21 [Gm]Krishnā Mādha[~Bb]vā [F]Govin[Eb]dā [F]Gopā[Gm]lā
+21 Mathurā [Eb]Nāthā [F]Madana Go[Gm]pālā
+21 [F]Nanda Mukundā Shyāma Go[Gm]pālā
+11 [Gm]Krishna Hare Jai [Eb]Krishna Hare [F]Jai Hari Govinda Krishna Hare
+21 [Gm]Krishna Hare Jai [F]Krishna Hare [Eb]Jai Hari Govinda [Gm]Krishna Hare
+
+205|138|Eb|o|Vasanthi / Prateeksha|
+21 [Eb]Krishna Mādhavā Mādhava [Abm]Krishnā
+21 [Eb]Krishna Mādha[B]vā [~Eb]Sāī Ha[Eb]re
+21 Vrindāvanā San[Ab]chārī [~B]Shyāma Go[Eb]pālā
+21 Jaya Madhu[Ab]sūdana [~Abm]Jaya Nanda[Eb]lālā
+11 Jhulanā Jhu[B]le Mere [~Eb]Sāī Nanda[Eb]lālā
+11 Jhulanā Jhu[Abm]le Mere [B]Sāī Nanda[Eb]lālā
+
+206|139|C|o|Bhupali|r:Bhupali
+21 [C]Krishna Murārī Bhava Bhaya Hārī Hey Giri[G]dhārī Go[C]pāl
+21 Parthī Vihārī Hridaya Vihārī [G]Bhakta Sa[~F]khā Bhaga[C]vān
+11 [C]Bhakta Sakhā Bhagavān
+22 [G]Bhakta Sa[~F]khā Bhaga[C]vān (Hey)
+
+207|139|Ab|o|Bageshri|r:Bageshri
+21 [Ab]Krishnā Rāmā [~Gb]Govinda [Db]Nārāya[Ab]ṇā
+21 [Ab]Mādhavā Kesha[Db]vā [Ab]Hari Nā[Gb]rāyaṇa
+11 [Ab]Krishnā Rāmā [~Gb]Govinda [Db]Nārāya[Ab]ṇā
+11 Shrī Veṇu [Gb]Gopāla [Ab]Krishnā
+11 Shrī [Gb]Veṇu [Db]Gopāla [Ab]Krishnā
+22 [Ab]Mādhavā [~Gb]Madhusūda[Db]nā [Ab]Nārāya[Gb]ṇā
+
+208|140|A|o|Jaijaiwanti|r:Jaijaiwanti
+21 [A]Kshīrabdhi [G]Shaya[D]nā [A]Nārāya[G]ṇā
+11 [A]Shrī Lakshmī [D]Ramanā [E]Nārāya[A]ṇā
+11 [D]Nārāyaṇā Hari Nārāya[G]ṇā
+22 [D]Narahari [E]Rūpā [A]Nārāyaṇā
+10 [A]Vaikunṭha [G]Vā[D]sā [A]Nārāya[G]ṇā
+10 [A]Vaidehī [D]Mohana [E]Nārāya[A]ṇā
+10 [D]Nārāyaṇā Hari Nārāya[G]ṇā
+10 [D]Naṭa Jana [E]Paripāla [A]Nārāyaṇā
+
+209|140|Ab|o|Charukeshi|r:Charukeshi
+21 [Ab]Lamboda[E5b]rā Gaṇa[Gb]nātha Ga[E]jā[Ab]nana
+21 [Eb]Pārvatī [Ab]Nandana [E]Shubhā[Eb]nanā
+21 [Ab]Pashupatī Tanayā [Gb]Siddhi Vi[Ab]nāyaka
+21 [Db]Praṇavākārā [Ab]Shambho Nandana
+21 Parthī Pu[~E5b]rīsha [Gb]Pāhi [E]Gajā[Ab]nana
+22 [Eb]Hey Shiva [Ab]Nandana [E]Shubhāna[Eb]nā
+
+210|141|F#|o|Yaman Kalyan|r:Yaman
+11 [F#]Lambodarā [C#]Hey [F#]Vighneshvarā
+21 Shiva [G#]Shambho Kumārā [C#]Siddheshva[F#]rā
+10 Lambodarā [C#]Hey [F#]Vighneshvarā
+21 [G#]Ambikā [F#]Tana[G#]yā Omkā[F#]reshvara
+11 [C#]Hey Ramba Sāī Shirḍīshva[F#]rā
+11 [C#]Hey Ramba Sāī Parthīshva[F#]rā
+
+211|141|D||Darbari Kanada|r:Darbari Kanada
+21 [Dm]Lamboda[Bb]rā Jaya [C]Gajāna[Dm]nā
+21 [C]Pārvatī [Am]Nandana Pa[Dm]rama Dayāghana
+11 Lamboda[Bb]rā Jaya [C]Gajāna[Dm]nā
+11 Bandha Vi[Bb]mocha[~F]na [~Bb]Bhava Bhaya [C]Bhañja[Dm]na
+10 Bandha Vi[Bb]mocha[C]na [Bb]Bhava Bhaya [C]Bhañja[Dm]na
+21 [C]Praṇava Sva[Am]rūpā [~Bb]Hey [C]Shiva [Dm]Nandana
+11 Pāhi Pra[F]bho Mām [Bb]Pā[C]hi Ga[Dm]jānana
+11 Pāhi Pra[~Am]bho Mām [Bb]Pāhi Ga[C]jāna[Dm]na
+
+212|142|D||Kalavati and Gavati|r:Kalavati
+21 [D]Mana Man[C]dira Men [G]Āvo [D]Sāī
+21 Sāī Bhaga[C]vān [G]Darsha Di[D]khāo
+21 Sadā Ni[D]rantāra [C]Bhajo Sāī Rāma
+21 [G]Giridhara [C]Nāgara [G]Naṭavara [D]Shyāma
+21 Sāī Bhaga[C]vān [G]Darsha Di[D]khāo
+
+213|142|Bb||Bilawal|t:Bilawal
+21 [F]Mādha[Bb]vā [~F]Gopā[~Bb]lā
+21 Nanda Nan[Eb]dana Ghana [Bb]Shyāma Gopālā
+11 [Bb]Mādha[~Eb]vā [~F]Gopā[~Bb]lā
+21 [~F]Shyāma Sun[Bb]dara Vrin[~Gm]dāvana [F]Lolā
+21 [Bb]Muralī Ma[Eb]nohara [F]Giridhara [Bb]Bālā
+01 [F]Jaya Hari [Bb]Govinda [F]Sāī [Bb]Gopāla
+01 Jaya Hari [F]Govinda Sāī [Bb]Gopāla
+01 [Eb]Jaya Hari [Bb]Govinda [F]Sāī [Bb]Gopāla
+
+214|143|D||close to Patdeep|r:Patdeep
+21 [~Dm]Mādhava [G]Mohana [~C]Shyāma Go[Dm]pālā[G]
+21 [C]Muralī Dhara [~Bb]Mu[~C]kunda Go[Dm]pālā
+21 Dvāpara Yuga [A]Me Krishna Go[Dm]pālā
+11 Mīrā [A]Ke Prabhu Giridhara [Dm]Bālā
+11 Mīrā [A]Ke Prabhu Giridhara Bālā
+21 [Dm]Shyāma Ma[G]nohara [~C]Hey Nanda[Dm]lālā[G]
+22 [C]Parthī Purīshvara [~Am]Sāī Go[Dm]pālā
+
+215|143|Ab|o|mixed Pilu|r:Pilu
+22 [Abm]Madhura Madhura Muralī Ghana [Eb]Shyāmā
+12 [Db]Mathurādhipa[Abm]te [~Eb#5]Rādhe [~Ab]Shyāmā
+22 [Ab]Sūradāsa Prabhu [E]Hey Giri[Ab]dhārī
+01 [E]Hey Giri[Ab]dhārī
+21 [Db]Mīrā [Abm]Ke Prabhu [~Eb#5]Hridaya Vi[Ab]hārī
+
+216|144|Eb||Patdeep|r:Patdeep
+21 [Ebm]Madhusūda[~B]nā Hey [Db]Muralī Dha[Ebm]rā
+21 [B]Mādha[~F#]vā [~Ebm]Kesha[Db]vā [Ebm]Devādhidevā
+11 Madhusūda[~B]nā Hey [Db]Muralī Dha[Ebm]rā
+21 [Bb]Mana Moha[Ab]nā [~Ebm]Hey [~Ab]Nārāya[Bb]ṇā
+01 [Ebm]Nārāya[Bb]ṇā Sāī Nārāya[Ebm]ṇā
+01 [Bb]Mana Moha[Ab]nā [~Ebm]Hey [~Ab]Nārāya[Bb]ṇā
+21 [Ab]Bhuvana [Gb]Bharanā [~B]Vandita [Ebm]Chara[~Bb]nā
+
+217|144|G|s|Pilu|r:Pilu
+21 [Gm]Madhuvana Ke Muralī [D]Bālā
+21 Nācho [~D7]Nācho Nā[D]cho Nanda [Gm]Lālā
+21 [D]Nanda [Gm]Lālā [D]Nanda [Gm]Lālā
+11 Nācho [Cm]Nācho Nā[D]cho Nanda [Gm]Lālā
+11 [~D7][G]Gopī Ma[F]nohara [C]Gopāla Bālā
+11 [~D7][G]Parthī Pu[F]rīshvara [C]Hey Sāī Lālā
+22 Nācho [Cm]Nācho Nā[D]cho Nanda [Gm]Lālā
+
+218|145|Db||Madhuvanti|r:Madhuvanti
+21 [Dbm]Madhuvana Muralī [Eb]Shyāma Mu[Dbm]rārī
+21 [~A]Sāvari[Eb]yā More [Dbm]Rāsa Vihārī
+21 Gokula [Dbm]Nandana Hey Giri[Eb]dhārī
+21 [Gb]Dīnana [Ab]Ke Tuma [Eb]Bhava Bhaya [Dbm]Hārī
+22 [Gb]Dīnana [Ab]Ke [Ab7]Tuma Bhava Bhaya [Dbm]Hārī
+
+219|145|G|o|mixed Rageshri|r:Rageshri
+21 [G]Madhuvana [~C]Sanchārī [D]Shyāma Mu[G]rārī
+21 Shrī Madhu[C]sūdana [D]Muralī [G]Dhārī
+11 Madhuvana [~C]Sanchārī [D]Shyāma Mu[G]rārī
+21 Mādhava Mohana [A7]Mayura Mukuta Dha[G]ra
+22 Mathurā [C]Nāthā [D]Sāī Giri[G]dhārī
+
+220|146|Ab|o|Bageshri|r:Bageshri
+21 [Ab]Mahādevā Shiva Shambho [Gb]Shaṅkara
+11 [Ab]Maheshvarā Shiva Shambho [Gb]Shaṅkara
+10 [Ab]Maheshva[Db]rā Shiva [Ab]Shambho [Gb]Shaṅkara
+11 [Ab]Mahādevā Shiva Shambho [Gb]Shaṅkara
+21 [Ab]Maulīshvara Shiva Shambho [Gb]Shaṅkara
+21 [Ab]Madanānthaka Shiva Shambho [Db]Shaṅkara
+22 [Ab]Mrityum Jayā Shiva Shambho [Gb]Shaṅkara
+
+221|146|Eb|o|Bhupali|r:Bhupali
+21 [Eb]Mahā Ganapathe [Bb]Namostu[Eb]te
+11 Mataṅ[~Cm]ga Mukha [~Ab]Namostu[Eb]te
+11 Mahā Ganapathe [Bb]Namostu[Eb]te
+22 [Eb]Himādrijā Suta [Bb]Namostu[Eb]te
+22 Omkā[Ab]resh[Bb]vara Namostu[Eb]te (Sāī)
+
+222|146|Ab|o|Bilawal|t:Bilawal
+21 [Ab]Mana [Eb]Eka Bāra Hari [Ab]Bol
+21 Hari [Ab]Hari Bol Hari [Eb]Bol
+11 Mana [Eb]Eka Bāra Hari [Ab]Bol
+21 Hari [Ab]Pitā Hari Mā[Cm]tā
+21 Hari [Eb]Guru Jñāna Dā[Ab]tā
+22 Chidā[Db]nanda Rūpa Hari [Ab]Patita Pāvana Hari [Eb]Eka Bāra Hari [Ab]Bol
+
+223|147|C|o|Pahadi|r:Pahadi
+21 [C]Mana Mohanā Muralī Dha[G]rā
+21 [C]Madhura Ma[Am]dhura Hey Giridhara [C]Bālā
+21 Mādha[G]vā Madhusūdha[C]nā
+21 Hridayānta [F]Raṅgā Shrī Sāī [C]Raṅgā
+21 Shrī Raṅga [G]Raṅgā Puṭṭāparthī [C]Raṅgā
+22 Mādha[G]vā Madhusūdha[C]nā
+
+224|147|Eb|o|close to Bilawal|t:Bilawal
+21 [Eb]Mana Moha[Bb]nā Nanda[Eb]lāl
+21 Mana Moha[Bb]nā Madhusūda[Eb]nā Vrin[Bb]dāvanā Nanda[Eb]lāl
+21 Mana [Ab]Moha[Db]nā Nanda[Eb]lāl
+21 Vrin[Ab]dāva[Bb]nā Nanda[Eb]lāl
+22 Mana Mohanā Madhu[Ab]sūdanā Vrin[Bb]dāvanā Nanda[Eb]lāl
+
+225|148|D|o|Yaman Kalyan|r:Yaman
+21 [D]Mānasa Bhajare [A]Guru Chara[G]ṇam
+21 [A]Dustara [D]Bhava Sā[A]gara Tara[D]ṇam
+21 Guru Mahārāj [E7]Guru Jai [D]Jai
+21 [A]Sāī [D]Nātha Sad[A]guru Jai [D]Jai (Sathya)
+11 [D]Om Namaḥ Shivāya Om Namaḥ Shivāya [A]Om Namaḥ [D]Shivaya Shivāya [A]Namaḥ Om
+11 [D]Aruṇāchala Shiva Aruṇāchala Shiva [A]Aruṇā[D]chala Shiva Aruṇā Shi[A]vom
+22 [D]Omkāram Bābā Omkāram Bābā [A]Omkā[D]ram Bābā Om Namo [A]Bābā
+
+226|149|D||Patdeep and Bhairavi|r:Patdeep
+21 [A]Manavā [Dm]Bolo [Bb]Jai Sītā [~Gm]Rām Bolo [C]Jai Rādhe [Dm]Shyām [C]Jai Sāī [Dm]Rām
+21 Jai Sītā Rām Bolo [C]Jai Rādhe [Dm]Shyām
+21 Jai Sītā Rām Bolo [Bb]Jai Rādhe [Dm]Shyām
+21 Jai Sītā [~C]Rām Bolo [Am]Jai Rādhe [Eb]Shyām Jai Sāī [Dm]Rām
+20 [A]Manavā [Dm]Bolo [Bb]Jai Sītā [~Gm]Rām Bolo [C]Jai Rādhe [Dm]Shyām [C]Jai Sāī [Dm]Rām
+01 Jai Sītā Rām Bolo [Bb]Jai Sāī [Dm]Rām
+
+227|149|C#||Natabhairavi (minor scale)|t:Asavari
+21 [C#m]Maṅgala [B]Dāyaka [C#m]Hey Gaṇanāthā
+21 [A]Praṇava Sva[B]rūpa [~G#m]Vighna Vi[C#m]nāshā
+10 Maṅgala [B]Dāyaka [~G#m]Hey Gaṇa[C#m]nāthā
+21 Hey Shiva [F#m]Nandana [B]Pāhi Da[C#m]yālā
+21 Parthī Pu[B]rīshvara [~G#m]Jagat Pari[C#m]pālā
+22 [A]Praṇava Sva[B]rūpa [~G#m]Vighna Vi[C#m]nāshā
+
+228|150|F#|o|Bhairav|r:Bhairav
+21 [F#m]Mātaṅga Vada[D]nā [C#]Ānanda Sada[F#m]nā
+21 [F#m]Mahā[~D]deva Shiva [C#]Shambho Nandana
+11 [F#m]Mātaṅga Vada[D]nā Ānanda Sada[F#m]nā
+11 Māya Vi[G#]nāsha[F#m]ka Mūshika [D]Vāha[F#m]na
+11 [D]Mātā Ma[~Bm]heshvarī [F#m]Bhavānī Nandana
+01 [B°]Bhavānī [F#m]Nandana
+01 [D]Mātā Ma[~Bm]heshvarī [~B°]Bhavānī [F#m]Nandana
+10 Māya Vi[G#]nāsha[F#m]ka Mūshika [D]Vāha[F#m]na
+10 [D]Mātā Ma[~Bm]heshvarī [~C#]Bhavānī [~F#m]Nandana
+22 [F#m]Mahā Gaṇapa[~D]the [~C#]Maṅgala [C#]Charaṇā
+
+229|150|C|o|close to Bilawal|t:Bilawal
+21 [C]Mīta Smita Sundara [G]Mukhāra[F]vindā [C]Nācho Nandalā[G]lā Nanda[C]lālā
+11 Nācho Nanda[F]lālā [C]Nandalālā
+11 [G]Nācho Nandalālā [C]Nandalālā
+11 Nācho Nanda[G]lālā [C]Nandalālā
+11 Mīrā Ke Prabhu[F]lālā [C]Nandalālā
+11 [G]Mīrā Ke Prabhulālā [C]Nandalālā
+11 Mīrā Ke Prabhu[G]lālā [C]Nandalālā
+11 Nācho Nanda[F]lālā [C]Nandalālā
+
+230|151|C|o|Bhupali|r:Bhupali
+22 [C]Mohana [Em]Raghu Rā[Am]mā
+22 Ati [F]Sundara [G]Shrī Rā[C]mā
+10 Mohana [G]Raghu Rā[Am]mā[~C]
+10 Ati [~F]Sundara [G]Shrī Rā[C]mā
+22 [F]Māruti [C]Sevita [F]Rāmā
+21 [C]Rāma Rāma [F]Jaya [C]Rāmā
+11 [C]Rāma Rāma Jaya [F]Rāmā
+22 [C]Hari [~F]Rāma [G]Rāma Sāī [C]Rāmā
+
+231|151|F#|o|Sohini|r:Sohini
+21 [F#]Mrityum [B]Jayāya [C#]Namaḥ [F#]Om
+21 [C#]Triyamba[G#]kāya Namaḥ [C#]Om
+21 Liṅ[D#m]geshvarāya Namaḥ [G#]Om
+21 Sā[F#]īshva[C#]rāya Namaḥ [F#]Om
+11 Om Namaḥ [B]Shivāya [C#]Namaḥ [F#]Om
+11 [C#]Om Namaḥ [G#]Shivāya Namaḥ [C#]Om
+11 [D#m]Om Namaḥ Shivāya Namaḥ [~G#]Om
+11 [F#]Om Namaḥ Shivāya [C#]Namaḥ [F#]Om
+
+232|152|G#|o|Bhairavi|r:Bhairavi
+21 [G#m]Mukunda Murārī Mu[G#m6]rārī Go[G#m]pāl
+21 [E]Gopāla [C#m]Sāī Hey [~F#]Sāī Nanda[D#7]lāl (Hey)
+20 Pra[G#m]shānti Ni[E]vāsī Ni[C#m]vāsī Nanda[D#7]lāl
+10 Hey [E]Antara Ātmaj[C#m]yoti Hey [F#]Jyoti Nanda[D#7]lāl
+22 Sathyam Shi[G#m]vam Shi[C#m]vam Sunda[D#7]ram
+22 Hey [E]Sundara [C#m]Rūpā [F#]Hey Sāī Nanda[D#7]lāl
+
+233|152|G||Kapi|
+21 [Gm]Muralī [Eb]Dhara Mu[D]kunda Mu[Gm]rārī
+21 Govardhana [~D]Giri[~Gm]dhārī Murārī
+11 [G]Māyā Nāṭaka [C]Sūtra [G]Dhārī
+31 [F]Māyā Nāṭaka [G]Sūtra Dhārī
+21 [G]Māyā [F]Mānusha Vesha [Gm]Dhārī (Sāī)
+01 [F]Sāī Mu[Gm]rārī Sathya [D]Sāī Mu[Gm]rārī
+
+234|153|Eb||Bhimpalasi|r:Bhimpalasi
+21 [Ebm]Muralī Gana [Db]Lolā [Ab]Nanda Gopa [Gb]Bālā [Ab]Ravo [Gb]Ra[Db]vo Rādhā [Ab]Lo[Db]lā Rādhā [Ab]Lolā
+11 [Eb]Tretā Yugamuna [Ab]Sītā [Eb]Ramudai
+11 Dvāpari Yugamuna [Ab]Rādhā [Eb]Loludai
+11 [Ab]Gītanu [Bbm]Trapina [Gb]Thā[~Ab]raka [Bbm]Nāmudai
+22 [Db]Yuga Yuga [Ab]Manduna [Eb]Thagu Rūpa Dhariyayi
+
+235|153|G|o|Malkauns|r:Malkauns
+21 [Gm]Muralī Krishnā [Eb]Mukunda Krishnā [F]Mohana [Dm]Krishnā [Gm]Krishnā Krishnā
+21 Gopī Krishnā [~Eb]Gopāla Krishnā [F]Govardhana Dhara [~Dm]Krishnā Krish[Gm]nā
+21 Rādhā Krishnā [~Eb]Bāla Krishnā [F]Rāsa Vi[~Dm]lolā Krishnā Krish[Gm]nā
+22 Shirḍī Krishnā [Bb]Parthī Krishnā [F]Shrī Sathya [Eb]Sāī Krishnā Krish[Gm]nā
+
+236|154|G|o|Sriranjani|
+22 [G]Nāche Tribhaṅgā [F]Krishna Mu[G]rārī
+21 Bhaje [Dm]Mridaṅgā [F]Mañjula [G]Bherī
+11 Nāche Tribhaṅgā [F]Krishna Mu[G]rārī
+21 Karuṇa Antaraṅga [Dm]Yuga Ava[G]tārī
+22 Shrī Sāī [Dm]Raṅgā [~F]Bhava Bhaya [G]Hārī
+
+237|154|E||Malkauns|r:Malkauns
+21 [Em]Nācho Hey Naṭa[D]rāj Shiva [Em]Shambho
+10 Nācho [D]Bholā Nātha Shiva Shambho
+11 Hara [D]Bholā Nātha Shiva Shambho
+22 [G]Shiva Shambho [D]Shiva [Em]Shambho
+21 [D]Ḍama Ḍama [~G]Ḍama Ḍama [~C]Ḍamaru Bā[D]je
+22 [C]Sāī [D]Nātha Shiva [Em]Shambho (Sathya)
+
+238|155|C|o|Bhupali|r:Bhupali
+22 [C]Namaḥ Pārvatī [F]Pataye [C]Hara Hara
+22 Hara Hara [~Am]Shaṅkara Ma[G]hāde[C]vā
+10 Namaḥ Pārvatī [F]Pataye [C]Hara Hara
+10 Hara Hara [~Am]Shaṅkara Ma[G]hāde[C]vā
+22 [C]Hara Hara Hara Hara Ma[G]hāde[F]vā
+21 Om Ma[G]hāde[F]vā
+11 [C]Hara Hara Hara Hara Ma[G]hāde[F]vā
+22 [C]Shiva Shiva [F]Shiva Shiva [G]Sadā Shi[C]vā (Om)
+11 Mahāde[~Am]vā [G]Sadā Shi[C]vā
+11 Sadā Shi[~Am]vā [~G]Mahāde[~C]vā
+
+239|155|C|o|Tilang|r:Tilang
+21 [C]Namo Namo Naṭarāja Namo Hara [Bb]Jaṭā Jūṭadhara [C]Shambho
+11 Namo Namo Naṭa[~F]rā[~C]ja
+21 Pāvana [Bb]Brahmā [C]Chārī
+21 Dānava Mana Sam[F]hā[C]rī
+21 Parthī [Bb]Purī Vi[C]hārī
+21 Parama Da[Bb]yāghana Shau[C]rī
+01 Namo Namo Naṭa[F]rā[C]jā
+01 Namo Na[Bb]mo Naṭa[C]rājā
+02 Namo Namo Naṭa[F]rā[C]jā
+
+240|156|F#|o|Yaman|r:Yaman
+22 [F#]Nanda Gopāl Nanda Gopāl
+21 [B]Nanda Mukundā [F#]Shyāma Gopāl
+11 [F#]Nanda Gopāl Nanda Gopāl
+21 [F#]Rādhā Mādhava Rādhe Go[C#]pāl
+21 [F#]Bhakta [B]Uddhāra [C#]Parthī Go[F#]pāl
+11 Sāī Go[C#]pāl Sāī Go[F#]pāl
+11 Sāī Go[C#]pāl Sathya Sāī Go[F#]pāl
+
+241|156|C#|o|Shivranjani|r:Shivranjani
+21 [C#m]Nandalālā [F#]Nanda[C#m]lālā [F#]Dayā Ka[C#m]ro [G#]Bhaga[C#m]vān
+21 [C#m6]Bhava Sāgara Se [F#]Pāra U[C#m6]tāro
+11 [C#m6]Kripā Ka[~C#°]ro Bhaga[G#7]vān
+10 [C#m6]Dayā Ka[~C#°]ro Bhaga[G#7]vān
+21 [C#m6]Tumharī Sha[A]raṇa Bina [G#]Anātha [C#m]Hey Ham
+11 [C#m6]Dayā Karo Bhaga[F#]vān
+11 [C#m6]Kripā Ka[G#]ro Bhaga[C#m]vān (Sāī)
+
+242|157|Bb|o|Bilawal|t:Bilawal
+21 [Bb]Nandalālā Yadu Nanda[F]lālā
+21 [Bb]Vrindā[F]vana Govinda [Bb]Lālā
+21 [F]Rādhā Lolā Nandalālā
+22 [Bb]Rādhā [F]Mādhava Nanda[Bb]lāla
+
+243|157|Db|o|Bilawal|t:Bilawal
+22 [Db]Nandā Nandana Hari Govinda [Gb]Gopāla
+21 [Db]Ghanashyāma Mana Moha[Gb]nā
+21 [Db]Ghanashyāma [Ab]Mana Moha[Db]nā (Sāī)
+21 Gopī Lolā [Gb]Gopā[Db]lā
+21 Gokula [Gb]Bālā [Ab]Gopā[Db]lā
+21 [Ab]Hey Nanda Lālā Gopā[Db]lā
+11 [Db]Ghanashyāma Mana Moha[Gb]nā
+11 [Db]Ghanashyāma [Ab]Mana Moha[Db]nā (Sāī)
+
+244|158|E|oe|Pilu and Bhimpalasi|r:Pilu
+21 [Em]Nārāyaṇa Bhaja Nārāyaṇ [C]Nārāyaṇ Bhaja [D]Nārā[Em]yaṇ [D]Nārā[Em]yaṇ
+21 [Em]Tana Mana Rañjana [D]Bhava Bhaya Bhañjana [C]Asura Nikhanḍana Nārā[B]yaṇ
+11 [Em]Nārāyaṇa Bhaja Nārāyaṇ [C]Nārāyaṇ Bhaja [D]Nārā[Em]yaṇ [D]Nārā[Em]yaṇ
+11 [D]Jab Jab Pīḍā [Em]Paḍe Bhakta Par [C]Bāra [D]Bāra Avatāra Ki[Em]yā
+21 Pāpa Miṭā Kar [G]Dhīra Dikhā Kar [A4]Mānava [A]Ko Uddhāra Ki[Em]yā
+21 [Em]Kuñja Vihārī [D]Krishna Murārī [C]Hey Giridhārī Nārā[B]yaṇ
+11 [Em]Nārāyaṇa Bhaja Nārāyaṇ [C]Nārāyaṇ Bhaja [D]Nārā[Em]yaṇ [D]Nārā[Em]yaṇ
+11 [D]Matsya Kūrma [Em]Vārāha Narāhari [C]Vāmana [D]Ko Avatāra [Em]Kiyā
+11 [Em]Parashurāma Aur [G]Rāma [G5b]Krishna (Bana)
+11 [Em]Dushṭon [A]Ko Samhāra Ki[Em]yā
+11 [Em]Hey Avatārī [D]Līlā Dhārī [C]Kuñja Vihārī Nārā[B]yaṇ
+11 [Em]Nārāyaṇa Bhaja Nārāyaṇ [C]Nārāyaṇ Bhaja [D]Nārā[Em]yaṇ [D]Nārā[Em]yaṇ
+11 [D]Bhajana Se Mana Ko [Em]Sajan Banākar [C]Bhakti [D]Mārga Dikhalā Di[Em]yā
+11 Sāī Bhajana Se [G]Bhava Sāgara Ko [A4]Tāra Na[A]bhī Sikhalā Di[Em]yā
+11 [Em]Patithoddhārī [D]Parthī Vihārī [C]Hey Giridhārī Nārā[B]yaṇ
+11 [Em]Patithoddhārī [D]Parthī Vihārī [C]Sāī Murārī Nārā[B]yaṇ
+21 [Em]Nārāyaṇa Bhaja Nārāyaṇ [C]Nārāyaṇ Bhaja [D]Nārā[Em]yaṇ [D]Nārā[Em]yaṇ
+11 [D]Nārāyaṇ Nārā[Em]yaṇ Nārā[Am]yaṇ Nārā[Em]yaṇ Nārā[Am]yaṇ Nārā[G]yaṇ
+
+245|159|C||Bhupali|r:Bhupali
+11 [C]Nārāyaṇam Bhajo [F]Nārāya[C]ṇam
+01 [G]Nārāyaṇam Bhajo Nārāyaṇam
+10 [G]Nārāyaṇam Hari Nārāyaṇam
+11 [C]Nārāyaṇam Prema [F]Nārāya[C]ṇam
+10 Bhajo Mana [F]Nārāya[C]ṇam
+10 Bhajo Mana Bhajo Mana [F]Nārāya[C]ṇam
+10 Nārāyaṇam Bhajo [F]Nārāya[C]ṇam
+10 [G]Nārāyaṇam Bhajo Nārāyaṇam
+20 [C]Nārāyaṇam Prema [F]Nārāya[C]ṇam
+10 Bhajo Mana [F]Nārāya[C]ṇam
+
+246|160|A||mixed Maand|
+21 [A]Nārāyaṇa Hari [~E]Nāmo Bha[~D]jo [~A]Re [D]Nārā[E]yaṇa Veda [A]Pārāyaṇā
+21 [D]Karuṇā Bharaṇā [A]Bhava Bhaya [~E]Haraṇā
+21 [A]Pāvana Charaṇā [E]Patita Ja[A]nāvana
+01 [A]Nārāya[D]ṇā Hari [E]Nārāya[A]ṇā
+01 [E]Nārāyaṇā Hari Nārāyaṇā
+01 [A]Nārāya[D]ṇā Hari [E]Nārāya[A]ṇā
+01 Nārāya[D]ṇā Hari [E]Nārāya[A]ṇā
+01 [E]Nārāyaṇā Hari Nārāyaṇā
+01 [A]Nārāya[D]ṇā Hari [E]Nārāya[A]ṇā
+
+247|160|C#||Basant Mukhari|r:Basant Mukhari
+22 [C#]Nārāyaṇā Hari [D°]Nārāya[C#]ṇā
+21 [F#m]Nara Hari Rūpā [Bm]Namo Nā[C#]rāyaṇa
+11 Nārāyaṇa Hari [D°]Nārāya[C#]ṇa
+21 Nīraja Nayanā [D]Nīradhi [C#]Shayana
+22 [F#m]Nārada [Bm]Sannutha [D°]Namo Nārā[C#]yaṇa
+
+248|160|D|o|Hamsadhwani|r:Hamsadhwani
+21 [D]Nārāyaṇā Hari [A]Nārāyaṇā Hari Nārāya[~G]ṇā Veda [~A]Pārāya[D]ṇā
+21 Shambho Mahādeva [A]Shambho Mahādeva Shambho Ma[~G]hādeva [~A]Sadāshi[D]va
+
+249|161|Ab|o|Bilawal|t:Bilawal
+21 [Ab]Naṭa[Eb]rā[Ab]jā Na[Eb]māmī [Ab]Shaṅkara
+21 Shiva Rā[Eb]jā Shiva Shiva [Ab]Shaṅkara
+11 Naṭa[Eb]rā[Ab]jā Na[Eb]māmī [Ab]Shaṅkara
+21 Shirḍī Purīshvara [Eb]Shiva Shaṅka[Ab]rā
+21 [Db]Parthī Purīshvara [Ab]Parameshvarā
+22 Hridayeshva[Db]rā [Eb]Sāīshva[Ab]rā
+
+250|161|G|o|Mishra Shivranjani|r:Mishra Shivranjani
+22 [Gm]Naṭarājā Naṭarā[Dm]jā Narṭhana [F]Sundara Naṭa[Gm]rājā
+22 [Gm]Shiva Rājā [~D]Shiva Rā[~Gm]jā [~D]Shiva Kā[C]mi Priya [~E°]Shiva Rā[D]jā
+22 [Gm]Chidamba[C]reshā Naṭarā[D]jā
+
+251|161|Bb|o|Bilawal|t:Bilawal
+21 [Bb]Navanīta Chora [Eb]Bāla Go[Bb]pāl
+21 [Eb]Yashoda Nandana [Bb]Krishna Gopāl
+11 [Bb]Sāī Go[Eb]pāl Sathya [Bb]Sāī Go[F]pāl
+12 [F]Sāī Go[Bb]pāl [Eb]Bhajo [F]Muralī Go[Bb]pāl
+10 [Bb]Sāī Go[Eb]pāl Sathya [Bb]Sāī Go[F]pāl
+10 [F]Sāī Go[Bb]pāl [Eb]Bhajo [F]Muralī Go[Bb]pāl
+
+252|162|A|o|Natabhairavi (minor scale)|t:Asavari
+21 [Am]Nityānandam [~F]Sacchidā[~Am]nandam
+21 [Em]Hari Hari [Am]Hari Om [G]Nārāya[Am]ṇā
+21 Nārāya[Dm]ṇā [Em]Nārāya[Am]ṇā
+21 Hari Hari Hari Om [G]Nārāya[Am]ṇā
+21 Prema Sva[~G]rūpa [~Am]Premānandā
+21 Prema Svarūpā [G]Premā[Am]nandā
+11 Hari Hari [F]Hari Om [G]Nārāya[Am]ṇā
+11 Nārāya[G]ṇā Sāī [F]Nārāya[Am]ṇā
+11 Nārāya[G]ṇā Sathya [F]Nārāya[Am]ṇā
+22 Hari Hari [F]Hari Om [G]Nārāya[Am]ṇā
+
+253|162|D|o|close to Charukeshi|r:Charukeshi
+21 [D]O Bhagavān O Bhaga[C]vān Araja Su[Am]no Mere [D]Sāī Bhagavān
+11 [C]Araja Su[G]no [C]Mere [D]Bābā Bhagavān
+11 Parthī Purī Ke [Gm]Tuma Ho [D]Dātā
+11 Vrindāvana Ke [Gm]Tuma Ho [D]Dātā
+11 Sab Bhakton Ke [Gm]Mana [~A]Ko [D]Bhātā
+22 [Gm]Pāra Utāro [D]Naiyā Morī
+22 Sāī Ghana[A]shyāma [G]Sāī Ghana[D]shyāma
+
+254|163|C#|oe|Darbari Kanada|r:Darbari Kanada
+11 [C#m]O [B]Bhaga[C#m]vān [B]O Bhaga[G#m]vān O Bhaga[C#m]vān [A]Sāī [B]Bābā Bhaga[C#m]vān
+11 O Bhagavān [G#m]O Bhaga[C#m]vān [A]O [B]Bhaga[C#m]vān [B]Sathya Sāī Bhaga[C#m]vān
+11 O [~B]Bhaga[~C#m]vān [B]O Bhaga[G#m]vān O Bhaga[C#m]vān Sāī [B]Rāma Bhaga[C#m]vān
+11 O Bhagavān [G#m]O Bhaga[C#m]vān [A]O [B]Bhaga[C#m]vān [B]Sāī Krishna Bhaga[C#m]vān
+11 O [~B]Bhaga[~C#m]vān [B]O Bhaga[G#m]vān O Bhaga[C#m]vān Shiva [B]Sāī Bhaga[C#m]vān
+11 O Bhagavān [G#m]O Bhaga[C#m]vān [A]O [B]Bhaga[C#m]vān [B]Sāī Dātā Bhaga[C#m]vān
+11 Hara Bhagavān [B]Hara Bhagavān [G#m]Hara Bhaga[C#m]vān [A]Hara [B]Hara Bhaga[C#m]vān
+11 Om Bhagavān [~G#m]Om Bhaga[~C#m]vān [A]Om [B]Bhaga[G#m]vān Tat [A]Sat [B]Bhaga[C#m]vān
+11 Prema Bhagavān [B]Jyoti Bhagavān [G#m]Ātmā Bhaga[C#m]vān [A]Para[B]mātmā Bhaga[C#m]vān
+11 Nanda Bhagavān [~G#m]Ānanda Bhaga[~C#m]vān [A]Nityānanda [B]Bhaga[C#m]vān [B]Brahmānanda Bhaga[C#m]vān
+11 Ayodhyā Bhagavān [B]Dvārakā Bhagavān [G#m]Shirḍī Bhaga[C#m]vān [A]Shrī [B]Parthī Bhaga[C#m]vān
+11 Rāma Bhagavān [~G#m]Rāma Bhaga[~C#m]vān [A]Rāma [B]Bhaga[C#m]vān [B]Itu Rāma Bhaga[C#m]vān
+
+255|164|C#|o
+21 [C#]Om Dhim Dhim Dhim Dhim [F#]Naṭana Shi[C#]vā
+21 Taṇḍava [B]Keli Vi[G#]lāsa Shi[C#]vā
+10 Om Dhim Dhim Dhim Dhim [F#]Naṭana Shi[C#]vā
+21 Līlā Mānusha [F#]Vesha Shi[C#]vā
+11 Lingod[B]bhavakara [F#]Sāī Shi[C#]vā
+22 Sāī Shi[B]vā Hara [G#]Bāla Shi[C#]vā
+
+256|164|A|o|Basant Mukhari|r:Basant Mukhari
+21 [Am]Om Namaḥ Shivāya Shivāya [E]Namaḥ Om [F]Om Namaḥ Shivāya Shivāya [Am]Namaḥ Om
+11 Hara Hara Mahāde[G]vā [F]Hara Hara [G]Mahāde[Am]vā
+10 Hara Hara Mahāde[G]vā [F]Hara Hara Mahāde[Am]vā
+11 Om Namaḥ Shivāya Shivāya [E]Namaḥ Om [F]Om Namaḥ Shivāya Shivāya [Am]Namaḥ Om
+21 [Am]Ḍama Ḍama [~F]Ḍama Ḍama [~Am]Ḍamarū Bāje
+21 [Am]Dhimitaka [~F]Dhimitaka [~Am]Mridaṅga Bhāje
+11 Hara Hara Mahāde[G]vā [F]Hara Hara [G]Mahāde[Am]vā
+11 Hara Hara Mahāde[G]vā [F]Hara Hara Mahāde[Am]vā
+
+257|165|C|o
+22 [Cm]Om Namaḥ [Gm]Shivāya Shivāya [Cm]Namaḥ Om
+22 [C]Om Namaḥ Shivāya [Gm]Shivāya [C]Namaḥ Om
+11 [Cm]Om Namaḥ [Gm]Shivāya Shivāya [Cm]Namaḥ Om
+22 [C]Nandī Vā[F]hanā Namaḥ Shi[C]vāya
+22 [C]Namaḥ Shivāya
+11 Nandī Vā[F]hanā Namaḥ Shi[C]vāya
+22 [Dm]Rādhā Lolā [G]Sāī Namaḥ Shi[C]vāya
+
+258|165|F#|ot|Natabhairavi (minor scale)|t:Asavari
+22 [F#m]Om Namo [E]Bhagavate [D]Vāsu[~E]de[F#m]vaya
+21 Om Namo [E]Bhagavate [D]Vāsu[~E]de[F#m]vaya (Hari)
+11 Om Namo [E]Bhagavate [D]Vāsu[~E]de[F#m]vaya
+21 Om Namaḥ Shi[~A]vaya [C#m]Om Na[~E]mo Nā[F#m]rāyaṇāya
+21 [E]Om Namaḥ Shi[B]vaya [~D]Om Namo Nā[F#m]rāyaṇāya
+22 Om Namo [E]Bhagavate [D]Vāsu[E]de[F#m]vaya (Hari)
+
+259|166|E|o|Bhairav|r:Bhairav
+21 [F°]Om Shiva [E]Shambho [F°]Jaya Shiva [E]Shambho
+21 Bhava Bhaya [Am]Hārī Hey Tripu[E]rārī
+11 [F°]Om Shiva [E]Shambho [F°]Jaya Shiva [E]Shambho
+21 [Am]Hey Giri[A°]jāpati Gaṅgā [E]Dhārī
+22 [Dm]Hara Hara Shambho [~F°]Hey Shiva [Am]Shambho
+22 [E]Sambā Sa[Am]dāshiva [F]Sāī Ma[E]heshvara
+
+260|166|F#|o|Bhupali|r:Bhupali
+22 [F#]Om Shivāya [C#]Om Shi[F#]vāya
+22 Shambho Shaṅkara [C#]Om Shi[F#]vāya
+10 Om Shivāya [C#]Om Shi[F#]vāyā
+10 Shambho Shaṅkara [C#]Om Shi[F#]vāya
+22 [F#]Shambho Shaṅkara [C#]Om Shivāya
+22 [F#]Shambho Shaṅkara [C#]Om Shi[F#]vāya (Om)
+
+261|167|Ab|o|Khamaj|r:Khamaj
+22 [Ab]Om Shrī Rām Jai [Db]Rām Jai Jai [Ab]Rām
+11 Om Shrī Rām Jai Rām Jai Jai [Db]Rā[Ab]m
+11 Om Shrī Rām Jai [Db]Rām Jai Jai [Ab]Rām
+10 [Eb]Om Shrī Rām Jai Rām Jai Jai [Gb]Rā[Ab]m
+10 Om Shrī Rām Jai [Db]Rām Jai Jai [Ab]Rām
+11 Sitā [Db]Rām Sītā Rām Sītā [Gb]Rā[Db]m[Ab]
+12 Rādhe [Db]Shyām Rādhe [Eb]Shyām Rādhe [Ab]Shyām
+
+262|167|Db|o|Yaman|r:Yaman
+21 [Db]Pāṇḍuraṅga Viṭṭhale [Ab]Hari Nā[Db]rāyaṇa [Ab]Hari [Eb]Nā[Db]rāyaṇa [Ab]Govin[Db]dā
+21 Pāṇḍuraṅga [Eb]Viṭṭhale [Db]Hari Nārāyaṇa [Eb]Hari Nā[Db]rāyaṇa [Ab]Govin[Db]dā
+21 Pāṇḍuraṅga Viṭṭhale [Ab]Hari Nā[Db]rāyaṇa [Ab]Hari [Eb]Nā[Db]rāyaṇa [Ab]Govin[Db]dā
+22 Sāī Nā[Eb]rāya[~Db]ṇa [~Ab]Govin[Db]dā
+
+263|168|G|o|Gavati|
+21 [G]Pāṇḍuraṅga Viṭṭhalā Jai [D]Pāṇḍari Nāthā [G]Viṭṭhalā
+21 [C]Pāṇḍuraṅga Viṭṭhalā Jai [D]Puṇḍari Kākshā [G]Viṭṭhalā
+11 Pāṇḍuraṅga Viṭṭhalā [~F]Jai [D]Pāṇḍari Nāthā [G]Viṭṭhalā
+21 Viṭṭhalā Jai Viṭṭha[C]lā Purandara [G]Viṭṭhalā
+21 [F]Viṭṭhalā Jai [C]Viṭṭhalā Purandara [G]Viṭṭhalā
+22 [C]Viṭṭhalā Jai [~F]Viṭṭhalā Jai [D]Rakumai [G]Viṭṭhalā
+
+264|168|G||close to Patdeep|r:Patdeep
+21 [Gm]Pannaga [Eb]Shayanā Kāli Ava[Gm]tārā
+21 [Bb]Nārāya[Gm]ṇā Hari [D]Om[Gm]
+21 Parama Ni[Eb]rañjana [Gm]Nīraja [D]Nayanā
+21 [D7]Sāīshvarāya Hari [Gm]Om (Sathya)
+21 [F#°]Mukti Pra[Eb]dāyaka [D]Pāpa Vi[F#°]nāshaka
+11 [D7]Sathya Sanātana [Gm]Tuma Ho
+21 Dīnā [D]Nātha Hey [Gm]Prabhu Parameshvara [D7]Karuṇā Sāgara [Gm]Tuma Ho
+
+265|169|D|o|Bilawal|t:Bilawal
+22 [D]Pāra Karo [~A]Ud[~D]dhāra Karo Prabhu Parthī Pu[~G]rī [~D]Bhaga[A]vān
+21 Hare [A]Rām Rām Rām Ghana Shyām Shyām Shyām Hey [~D]Sāī [~G]Nā[~A]tha Bhaga[D]vān
+21 [D]Dīna Dayā Kārā Karuṇā Mūrti [G]Kaliyuga Avatār [A]Sāī Bhagavān
+01 [G]Kaliyuga Avatār [A]Sāī Bhagavān
+01 [D]Dīna Dayā Kārā Karuṇā Mūrti [G]Kaliyuga Avatār [A]Sāī Bhagavān
+11 [A]Allāh Sāī Buddha Zorāshṭrā [D]Yeshū [A]Kristu Bhaga[D]vān
+10 [A]Yeshū [~G]Kristu Bhaga[D]vān (Sāī)
+
+266|169|Bb||close to Patdeep|r:Patdeep
+21 [Bbm]Parthī Purīshā Sāī [F]Deva
+11 Sthira Chara [Bbm]Vishva Vidātā [F]Nātha
+11 [F]Sthira Chara [Bbm]Vishva Vidātā [F]Nā[Bbm]tha
+22 Dīna Dayāla [F]Anātha [Bbm]Nātha
+22 Bhagavān [Bbm]Sāī Hey Tra[F]ta
+10 Sthira Chara [Bbm]Vishva Vidātā [F]Nātha
+11 [F]Sthira Chara [Bbm]Vishva Vidātā [F]Nā[Bbm]tha
+
+267|170|Eb|o|Yaman Kalyan|r:Yaman
+22 [Eb]Parthī Purī Sāī [Bb]Gopāla [Eb]Bālā
+21 [Bb]Shirḍī Pu[Eb]rī Sāī [F7]Gopāla [Eb]Bālā
+11 Parthī Purī Sāī [Bb]Gopāla [Eb]Bālā
+21 Mīrā [F7]Ke Prabhu Giridhara Go[Eb]pālā
+22 Sāma [Bb]Gāna Priya Sāī Go[Eb]pālā
+
+268|170|Bb|
+21 [Bbm]Parthī Purīsha [Ebm]Prashānti Vāsā [F]Sāī Mu[Bbm]rārī (Hey)
+20 Sāī Mu[F]rārī Sāī Mu[Bbm]rārī Sāī Mu[F]rārī [~Ebm]Sā[~F]ī Mu[Bbm]rārī
+10 Parthī Purīsha Prashānti Vāsā [F]Sāī Mu[Bbm]rārī
+21 [Bb]Hey Hrishīkesha [Gb]Hridaya Ni[F]vāsā Hridaya Ni[Bbm]vāsā
+21 Sāī Mu[F]rārī Sāī Mu[Bbm]rārī Sāī Mu[F]rārī Sāī Mu[Bbm]rārī
+
+269|171|A|o|Pahadi|r:Pahadi
+21 [A]Pārvatī Nandana [E]Gajāna[A]nā
+21 Pashupati [E]Nandana [A]Nirañjanā
+11 Pārvatī Nandana [E]Gajāna[A]nā
+21 Pāhi Pra[~F#m]bho Mam [E]Pāhi Pra[A]sannā
+22 [E]Girijā [~D]Nandana [~E]Shubhāna[A]nā
+
+270|171|Eb|o|Bhupali|r:Bhupali
+22 [~Ab]Pashupati [Eb]Tanayā Bāla Ga[Bb7]jānana
+11 [Bb]Tuma Ho Vighna Vi[Eb]nāsha Ga[Cm]ṇeshā
+11 Tuma [Bb]Ho Vighna Vi[Eb]nāshā
+21 [Eb]Hey Shiva Nandana Pāhi Ga[Ab]jānana
+21 [Eb]Vidyā [Ab]Bud[Bb]dhi Pra[Eb]dātā
+21 [Eb]Maṅgala Kara [Ab]Hey [Eb]Maṅgala Kara [Bb]Hey
+11 [Bb]Sundara Sāī Ga[Eb]ṇeshā Ga[Cm]ṇeshā
+11 [Bb]Sundara Pāhi Ga[Eb]ṇeshā
+
+271|172|C#|o
+22 [C#m]Patita [B]Pāvana [C#m]Rām [F#m]Parthī Pu[B]rīshvara [C#m]Rām
+21 Pāvana Nām [B]Tāraka Nām [A]Pāpa Vi[B]mochana [C#m]Rām
+21 Dānava Bhañjana [B]Rām [E]Dasharatha [B]Nandana [C#m]Rām
+22 Pāvana Nām [B]Tāraka Nām [A]Pāpa Vi[B]mochana [C#m]Rām
+
+272|172|D|o|Bowli|
+21 [D]Praṇamāmī Shrī [Gm]Dur[D]ge Sāī [~D#]Nārāya[D]ṇī
+21 Jaya Jagadambe Devī Bha[Gm]vā[D]nī
+11 Praṇamāmī Shrī [F#]Dur[D]ge Sāī [D#]Nārāya[D]ṇī
+21 Jaya [Dm]Mahishāsura Sam[A]hāriṇī
+22 Mahā [F#]Māyā Duḥkha[D]hāriṇī
+
+273|173|G|o|Puriya Dhanashree and Bhatiyar|r:Puriya Dhanashree
+21 [G]Praṇava Sva[A]rūpa Hari [G]Om [D]Sāī
+20 [G]Nārāya[~G5b]ṇa Hari [~G]Om
+20 Sathya [D]Sāīshva[D#°]rāya Hari [D]Om
+21 [G]Yādavāya [~Ab]Mādha[~G]vāya Govin[~A7]dāya Namaḥ [~G]Om
+21 Paramātma Ru[A7]pāya [Eb]Hari [G]Om
+10 Hari [Eb]Om Hari [G]Om
+11 Hari [Eb]Om Sāī [G]Om
+11 Sathya [D]Sāīshva[Eb]rāya Hari [G]Om
+
+274|173|F#|o
+22 [F#]Hey Prashānti Nilayā Rām Hey Parthī [B]Purī Bhaga[F#]vān
+21 [B]Ahalyoddhāraka [C#]Rām Hey Dashara[F#]the Raghurām
+22 Shrī [E]Rām [B]Jaya [F#]Rām
+22 Shrī Rām Rām [~C#]Rām [~B]Jaya [~F#]Rām
+22 Sāī [B]Rām Rām [C#]Rām Sāī [F#]Rām
+
+275|174|Eb||Basant Mukhari|r:Basant Mukhari
+21 [Eb]Pratah Smaranam [Dbm]Shrī Guru Chara[Eb]ṇam
+21 [Abm]Sāīshā [Eb]Sharaṇam [Db]Shrī Guru [Dbm]Chara[Eb]ṇam
+11 Pratah Smaranam [Dbm]Shrī Guru Chara[Eb]ṇam
+21 Brahmā[Abm]nanda Pra[E]dāyaka [~Dbm]Chara[Eb]ṇam
+01 Pra[Abm]dāyaka [~Dbm]Chara[Eb]ṇam
+22 [Abm]Sharaṇam [E]Sharaṇam [Eb]Sāīsha Charaṇam
+
+276|174|G|o|Todi|r:Todi
+21 [D]Prathama Vandanā [Gm]Gaurī [~Ab]Nan[Gm]dana
+21 Hey Shiva Nandana [Eb]Sāī Ga[Gm]jānana
+11 [D]Prathama Vandanā [Gm]Gaurī [~Ab]Nan[Gm]dana
+21 Eka Danta Guṇavanta Vi[~Eb]nāya[Gm]ka
+21 [Eb]Vighna Harana Shubha [~D#°]Maṅgala [Gm]Charaṇa
+22 Praṇava Svarūpa [Ab]Sāī Ga[Gm]jānana
+
+277|175|C||Bhairavi|r:Bhairavi
+21 [Cm]Prema Mayī Sāī [Fm]Mā [Db]Jñāna Mayī Sāī [Cm]Mā
+11 Jaya [~Eb]Mā Jaya [Db]Mā Jaya [Cm]Mā
+10 Jaya [~Ab]Mā Jaya [Db]Mā Jaya [Cm]Mā
+21 Shiva Shakti [~Ab]Rūpinī [Bb]Sāī [Cm]Mā [Db]Moksha Pradāyinī [Cm]Mā
+22 Jaya [Db]Mā [Bbm]Jaya [Cm]Mā
+21 Jaya [~Eb]Mā Jaya [Db]Mā Jaya [Cm]Mā
+
+278|175|G|oes|Darbari Kanada|r:Darbari Kanada
+11 [Gm]Prema Mudita [~F]Mana Se [~Gm]Kaho [F]Rāma Rāma Rām [Dm]Rāma Rāma [Gm]Rām [F]Rāma Rāma [Gm]Rām Shrī [F]Rāma Rāma [Gm]Rām
+11 Pāpa Ghaṭe [Bb]Duḥkha Miṭe [Eb]Leke [F]Rāma [Gm]Nām
+11 [F]Bhava Samudra [Gm]Sukhada Nāva [F]Eka [~Dm]Rāma [Gm]Nām
+11 Parama Shānti [Bb]Sukha Nidhāna [Eb]Divya [F]Rāma [Gm]Nām
+11 [F]Nirādhāra [Eb]Ko Ā[Gm]dhāra [F]Eka [~Dm]Rāma [Gm]Nām
+11 Mātā Pitā [Dm]Bandhu Sakhā [Eb]Sab Hī [F]Rāma [Gm]Nām
+11 [F]Bhakta Janara [Gm]Jīvana Dhana [F]Eka [~Dm]Rāma [Gm]Nām
+31 Rāma Rāma [F]Rām [~Dm]Rāma Rāma [Gm]Rām [F]Rāma Rāma [Gm]Rām Shrī [F]Rāma Rāma [Gm]Rām
+
+279|176|B|o|Gavati|
+22 [B]Prema Se [F#]Bolo Eka [B]Bār Sāī Rām
+11 Jai Jai [A]Rā[~E]m [F#]Sāī [B]Rām
+22 Bolo [E]Rā[~A]m Sāī [B]Rām
+11 Prema Se [F#]Bolo Eka [B]Bār Sāī Rām
+11 Hey [E]Madhura Ma[~A]nohara [~E]Rām
+11 Hey [A]Mohana Mūrata Rām
+22 Hey [E]Karuṇa [A]Sindhu [B]Rām
+11 Hey [E]Raghupati [B]Rāghava [E]Rām
+21 [B]Hey [E]Patita [B]Pāvana Rām
+11 Jai Jai [A]Rā[~E]m [F#]Sāī [B]Rām
+22 Bolo [E]Rā[~A]m Sāī [B]Rām
+
+280|176|E||Kanada|
+21 [Em]Prema Se Gā[D]o Pāvana [Em]Nām
+21 [A]Rāma Rāma Raghu [Em]Nandana Rāmā
+11 Prema Se Gā[D]o Pāvana [Em]Nām
+10 [A]Jaya Jaya Rāmā [Em]Jaya Raghu [A]Rāmā
+11 Jaya Jaya Rāmā [Em]Jaya Sāī [A]Rāmā
+22 Jaya Sāī [Em]Rāmā [~G]Jaya Sathya [A]Nāmā
+
+281|177|F|ot|Bilawal|t:Bilawal
+21 [F]Puṇyā Nām Pa[Bb]vitra Nām [F]Rāma Nām Sāī Rām
+21 Hare Krishna [Bb]Hare Rām [C]Madhura Nām [F]Sāī Rām
+21 Karuṇa Sindhu [Bb]Sītā Rām [~C]Dīna Bandhu [F]Rādhe Shyām
+22 Hare Krishna [Bb]Hare Rām [C]Madhura Nām [F]Sāī Rām
+
+282|177|B|o|Pahadi|r:Pahadi
+22 [B]Rādhā Mādhava [F#]Gopālanā
+22 [B]Govinda [E]Gopāla [F#]Nārāya[B]ṇā (Sāī)
+22 [B]Nārāyaṇā Sāī Nārāyaṇā
+22 Nārāya[E]ṇā Dīnā [F#]Nārāya[B]ṇā
+22 Nārāya[F#]ṇā Veda Pārāya[B]ṇā
+
+283|177|Bb|o
+21 [Bbm]Rādhā Ramanā Nārāyaṇā
+21 [F]Veda Bharanā Nārāya[Bbm]ṇā
+21 [Bbm]Bhava Bhaya Haranā Nārāyaṇā
+21 [Db]Pāvana [Ab]Charaṇā [Gb]Nārāya[Bbm]ṇā
+11 [Bbm]Nārāyaṇā Hari [F]Nārāyaṇā
+11 [F]Nārāyaṇā Sathya [Bbm]Nārāyaṇā
+22 [Ab]Nārāyaṇā Sāī [Bbm]Nārāyaṇā
+
+284|178|Db|o|Bilawal|t:Bilawal
+22 [Db]Rādhe Govinda Go[Ab]pālā Jaya Govinda Rādhe Go[Db]pālā
+21 [Db]Govinda Govinda [~B]Gopā[~Db]lā
+21 [Gb]Govinda [Db]Govinda [Ab]Gopā[Db]lā (Sāī)
+11 Rādhe Govinda Go[Ab]pālā Jaya Govinda Rādhe Go[Db]pālā
+22 [Db]Krishna Madhusūdha[Gb]nā [Ab]Madhusūdhanā Krish[~Db]na
+22 [Gb]Gopāla [Db]Gopāla [Ab]Gopā[Db]lā (Sāī)
+
+285|178|Eb|o|close to Bilawal|t:Bilawal
+22 [Eb]Rādhe Govin[Cm]dā Jai Jai [Ab]Rādhe [~Bb]Gopā[Eb]lā
+21 Dīnā Nāthā Govin[Bb]dā Anātha Nāthā Gopā[Eb]lā
+11 Rādhe Govin[Cm]dā Jai Jai [Ab]Rādhe [~Bb]Gopā[Eb]lā
+22 Rādhā Lolā Govin[Ab]dā Rāsa Vi[Bb]lolā Gopā[Eb]lā
+22 [Bb]Govindā Jai Govindā Gopālā Jai Go[Eb]pālā
+
+286|179|F#|ot|Jaijaiwanti|r:Jaijaiwanti
+21 [F#m]Rādhe [E]Govinda [B]Krishnā Mu[F#m]rārī
+11 Jaya [F#]Sāī Mukunda Mu[B]rārī
+10 Jaya [F#]Sāī Mukunda Mu[B]rārī
+11 [F#m]Rādhe [E]Govinda [B]Krishnā Mu[F#m]rārī
+21 [F#]Nandā Nandā [~B]Rādhe Go[~F#]vindā
+21 Rādhe Go[B]vindā [C#]Sāī Go[F#]vindā
+22 [F#]Sāī Mukunda Mu[B]rārī (Sathya)
+
+287|179|D||Charukeshi|r:Charukeshi
+21 [D]Rādhe Rādhe Rādhe [Am]Rādhe Go[D]vindā
+21 Rādhe Govinda Bhajo [Am]Rādhe Go[D]pālā
+21 Rādhe Go[Gm]vinda Bhajo [~Cm]Rādhe Go[D]pālā
+11 Rādhe Rādhe Rādhe [Am]Rādhe Go[D]vindā
+22 Muralī Manohara Govindā Hey [Am]Mādhava Murahara [D]Govindā
+22 [Gm]Muralī Manohara Govindā Hey [~Cm]Mādhava Murahara [D]Govindā
+
+288|180|D|o
+21 [D]Rāghava Sundara [Eb5b]Rāma Ra[D]ghū Vara
+21 Parama Pāvanā [Cm6]Hey Jaga [D]Vandana
+10 Rāghava Sundara [Eb5b]Rāma Ra[D]ghū Vara
+21 Patitod[Cm6]dhāraṇa Bhakta Pa[D]rāyaṇa
+21 Rāvana [Cm6]Mardana Vighna [D]Bhañjana
+22 Parthī Purīshvara [Cm6]Sāī Nā[D]rāyaṇa
+
+289|180|B|o|Chandrakauns|r:Chandrakauns
+22 [B]Raghupa[D]te Rāgha[Bm]va Rājā Rāmā
+20 [Bm]O Rājā Rāmā
+02 Patita [C#]Pāvana [~G]Sītā Pa[Bm]the Rāma
+11 [G]Raghupa[A]te Rāgha[Bm]va Rājā Rāmā
+22 [A]Dasharatha Nandana Rājā [Bm]Rāmā
+22 [C]Kaushaliyātmaja Sundara Rāmā
+22 [G]Rāma Rāma Jai [A]Rājā [Bm]Rāmā
+22 [Bm]Rāghava [A]Mohana [Bm]Megha Shyāmā
+22 [Bm]Jai Jai [A]Rām [G]Jai Jai [A]Rām
+12 [Bm]Jai Jai Rām Jai [~G]Jai Rām Jai Jai [~A]Rāma Rāma [~Bm]Rājā Rām
+11 [Bm]Jai Jai Rām Jai [~G]Jai Rām Jai Jai [~A]Rāma Rāma [~Bm]Sāī Rām
+22 Patita [C#]Pāvana [~G]Sītā Pa[Bm]the Rāma
+
+290|181|Bb|o|Maand|
+21 [Bb]Raghupate Shrī Rāma [~Eb]Chandrā [~Bb]Rāghavā Da[F]yāni[Bb]dhe
+21 Raghupate Shrī Rāma [Gm]Chandrā Rāgha[Dm]vā Dayāni[F]dhe[Bb]
+21 Mādhavā Shrī [~F]Rādhike[~Bb]shā Govindā Ha[F]re Krish[Bb]nā
+22 Mādha[Gm]vā Shrī Rādhikeshā Govin[Dm]dā Hare Krish[F]nā[Bb]
+11 Pashupate Shrī Pārva[~Eb]tīshā [~Bb]Shaṅkarā Sa[F]dā Shi[Bb]vā
+22 Pashupate Shrī Pārva[Gm]tīshā Shaṅka[Dm]rā Sadā Shi[F]vā[Bb]
+
+291|181|F#|o|Bilawal|t:Bilawal
+21 [F#]Raghuvīra [C#]Raṇadhīra [F#]Rāma Rāma Rām
+21 [F#]Rāma Rāma Rām
+11 Raghuvīra [C#]Raṇadhīra [F#]Rāma Rāma Rām
+22 Rakhumāī [C#]Viṭṭhalā [F#]Shyāma Shyāma Shyām
+11 Raghuvīra [C#]Raṇadhīra [F#]Rāma Rāma Rām
+22 Sukumāra [B]Sundara [F#]Rāma Rāma Rām
+21 [F#]Rāma Rāma Rām
+11 Sukumāra [B]Sundara [F#]Rāma Rāma Rām
+22 [C#]Shirḍīsha [~A#m]Parthīsha [B]Rāma [F#]Rāma Rām
+06 Jai Jai Rām [C#]Sītā [F#]Rām
+
+292|182|F|o|Bihag|r:Bihag
+22 [F]Rāja Rā[~Bb]jeshvarī [C]Jagan Mohi[F]nī
+21 Jaga[C]dambe Maṅgala [F]Kāriṇī
+11 Rāja Rā[~Bb]jeshvarī [C]Jagan Mohi[F]nī
+21 Jagadoddhārinī [~G7]Vighna Vi[F]nāshinī
+22 [~C]Chira Sukha [~G]Dāyi[~F]nī [C]Sāī [F]Jananī
+
+293|182|C|o|close to Malkauns|r:Malkauns
+22 [Cm]Rakshā Ka[Bb]ro Bhaga[Cm]vān [~Bb]Sathya Sā[Ab]ī [~Bb]Bhaga[Cm]vān
+21 [Cm]Pāhi Dayālu [Eb]Dehi Kripālu
+11 [Ab]Rakshā Ka[Bb]ro Bhaga[Cm]vān [~Bb]Sathya Sā[Ab]ī [~Bb]Bhaga[Cm]vān
+22 Sathya Dharma [Bb]Shānti [Cm]Prema Pradātā
+11 [Fm]Nitya Nirañjana [Gm]Jīvana [Cm]Dātā
+10 [Bb]Nitya Nirañjana [Cm]Jīvana Dātā
+22 Brahma [Bb]Vishṇu Ma[Gm]heshvara [Cm]Rūpā
+22 [Gm]Sathyam Shi[Ab]vam Sunda[Cm]ram
+
+294|183|Ab||Bilawal|t:Bilawal
+22 [Ab]Rāma Hare Sāī [Db]Krishna Ha[Ab]re [~Eb]Sarva Dharma Priya Sāī Ha[~Ab]re
+11 [Ab]Allāh Īshvara Sāī Hare
+11 [Ab]Nānak Yeshu Buddha Hare
+11 [~Ab]Zorāshṭra Ma[Bb7]hāvīra Sāī Hare
+22 [Eb]Sarva Dharma Priya Sāī Hare
+01 [Eb]Rāma Hare Sāī Krishna Hare
+01 [Ab]Rāma Hare Sāī Krishna Hare
+01 [Eb]Rāma Hare Sāī Krishna Hare
+02 [Bb]Rāma Hare Sāī [Eb]Krishna Hare
+01 [Eb]Sarva Dharma Priya [~Bb]Sāī Ha[~Eb]re
+
+295|183|F#||Yaman Kalyan|r:Yaman
+21 [C#]Rāma Krishna [F#]Govinda [B]Nārāyaṇa [C#]Keshavā
+11 [C#]Rādhīkā Ra[B]mana Mādha[F#]vā Jaya [D#m]Raṅgā Devā
+11 [C#]Rādhīkā Ra[B]mana Mādha[F#]vā
+21 [F#]Hare Rāma Hare Krishna [G#]Sāi Rāma Rāgha[F#]vā
+11 [C#]Rādhīkā Ra[B]mana Mādha[F#]vā Jaya [D#m]Raṅgā Devā
+11 [C#]Rādhīkā Ra[B]mana Mādha[F#]vā
+
+296|184|G||close to Natabhairavi (minor scale)|t:Asavari
+21 [Gm]Rāma Krishna Prabhu Tū Jaya [F]Rām Jaya [Gm]Rām
+11 [Dm]Sāī Krishna Prabhu [~F]Tū Sāī [Eb]Rām Sāī [Gm]Rām
+20 Yeshu Pitā Prabhu [Eb]Tū Hey [F]Rām Hey [Gm]Rām
+01 Yeshu Pitā Prabhu [Eb]Tū Jaya [F]Rām Jaya [Gm]Rām
+11 Allāh Īshvara [Eb]Tū [F]Allāh [F#]Ho Ak[Gm]bar
+10 Al[F]lāh [F#]Ho Ak[Gm]bar
+21 Shirḍī Sāī Prabhu Tū Sāī [Eb]Rām Sāī [Gm]Rām
+
+297|184|G|o|Pahadi|r:Pahadi
+21 [G]Rāma Rahīma Ko Bhajane Vāle [C]Tere Pujārī [G]Bābā
+43 Terā [C]Nām Ek Sa[G]hārā
+21 Tumhi Ho Gītā [C]Tumhi Rā[G]māyaṇa Tumhi Ho [~Cm]Veda Pu[~G]rāṇ
+33 Terā [C]Nām Ek Sa[G]hārā
+
+298|185|Ab||Bilawal|t:Bilawal
+21 [Eb]Rām Rām Bhajo Mana Hare Ha[Ab]re
+21 Rām Rām Bhajo Mana [Db]Hare Ha[Ab]re
+01 Sāī Rām Rām Rām [Db]Hare Ha[Ab]re
+01 [Eb]Rām Rām Bhajo Mana Hare Ha[Ab]re
+10 [Eb]Sāī Rām Rām Rām Hare Ha[Ab]re
+10 [Eb]Rām Rām Bhajo Mana Hare Ha[Ab]re
+21 [Ab]Raghupati Rājā [Db]Rāma [~Ab]Rām [~Db]Patita [Ab]Pāvana Shrī Rām [Eb]Rām
+01 [Eb]Rām Rām Rām Rām Hare Ha[Ab]re
+10 [Eb]Hare Rām Rām Rām Hare Ha[Ab]re
+12 Sāī Rām Rām Rām [Db]Hare Ha[Ab]re
+10 Sāī [Db]Hare Ha[Ab]re
+10 Sāī Rām Rām Rāms [Db]Hare Ha[Ab]re
+
+299|186|D|o|mixed Surya|
+21 [D]Rāma [A]Rāma [~Bm]Rām [G]Raghu [A]Nandana Hey Ghana [D]Shyām (Shrī)
+21 Shrī Rām [A]Jaya Rām Jaya Jaya [D]Rām
+21 [A]Shrī Rām Jaya Rām Jaya Jaya Rām
+21 [D]Shrī Rām [~G]Jaya Rām [A]Jaya Sāī [D]Rām
+21 Raghupati Rāghava [A]Rājā [D]Rām
+21 [A]Patita Pāvana [~G]Sītā [D]Rām
+21 [A]Shrī Rām Jaya Rām Jaya Jaya Rām
+22 [D]Shrī Rām Jaya Rām [A]Jaya Sāī [D]Rām
+
+300|186|Ab|o|Bilawal|t:Bilawal
+21 [Ab]Rāma Rāma [Eb]Sāī [Ab]Rāmā
+21 Parthīpurīsha [Eb]Sāī [Ab]Rām
+11 Rāma Rāma [Eb]Sāī [Ab]Rāmā
+21 [Eb]Madhura Manohara [Ab]Sundara [~Db]Nām
+21 [Db]Shyāmala Komala [Eb]Nayanabhi[Ab]rām
+21 Ravikula [Db]Mandala [~Eb]Rājala [Ab]Rām
+22 [Eb]Parama Pāvanā Maṅgala [Ab]Dhām
+
+301|187|Ab|o|Bilawal|t:Bilawal
+22 [Ab]Rāma Sumira Mana [~Gb]Rāma Su[~Ab]mira Mana
+21 Rāma Sumira Mana [Db]Rā[Ab]m
+21 [Ab]Jānakī Vallabha [Db]Dasharatha [Eb]Nandana
+11 Rāma[~Ab]chandra [~Db]Shrī Rām[Eb]
+11 [Eb]Rāma[~Ab]chandra [~Db]Shrī [Ab]Rām
+21 [Eb]Bhaja Mana Sītā [Ab]Rāma Rām [Eb]Bhaja Mana Sītā [Ab]Rām
+21 [Ab]Bhaja Mana Rādhe [Eb]Shyām Shyām Bhaja Mana Rādhe Shyām
+22 [Eb]Bhaja Mana Sāī [Db]Rāma Rām [Eb]Bhaja Mana Sāī [Ab]Rām
+
+302|187|Ab|o|Yaman|r:Yaman
+21 [Ab]Rāsa Vilolā [Eb]Nandalā[Ab]lā
+21 [Eb]Sāī [Ab]Mādhava [Eb]Nandalā[Ab]lā
+11 Rāsa Vilolā [Eb]Nandalā[Ab]lā
+21 Nanda Kishorā [Bb]Nandalā[Ab]lā
+21 [Bb]Navanīta [~Eb]Chora [Ab]Nandalālā (Hey)
+02 [Eb]Nandalā[Ab]lā [~Eb]Sāī Nanda[Ab]lālā
+02 [Bb]Nandalālā [Eb]Sāī [Ab]Nandalālā (Hey)
+
+303|188|Ab|o|Charukeshi|r:Charukeshi
+21 [Ab]Sadā Nirantara [Gb]Hari Guṇa [Ab]Gāo
+21 [Db]Prema Bhakti Se [Ab]Bhajana Sunāo
+11 Sadā Nirantara [Gb]Hari Guṇa [Ab]Gāo
+21 Sāī Nātha Ke [E]Charaṇa Men [Ab]Āo
+21 [E]Mana Mandira Men Dīpa Ja[Ab]lāo
+22 Jīvana [E]Naiyā [Gb]Pāra La[Ab]gāo
+
+304|188|G#|o|Darbari Kanada|r:Darbari Kanada
+22 [G#m]Sadguru [F#]Brahma Sa[D#m]nātana [G#m]Hey
+21 [F#]Parama Da[G#]yāgana [E]Pā[~F#]vana [G#m]Hey
+21 [F#]Janmaja [G#m]Duḥkha Vi[~E]nāshana [G#m]Hey
+21 [F#]Jagadod[D#m]dhārana [D#]Kāraṇa [G#m]Hey
+21 [D#m]Sāī [E]Krishna Ja[F#]nārdhana [G#m]Hey
+01 Ja[G#m]nārdhana Hey
+01 Ja[F#]nārdhana Hey
+01 Ja[G#m]nārdhana Hey
+01 [D#m]Sāī [E]Krishna Ja[F#]nārdhana [G#m]Hey
+11 [B]Bhava [~D#]Bhaya [G#m]Jaladhi [F#]Tārana [G#m]Hey
+11 [D#m]Bhava [D#]Bhaya [G#m]Jaladhi [F#]Tārana [G#m]Hey
+
+305|189|A|o|Naga Gandhari|
+21 Sa[Dm6]hārā [~G]Do Bhaga[Am]vān
+22 Mujhe Dayā Ka[Dm]ro Mujhe [G]Kri[~F]pā Ka[Am]ro
+11 [G]Sunmati [F]Do [G]Bhaga[Am]vān (Sāī)
+11 Sa[Dm6]hārā [~G]Do Bhaga[Am]vān
+11 [Dm]Sadā [~C]Sāth Ra[~F]ho [~G]Hey Bhaga[F]vān
+11 [G]Sadā [Am]Rakshā Ka[G]ro Hey Bhaga[Am]vān
+11 [Dm]Sadā [~Am]Sāth Ra[~F]ho [~G]Hey Bhaga[Am]vān
+11 [G]Sadā [Am]Rakshā Ka[G]ro Hey Bhaga[Am]vān
+21 [G]Shānti Bhakti Prem [F]Do Bhaga[Am]vān
+
+306|189|F#|o|Charukeshi|r:Charukeshi
+21 [F#]Sāī Avatā[D]ra [C#]Yuga Ava[F#m]tārā
+21 [E]Dīna Da[F#]yālā [E]Samkaṭa [F#]Hārā
+12 [F#]Sāī Avatā[D]ra [C#]Yuga Ava[F#m]tārā
+20 [E]Sāī [F#]Brahmā [E]Sāī [F#]Vishṇu
+20 Sāī Ma[D]heshva[F#]rā
+10 Sāī Avatā[D]ra [C#]Yuga Ava[F#]tārā
+10 [E]Sathya [F#]Sāī [E]Prema [F#]Sāī
+10 [E]Saba Dhar[F#]mon Ke [E]Bābā [F#]Sāī
+20 Sāī Para[D]meshva[F#]rā
+
+307|190|C|o
+11 [C]Sāī Bābā Bolo Sāī [F]Bābā [C]Bolo
+22 Nara Hari [F]Rūpa [G]Nārāya[C]ṇa
+11 Sāī Bābā [G]Bolo Sāī Bābā [C]Bolo
+22 Nityā[F]nandam [G]Sacchidā[C]nandam
+11 Sāī Bābā [G]Bolo Sāī Bābā [C]Bolo
+22 Sāī Nātha [F]Ka[G]ruṇā Sāga[C]ra
+11 Sāī Bābā [G]Bolo Sāī Bābā [C]Bolo
+
+308|190|D||Basant Mukhari|r:Basant Mukhari
+21 [D]Sāī Bābā [~Eb]Gīta Su[D]dhā Madhu[Gm]ram [D]Madhu[Gm]ram [Eb]Ānan[D]dam
+21 [Gm]Sāī Bābā Gīta Su[D]dhā Madhu[Gm]ram [D]Madhu[Gm]ram [Eb]Ānan[D]dam
+21 [Gm]Parthī [~Eb]Bā[~D]bā Gīta Su[Gm]dhā [D]Madhuram Madhuram [Eb]Ānan[D]dam
+21 Shirḍī [Gm]Bābā [~Eb]Gīta Su[D]dhā Madhu[Gm]ram [D]Madhu[Gm]ram [Eb]Ānan[D]dam
+
+309|191|D|o|Natabhairavi (minor scale)|t:Asavari
+22 [Dm]Sāī [Bb]Bābā [C]Pra[Dm]ṇām (Sathya)
+11 [Dm]Shirḍī [~Bb]Bābā Pra[C]ṇām
+22 [Dm]O Mere [Bb]Ātmā [C]Rām
+21 [Bb]Le Lo [C]Mere Pra[Dm]ṇām (Sāī)
+11 Sāī [Bb]Bābā [~C4]Pra[Dm]ṇām (Sathya)
+11 Īshvara [~Bb]Allāh [~Dm]Rām
+11 [C]Saba Ke [~Bb]Ghar Sāī [~C]Rām
+11 [Dm]Īshvara [~Bb]Allāh [~Dm]Rām
+11 [C]Saba Ke [~Bb]Ghar Sāī [~C]Rām
+22 [Dm]Pūraṇa Ka[C]ro Mere [Bb]Kām
+11 [Bb]Parama [C]Shānti Priya [Dm]Rām (Hey)
+11 Parama [Bb]Shānti [C]Priya [Dm]Rām (Hey)
+
+310|192|Bb|o
+21 [Bb]Sāī Bābā Terā Nām Sathya [B]Sāī Bābā Terā [Bb]Nām
+21 [Bb]Tū Hī Brahmā [~B]Tū Hī [~Bb]Vishṇu
+21 Tū Hī [B]Nānak Tū Hī [Bb]Yeshu
+21 [Bb]Tū Hī Buddha [~B]Tū Zo[~Bb]rāshṭra
+21 [Bb]Tū Hī [B]Allāh Tū Mahā[Bb]vīr
+21 [Bb]Sab Hai Sāī Bhagavān
+21 [Bb]Sab Hai [~Gb]Sāī Bhaga[~Bb]vān
+01 Sāī Rām Sāī Nām [B]Sāī Bābā Terā [Bb]Nām
+01 Allāh Sāī Terā Nā [B]Maula Sāī Terā [Bb]Nām
+01 Yeshu Sāī Terā Nām [B]Buddha Sāī Terā [Bb]Nām
+02 Sāī Bābā Terā Nām [B]Sāī Bābā Terā [Bb]Nām
+
+311|193|D|o
+21 [D]Sāī [~A]Bhaja[~G]na Bi[~D]nā Sukha [A]Shānti Na[D]hīn
+21 Hari Nāma Binā Ā[G]nanda Na[D]hīn
+11 Prema [C]Bhakti Binā Ud[G]dhāra Na[D]hīn
+11 [A]Guru [D]Sevā Bi[A]nā Nir[G]vāṇa Na[D]hīn
+10 Sāī [~G]Bhajana Bi[~D]nā Sukha [A]Shānti Na[D]hīn
+11 Japa Dhyāna Bi[G]nā Sam[A]yoga Na[D]hīn
+21 [A]Sāī Darisha Bi[D]nā Praj[C]ñāna Na[G]hīn[~D]
+11 [~D]Dayā [A]Dharma Binā Satkarma Nahīn
+21 Bhaga[D]vān Binā Koī [A]Apnā Na[D]hīn
+21 Sāī [C]Nāth Binā Para[G]mātmā Na[D]hīn
+
+312|193|C|o
+21 [C]Sāī Gajānana [G]Vināya[C]ka
+21 Sindhūra [G]Vadana Shrita Jana [C]Pālana
+11 Sāī Gajānana [G]Vināya[C]ka
+22 Ambikā [C]Tanaya [G]Amaradīshvara
+22 [C]Aganita [G]Guṇa Gaṇa Ānanda [C]Dāyaka
+
+313|194|C#|o|Natabhairavi (minor scale)|t:Asavari
+21 [C#m]Sāī Hey Jī[A]van Jī[B]van Sathya [C#m]Sāī
+21 Sāī [B]Mera Jīvan Sa[C#m]hārā
+11 Sāī Hey Jī[A]van Jī[B]van Sathya [C#m]Sāī
+22 Tere Bi[A]nā Sāī [B]Sab Hai An[C#m]dherā
+22 [B]Pāra Karo Mere [C#m]Jīvana Naiyā
+11 Charaṇa La[B]gālo Mujhe [G#m]Sāī Kan[C#m]haiyā
+11 Charaṇa La[A]gālo Mujhe [B]Sāī Kan[C#m]haiyā
+
+314|194|Bb|o|Natabhairavi (minor scale)|t:Asavari
+21 [Bbm]Sāī Hamārā Ham Sāī Ke [Ebm]Aisā [Gb]Prema Ha[Ab]mārā
+21 Sāī [Bbm]Rām [~Gb]Hamā[Ab]rā Sāī [Ebm]Rām Ha[Ab]mā[Bbm]rā
+11 [Bbm]Sathya Sāī Hai Nāma Tumhārā [Ebm]Shirḍī [Gb]Sāī Ava[Ab]tārā
+20 Sāī [Bbm]Rām [~Gb]Hamā[Ab]rā Sāī [Ebm]Rām Ha[Ab]mā[Bbm]rā
+01 [Bbm]Hindu Muslim Sikha Isāī [Ebm]Sabakā [Gb]Pālana [Ab]Hārā
+01 Sāī [Bbm]Rām [~Gb]Hamā[Ab]rā Sāī [Ebm]Rām Ha[Ab]mā[Bbm]rā
+
+315|195|B|o|Shivranjani|r:Shivranjani
+22 [B]Shaila Girīshvara [~G#m]Umā Ma[~B]heshvarā [E]Kāshī Vish[F#]veshvara [~E]Sadā Shi[B]vā
+22 [Bm]Sadāshi[G]va [F#]Sadāshiva
+22 [Bm]Sadāshi[E]va Shambho [Bm]Sadāshi[E]va (Om)
+02 [Bm]Sadāshi[G]va [F#]Sadāshiva
+02 [E]Sadāshi[B]va Shambho [E]Sadāshi[B]va (Om)
+
+316|195|F#|o|Kafi|r:Kafi
+22 [F#m]Sāī Ma[E]hāde[F#m]vā (Sathya)
+21 Parthī Purīshvara [~D]Hey Sāī [C#m]Bābā Maheshvara [F#m]Hey
+11 Sāī Ma[E]hāde[F#m]vā (Sathya)
+11 Nirūpama Guṇa Sa[~A]danā [~B]Sāī [A]Nīraja [B]Dala Naya[F#m]na
+22 Vibhūti Sundara [C#m]Hey Sāī [D]Bābā Ma[E]heshvara [F#m]Hey
+
+317|196|D|
+21 [Dm]Sāī Nāma Hī Madhuram Sāī Rūpa Hī [C]Madhuram [Am]Madhuram Sāī [Bb]Madhuram [Gm]Sāī Sarvam [Dm]Madhuram
+20 [Dm]Sāī Drishyam [D]Madhuram Sāī [Gm]Vāṇī [D]Madhuram
+20 [Dm]Sāī Pāduka Madhuram [C]Sāī Bābā [Dm]Madhuram
+01 [Dm]Shirḍī Nivāsam [D]Madhuram Hey Prashānti [Gm]Nilayam [D]Madhuram
+01 [Dm]Sāī Līlā Madhuram [C]Madhuram Sāī [Dm]Madhuram
+02 Sāī Nāma Hī Madhuram Sāī Rūpa Hī [C]Madhuram [Am]Madhuram Sāī [Bb]Madhuram [Gm]Sāī Sarvam [Dm]Madhuram
+
+318|196|A||Pilu|r:Pilu
+21 [Am]Nārā[F]yaṇa Hari [Am]Om Hari Om Hari Om (Hari)
+21 Sāī [Dm]Nārāyaṇa Hari [E]Om Hari Om Hari Om
+11 Sāī [Am]Nārā[F]yaṇa Hari [G]Om Hari Om Hari [Am]Om
+21 [A]Shāntā Kārā [~Em]Bhujaṅga Shayanā
+21 [A]Padma[F]nābha [G]Hari [A]Om
+22 Sāī [F]Nārāyaṇa Hari [A]Om
+
+319|197|E|o|Pilu|r:Pilu
+22 [Em]Sāī Nārāyaṇa Nārāyaṇa
+21 Sathya Nā[D]rāyaṇa [C]Nārā[Em]yaṇa
+11 Sāī Nā[~C]rāyaṇa [~D]Nārā[~Em]yaṇa
+21 [E]Gaṇa Lolā Prabhu Nā[A]rāyaṇa
+22 [Em]Dīnā [C]Pāla Jaya [D]Nārā[Em]yaṇa
+
+320|197|F|o|Jaunpuri|r:Jaunpuri
+22 [Fm]Sāī Nātha Bhaga[Eb]vān [Db]Sāī [Eb]Nātha Bhaga[Fm]vān
+22 Sathyam Shivam [Ab]Sundaram [Fm]Sāī [Eb]Nātha Bhaga[Fm]vān
+11 Sāī Nātha Bhaga[Eb]vān [Db]Sāī [Eb]Nātha Bhaga[Fm]vān
+22 Buddham [~Db]Sharaṇam [~Fm]Gacchāmī
+22 [Eb]Dharmam Sharaṇam Gacchā[Fm]mī
+22 [Eb]Saṅgam Sharaṇam [~Cm]Gacchāmī
+22 [Fm]Sāīsha [Db]Sharaṇam [Eb]Gacchā[Fm]mī (Sathya)
+
+321|198|Eb|os|Hamsadhwani|r:Hamsadhwani
+11 [Eb]Sāī Nāthā [Bb]Dīnā [Eb]Nāthā Brahma [Bb]Rūpa Sadgu[Eb]ru
+11 Nirākara Hey A[Bb]kāra Sathya Sāī Sadgu[Eb]ru
+11 Sāī Nāthā [Bb]Dīnā [Eb]Nāthā Brahma [Bb]Rūpa Sadgu[Eb]ru
+21 [Eb]Omkāra Sadguru [Bb]Sakala Tū Hī Sadguru
+11 [Eb]Nirvikāra Sadguru Sathya [Bb]Sāī [Eb]Sadguru
+11 Sāī Nāthā [Bb]Dīnā [Eb]Nāthā Brahma [Bb]Rūpa Sadgu[Eb]ru
+21 Nirākara Hey A[Bb]kāra Sathya Sāī Sadgu[Eb]ru
+
+322|198|A|o|Ahir Bhairav|r:Ahir Bhairav
+21 [A]Sāī Om [E]Sāī Om [Dm]Sāī [A]Om
+21 [A]Tana Mana [~Dm]Prāṇa Men [A]Sāī [E]Om[A]
+11 [A]Sāī Om [E]Sāī Om [Dm]Sāī [A]Om
+11 [D]Shayana Sa[E]pana Men [A]Sāī Om
+11 [A]Gagana Pavana Men [D]Sāī [A]Om
+11 [D]Shayana Sa[E]pana Men [A]Sāī Om
+22 Nayana Na[F]yana Men [A]Sāī Om
+22 Janama Ma[~Dm]rana Men [~A]Sāī [E]Om[A]
+
+323|199|F#|o|Patdeep|r:Patdeep
+21 [F#m]Sāī [C#]Prema De [F#m]Shānti De [C#]Ānanda De Bābā [F#m]Prema De
+21 [~C#]Tuma Ho [F#m]Bābā Dayā Ke [C#]Sāgara
+21 [F#m]Tuma Ho Guṇa Mandira Nātha [C#]Nāgara
+11 Ādi A[B]nanta [~C#]Hey [~B]Sathya Sa[C#]nātana
+10 [C#]Ādi A[B]nanta [~C#]Hey [~B]Sathya Sa[A]nātana
+21 [F#m]Alakha Ni[D]rañjana [E]Sāī [~C#]Janār[F#m]dhana
+11 [C#]Sacchidā[~B]nan[~C#]da Pra[F#m]bho Kripā Karo [C#]Prema De [F#m]Shānti De [C#]Ānanda De Bābā [F#m]Prema De
+11 Sāī [C#]Prema De [F#m]Shānti De [C#]Ānanda De Bābā [F#m]Prema De
+
+324|199|C#||mixed Gujari Todi|r:Gujari Todi
+21 [C#m]Sāī Rāmā [D]Hey Ghana [C#m]Shyāmā
+21 Parama Da[A7]yā Ghana Ātmā [C#m]Rāmā
+11 Sāī Rāmā [D]Hey Ghana [C#m]Shyāmā
+21 [A]Shānta Saguṇa Hari [G]Hara Para[A]mātmā
+21 [D]Bhakta Samrakshaka [~E]Dayābhi[F#m]rāmā
+21 [A]Patita [~G]Pāvana [D]Sathya Sāī [A]Rāmā
+22 Shara[Dm]ṇam Sharaṇam [~G]Hey Sāī [A]Rāmā
+
+325|200|C#|o|Natabhairavi (minor scale)|t:Asavari
+22 [C#m]Sāī Rām [F#m]Sāī [C#m]Rām
+21 Sāī [A]Rām [B]Jai Sāī [C#m]Rām
+21 Parthī Pu[~F#m]rīshvara [B]Sāī [C#m]Rām
+11 Sāī Rām [F#m]Sāī [C#m]Rām
+11 Raghupati [A]Rāghava [B]Rājā [C#m]Rām
+11 [F#m]Patita Pāvana [B]Sītā [C#m]Rām
+11 Raghupati [A]Rāghava [B]Rājā [C#m]Rām
+11 [F#m]Patita Pāvana [B]Sītā [C#m]Rām
+22 [B]Īshvara Allāh [C#m]Tere Nām
+11 Sabako [A]Sanmati [B]De Bhaga[C#m]vān
+11 Sabako [A]Sanmati [B]De Sāī [C#m]Rām
+
+326|201|D|t|Darbari Kanada|r:Darbari Kanada
+21 [Dm]Sāī [C]Rām Sāī [Dm]Shyām [Bb]Mere [C]Sāī [Dm]Rām
+20 Mere [C]Sāī Mere [Dm]Bābā Mere [Gm]Prāṇa [C]Nātha [Dm]Rām
+10 Sāī [C]Rām Sāī [Dm]Shyām [Bb]Mere [C]Sāī [Dm]Rām
+21 Mere [C]Sāī Mere [Dm]Rām Mujhe [Bb]Shānti Do Bhaga[C]vān
+21 Mujhe [Bb]Shānti [C]Do Bhaga[Dm]vān
+22 Mere [Gm]Jīva[C]na Mere [Bb]Sāth [Dm]Raho [Bb]Sāī [C]Rām Me[Dm]re
+
+327|201|Eb|o|Puriya Dhanashree|r:Puriya Dhanashree
+22 [Eb]Sāī Sāī [Eb5b]Smarana Ka[Eb]ro
+21 Guru Charaṇa Kamala [Eb5b]Dhyāna Ka[Eb]ro
+11 Sāī Sāī [Eb5b]Smarana Ka[Eb]ro
+21 Keshava [Abm]Mādhava Bhajana Ka[Eb]ro
+22 Sadguru [Eb5b]Sāī Sevā Ka[Eb]ro (Shrī)
+
+328|202|F#|o
+21 [F#m]Sāī [D]Shyāmā [C#]Hey Ghana [F#m]Shyāmā
+21 Gaurī [F#m]Mādhava [D]Maṅgala [C#]Dhāmā
+11 [F#m]Sāī [D]Shyāmā [C#]Hey Ghana [F#m]Shyāmā
+21 [C#m]Jaya Jaya [F#m]Jaya Hey [D]Megha [C#]Shyāmā
+21 [~F#m]Megha [C#m]Shyāmā [D]Megha [A]Shyāmā
+22 [F#m]Jaya Jaya [E]Jaya Vrin[C#m]dāvana [F#m]Dhāmā
+
+329|202|B|o
+21 [Bm]Sāī Shyām [Em]Sāī [Bm]Shyām [G]Sāī [A]Gopā[Bm]lā
+21 Jaya [A]Mādhava Jaya [Em]Keshava Hey [F#]Muralī Gāna Lo[Bm]lā
+11 Sāī Shyām [Em]Sāī [Bm]Shyām [G]Sāī [A]Gopā[Bm]la
+21 [Bm]Panḍarīnātha Pāṇḍuraṅga
+21 [G]Parthī Ni[A]vāsa [F#]Sāī De[Bm]vā
+22 Jaya [A]Mādhava Jaya [Em]Keshava Hey [F#]Muralī Gāna Lo[Bm]lā
+
+330|203|E|o|Sama|
+22 [B]Saṅkaṭa [E]Haranā [A]Shrī Sāī [C#m]Rāma[B]na
+21 Paṅkaja [B]Charaṇā Namo Namo
+22 [E]Vedoddharanā [B]Veṅkaṭa [~E]Rāmana
+11 [E]Lakshmī Nā[~C#m]rāyaṇa Namo Na[B]mo
+11 Sāī Nā[E]rāyaṇa [~C#m]Namo Na[B]mo
+21 [B]Namo Namo [E]Namo Na[~C#m]mo
+22 [B]Paṅkaja [~A]Charaṇā [E]Namo Namo
+
+331|203|B|o|Bhupali|r:Bhupali
+21 [B]Sarva Dharma Priya Devā
+21 [E]Sathya [B]Sāī [E]Devā
+21 [B]Allāh [~F#]Yeshu Buddha [~B]Nānaka
+21 Zorāshṭrā [F#]Mahāvīra [B]Tuma Ho
+21 Rāma Hī [B]Tuma Ho [~E]Krishna Hī [F#]Tuma Ho
+11 [B]Vishvarūpa Tuma Ho
+22 [F#]Vishva[~E]rūpa [~F#]Tuma [B]Ho (Sāī)
+
+332|204|D|ot|Bhairav|r:Bhairav
+22 [Dm]Sathya Dharma [~Bb]Shānti Prema [A]Sab Ko Dījo
+22 Sathya [E]Dharma Shānti Prema Sva[Dm]rūpa Āpa Hain
+22 [Bb]Sathya Dharma Shānti Prema [A]Jīvana Kā [Dm]Marma Hain
+01 [A]Jīvana Kā [Dm]Marma Hain
+01 [A]Jīvana Kā Marma Hain
+01 [A]Jīvana Kā [Dm]Marma Hain
+01 [Bb]Sathya Dharma Shānti Prema [A]Jīvana Kā [Dm]Marma Hain
+11 [Dm]Gurudev Guru[Db]dev
+11 [Bb]Gurudev Guru[A]dev
+
+333|204|E|o|close to Darbari Kanada|r:Darbari Kanada
+21 [Em]Sathya Dharma Shānti Prema Svarūpā [D]Prashānti Nilāyā [Em]Devā
+21 Rāma Ho [C]Krishna Ho [D]Sāī Rāma [Em]Devā
+11 Shiva [G]Shakti Svarūpa [A]Bābā Hey [C]Dīna Pha[D]lana [Em]Bābā
+11 Hey [E]Prashānti Nilāyā [A]Bābā Hey [C]Pūranāva[D]tāra [Em]Bābā
+21 Allāh Ho [C]Maulā Ho [D]Sāī Rāma [Em]Devā
+
+334|205|Eb|o|Bhupali|r:Bhupali
+22 [Eb]Sathyam [Bb]Jñānam A[Ab]nantam [Eb]Brahmā
+21 Sathyam Jñānam A[Ab]nantam [Eb]Brahmā
+21 Sathyam [~Eb]Jñānam A[Bb]nantam Brahmā
+11 [Eb]Sathyam Brahmā
+11 [Eb]Jñānam [Bb]Brahmā
+22 [Bb]Anantam Brahmā
+
+335|205|A|ot|close to Harikamboji (Khamaj scale)|t:Khamaj
+21 [A]Sathya Nārāyaṇa Govinda Mādhava Sāī [G]Nārāyaṇa Govinda [A]Keshava
+21 Sathya [D]Nārāyaṇa Govinda [~A]Mādhava Sāī [G]Nārāyaṇa Govinda [A]Keshava
+11 Hare [D]Krishna Hare [A]Krishna Hare [G]Krishna Hare [A]Hare
+10 Hare [D]Rāma Hare [A]Rāma Hare [G]Rāma Hare [A]Hare
+
+336|206|G||Bhairavi|r:Bhairavi
+21 [Gm]Sathya Sāī [~F]Smara[~Gm]ṇam Smaraṇam [Eb]Parthī [F]Sāī Smara[Dm]ṇam
+21 [Gm]Tribhuvana Pālaka [F]Sāī Ma[Gm]hesha [Eb]Sathya [F]Sāī Smara[Gm]ṇam
+21 Shrī Guru Charaṇam [~Dm]Bhava Duḥkha [Gm]Haraṇam
+21 [F]Sathya [Eb]Sāī Smara[Gm]ṇam Smaraṇam
+11 [Eb]Sathya [F]Sāī Smara[Gm]ṇam
+11 Sathya [Eb]Sāī [~F]Smara[Gm]ṇam
+
+337|206|G#|s|Bhairavi|r:Bhairavi
+21 [G#m]Sathya Sanātana Nitya Nirañjana [E]Bhakta Pa[F#]rāyana [D#m]Nārāya[G#m]ṇa
+21 Govinda [~D#m]Govinda [~E]Nārāya[G#m]ṇa
+21 [E]Govinda [F#]Govinda [G#m]Nārāyaṇa
+21 [E]Nārāyaṇa Sāī [G#m]Nārāyaṇa
+21 [C#m]Parthī Pū[E]randara [F#]Nārāya[G#m]ṇa (Puṭṭā)
+22 Govinda [D#m]Govinda [~E]Nārāya[G#m]ṇa
+
+338|207|F|o|Bilawal|t:Bilawal
+21 [F]Sathya Svarūpinī Mā Sāī Prema Sva[Bb]rūpinī [C]Mā
+21 [C]Ānanda Dāyinī Hridaya Vihārinī Parthī Nivāsinī [F]Mā (Pāra)
+21 [C]Vighna Vināshinī [F]Bhava Bhaya Hārinī [C]Kālī Kapālinī [F]Mā
+21 Hey Tribhuvana Dhārinī [Bb]Maṅgala Kārinī [F]Moksha Pra[C]dāyinī [F]Mā
+21 [C]Ānanda Dāyinī Hridaya Vihārinī Parthī Nivāsinī [F]Mā (Pāra)
+
+339|207|C||Bhupali|r:Bhupali
+21 [C]Shambho Mahāde[~Am]vā Shiva [~G]Shambho Mahāde[C]vā
+21 Sāmba Sadāshiva [~Am]Sāī Shaṅkara [G]Shambho Mahāde[C]vā
+21 [F]Hara Hara Hara Shambho [C]Bhava [~F]Bhaya Hara [~G]Hara Sham[C]bho
+21 [F]Shiva Shiva Shiva Sham[~Am]bho Sathya [G]Sāīshvara Sham[C]bho
+
+340|208|G|o|Basant Mukhari|r:Basant Mukhari
+21 [Cm]Shambho Murāre [G]Shaṅkara Murāre
+21 [G]Mura Hara Pāṇī [Ab]Dhara Shaṅkara Mu[Cm]rāre
+22 Shambho Mu[G]rāre [Cm]Shaṅkara Mu[G]rāre
+22 [G]Mura Hara Pāṇī [Ab]Dhara Shaṅkara Mu[Cm]rāre
+
+341|208|A|o|Jansammohini|r:Jansammohini
+21 [A]Shambho Shaṅkara [G]D[D]e[A]vā
+11 Bhole Bābā [G]Mahāde[A]vā
+11 Sāī Bābā [G]Mahāde[A]vā
+32 [G]Pāhi Pra[A]bho [G]Sharaṇam [A]Devā
+11 Bhole Bābā [G]Mahāde[A]vā
+11 Sāī Bābā [G]Mahāde[A]vā
+12 [G]Hara Hara [A]Gaṅge [G]Mahāde[A]vā
+11 [G]Hara Hara Gaṅge Mahādevā
+22 [A]Hara Hara Gaṅge [G]Mahāde[A]vā
+11 Bhole Bābā [G]Mahāde[A]vā
+11 Sāī Bābā [G]Mahāde[A]vā
+
+342|209|C|o|Bhimpalasi|r:Bhimpalasi
+22 [Cm]Shambho Shaṅkarā Shiva [Eb]Shambho Shaṅka[Cm]rā
+21 [Eb]Shambho Shaṅkara [Cm]Samba Sadāshiva [Bb]Shambho Shaṅka[Cm]rā
+22 [Cm]Parthī Nāyakā Para[Bb]meshā Pāhi [Eb]Mā
+11 [Bb]Pārvatī Nāya[~Eb]kā Para[Cm]meshā Pāhi Mā
+11 Paramesha [~Bb]Pāhi [~Cm]Mā
+11 [Bb]Pārvatī Nāyakā Para[Cm]mesha Pāhi Mā
+22 [Ab]Shambho [Eb]Shaṅkarā [Bb]Samba Sa[Cm]dāshiva [Bb]Shambho Shaṅ[Cm]karā
+
+343|209|Db|o|Pahadi|r:Pahadi
+21 [Db]Shambho Shi[Gb]va Shaṅka[Db]rā
+21 Gaṅgā Dha[Ab]ra Hara [Gb]Gaurī Shi[Db]vā
+11 Shambho Shi[Gb]va Shaṅka[Db]rā
+22 Hara Hara Mahādeva [Gb]Kailāsa [Db]Vāsā
+22 Paramesha [~Bbm]Parthīsha [Gb]Pāhi Pra[Db]bho
+
+344|210|Ab|o
+21 [Ab]Shambhu Ku[Db]mārā [Ab]Gaurī [Gb]Tanaya
+11 [Ab]Gajāna[Gb]na Sada[Ab]ya Jaya Jaya
+10 Gajāna[Gb]na Sada[Ab]ya
+21 Varada Gaṇesha [Dbm]Dhurita Vi[Ab]nāshā
+21 [Ab]Praṇava[Gb]kāra [Ab]Nātha [Db]Sadaya
+11 [Ab]Gajāna[Gb]na Sada[Ab]ya Jaya Jaya
+11 Gajāna[Gb]na Sada[Ab]ya
+
+345|210|Ab|ot|Bhupali|r:Bhupali
+22 [Ab]Shaṅkara Sadāshiva [Eb]Chandra Shekha[Ab]rā
+21 Chandra Shekha[~Fm]ra [Eb]Sāī Shaṅka[Ab]rā
+11 Shaṅkara Sadāshiva [Eb]Chandra Shekha[Ab]rā
+21 [Db]Nīlakanṭha Shula Dhārī Sāī Shaṅkarā
+21 [Ab]Bhalā Netra Tripurārī Sāī Shaṅkarā
+22 Chandra Shekha[~Fm]ra [Eb]Sāī Shaṅka[Ab]rā
+
+346|210|Eb|o|Malkauns|r:Malkauns
+22 [Ebm]Shaṅkara Shaṅkara Shaṅkarā
+21 Shaṅka[Abm]rā Abha[B]yaṅka[Ebm]rā
+22 [Ebm]Pāhi Mām Kripākarā
+22 Pāhi [Abm]Mām Sā[B]īshva[Ebm]rā
+
+347|211|D|o|Kirwani|r:Kirwani
+21 [Dm]Shaṅkara [C]Shaṅkara [Bb]Shaṅkara [A]Shaṅkara [Dm]Shambho [Bb]Shaṅka[Dm]ra
+21 [Dm]Shiva Shambho [A]Hara Shambho [Dm]Shiva Shiva [Bb]Shiva Sham[A]bho
+21 [Dm]Shiva Sham[A]bho [Gm]Hara [Dm]Shambho
+21 Shambho [~F]Shaṅkara [A]Sāī [Dm]Shyām
+21 Shaṅkara [C]Shaṅkara [Bb]Shaṅkara [A]Shaṅkara [Dm]Sham[Bb]bho Shaṅka[Dm]ra
+22 [Dm]Trishūla [~Bb]Dhā[~Dm]rī [A]Trinetra Dhārī
+21 [Dm]Shiva Sham[A]bho [Gm]Hara [Dm]Shambho
+21 Shambho [~F]Shaṅkara [A]Sāī [Dm]Shyām
+
+348|211|G||Ahir Bhairav|r:Ahir Bhairav
+21 [Gm]Shaṅkara [~F]Shiva [~Gm]Shaṅkara [~F]Shiva [~Gm]Shaṅkara Shambho
+21 [G]Shaṅkara Shiva Shaṅkara Shiva [Cm]Shambho Mahāde[~Eb]va
+11 [Gm]Shaṅkara [~F]Shiva [~Gm]Shaṅkara [~F]Shiva [~Gm]Shaṅkara Shambho
+21 [G]Ḍama Ḍama Ḍamarū Bha[Eb]je Shaṅkara [F]Ghaṇa Ghaṇa Ghaṇṭā Bha[G]je
+22 Hara Bhole Nātha Sham[C]bho Hara [D]Sāī [Eb]Nātha Sham[G]bho
+
+349|212|Db|o|Bageshri|r:Bageshri
+22 [Db]Sharaṇam [Gb]Shara[Db]ṇam Sāīsha [Gb]Shara[Db]ṇam
+22 [Db]Shrī Guru Māma Guru [B]Sadguru Sāī Guru
+11 [Db]Sharaṇam [Gb]Shara[Db]ṇam Sāīsha [Gb]Shara[Db]ṇam
+21 Parthī Pu[Abm]rīshām [B]Sāī Go[Db]pālam
+02 [Db]Sāī Gopālam
+01 [Gb]Sāī Gopālam
+01 [Db]Sāī Gopālam
+01 Parthī Pu[Abm]rīshām [B]Sāī Go[Db]pālam
+22 Shānti Ni[B]vāsam Gurudeva [Db]Charaṇam
+
+350|212|F#|o|Pahadi|r:Pahadi
+21 [F#]Sharaṇam Sharaṇam Pāhi Ga[C#]jānanam
+21 [B]Vighna Vi[C#]nāshaka Ghana [F#]Nātham
+21 Buddhi Pradāyaka [G#]Sāī Ga[B]jāna[F#]nam
+21 Asura Ni[B]khanḍana [C#]Pāhi Ga[F#]jānanam
+21 Pāhi Ga[C#]jānanam [B]Pāhi Ga[F#]jānanam
+20 Sāī Ga[C#]jānanam [B]Sāī Ga[F#]jānanam
+22 [B]Vighna Vi[C#]nāshaka Ghana [F#]Nātham
+
+351|213|G|o|Natabhairavi (minor scale)|t:Asavari
+21 [Gm]Shirḍī Ke [Eb]Sāī [F]Parthī Ke [Gm]Bābā
+21 Tuma Ho Ha[Eb]māre [F]Pyāre Sāī [Gm]Bābā
+11 Shirḍī Ke [Eb]Sāī [F]Parthī Ke [Gm]Bābā
+21 Prema Ma[Eb]ya Sāī [F]Prema Pra[Gm]dātā
+21 [Bb]Ishvaramba [~Eb]Nandana [F]Jagat Pari[Gm]pālā
+22 [Eb]Pāpā Vi[Gm]nāshaka [F]Pa[~Eb]rama Kri[Gm]pālā
+
+352|213|G#|o|Darbari Kanada|r:Darbari Kanada
+21 [G#m]Shirḍī Sāī [F#]Dvārakā Māī [E]Prashānti [F#]Vāsī [G#m]Sāī Rām
+20 Sāī Rām [F#]Sāī Rām [E]Eka [F#]Nām Sundara [G#m]Nām
+10 Shirḍī Sāī [F#]Dvārakā Māī P[E]rashānti Vāsī [G#m]Sāī Rām
+21 Allāh [~F#]Īshvara [~G#m]Sāī Rām
+21 [C#m]Parthī Puri Ke [~E°]Hey Bhagavān
+11 [G#m]Dayā Karo [F#]Dayā Karo [E]Dayā Ka[F#]ro [G#m]Hey Bhagavān
+11 Dayā Karo [F#]Kripā Karo [E]Rakshā Ka[F#]ro [G#m]Hey Bhagavān
+
+353|214|D|o|Pahadi|r:Pahadi
+21 [D]Shirḍī Sāī Parthī Sāī Ha[G]mako [D]Dījo Premāmri[G]ta Dhā[A]rā [D]Premām[A]rita Dhā[D]rā
+22 Tava Sevā Kī A[G]vasara Dījo Sathya [A]Sāī Mahā[D]dev
+21 [Em]Ganāmrita Me [F#m]Bhāva Bhī [Bm]Dījo [A]Prema [~F#m]Sāī Bhaga[~D]vān[~Bm] [~E]Prema [~A]Sāī Bhaga[~D]vān
+
+354|214|F#|o|Yaman Kalyan|r:Yaman
+21 [F#]Sītā Rāma [B]Shrī Raghu [C#]Rāma
+11 [C#]Dashara[F#]the Hey [C#]Saragā[F#]ma
+10 [C#]Dashara[F#]the Hey [C#]Jaya Rā[F#]ma
+22 [F#]Atmā Rāma [G#7]Aganita Guṇa Rāma
+20 [C#]Pāvana [F#]Nāma [C#]Bala Rā[F#]ma
+02 [C#]Pāvana [F#]Nāma [C#]Saragā[F#]ma
+
+355|215|B|o|Miyan ki Malhar|r:Miyan ki Malhar
+21 [Bm]Shiva Hara [D]Hey [A]Hara Shiva [Bm]Hey
+21 [A]Samba Sadāshiva [F#m]Shiva [F#]Hara [Bm]Hey
+21 Hara Hara Hara [~A]Hara [D]Mahāde[Bm]va
+22 [F#]Pārvatī [Bm]Rāmanam [A]Sadāshi[Bm]va
+21 Nāmami [A]Shaṅkara [G]Tava [A]Chara[Bm]ṇam
+22 Bhavānī [A]Shaṅkara [F#m]Tava [F#]Shara[Bm]ṇam
+
+356|215|D|o|close to Malkauns|r:Malkauns
+21 [Dm]Shiva Maheshvarā Shiva Maheshvarā Shiva [Bb]Maheshvarā Sāī [Dm]Rām
+21 Shiva [~F]Maheshva[~Bb]rā [~Dm]Shiva [C]Shaṅkarā [Dm]Shiva [C]Mahāde[~Bb]vā [~C]Sāī [Dm]Rām
+11 Kailāsa Vāsā [~C]Mahāde[~Dm]vā
+11 [C]Jagadīshvara [Dm]Sāī Mahādevā
+11 Kailāsa Vāsā [~C]Mahāde[~Dm]vā
+11 [C]Jagadīshvara Sāī [Dm]Mahādevā
+22 Tribhuvana [~Bb]Pāla Bābā [C]Sāī De[Dm]vā (Om)
+
+357|216|F#|o|Dhani|r:Dhani
+22 [F#m]Shiva Om Shiva [E]Om Shiva [D]Om [E]Sāī [F#m]Om
+21 Shiva Om Shiva [E]Om Shiva [Bm]Om [C#m]Sāī [F#m]Om
+11 Shiva Om Shiva [E]Om Shiva [D]Om [E]Sāī [F#m]Om
+10 [F#m]Bhakta Janon Ke Bhakton Ke Prāṇ Hain Sāī Nātha Shiva [Bm]Om
+10 [Bm]Bhakta Janon Ke Bhakton Ke Prāṇ Hain Sāī Nātha Shiva [F#m]Om
+10 [F#m]Prema Pradāyaka Shānti Pradāyaka Sāī Nātha Shiva [Bm]Om
+10 [Bm]Prema Pradāyaka Shānti Pradāyaka Sāī Nātha Shiva [F#m]Om
+20 [F#m]Jai Jai [D]Jai [~E]Shiva [~F#m]Om
+
+358|216|A||Yaman Kalyan|r:Yaman
+22 [A]Shiva Shambho Shambho Shiva [D]Shambho Mahāde[E]vā
+21 [B]Hara Hara Hara Hara Mahāde[E]vā Shiva [D]Shambho Mahāde[A]vā
+22 [E]Halā Hala Dhara [A]Shambho [E]Anātha Nātha [A]Shambho
+21 Hari Om Hari [B]Om Hari [D]Om [E]Namaḥ Shi[A]vāya
+22 Hari Om Om Om Hari [B]Om Hari [D]Om [E]Namaḥ Shi[A]vāya
+
+359|217|F|o|Natabhairavi (minor scale)|t:Asavari
+22 [Db]Shambho Ma[Eb]hāde[Fm]vā (Shiva)
+11 [Cm]Shambho Mahādevā
+11 Shiva [Db]Shambho Ma[Eb]hāde[Fm]vā
+22 [Eb]Chandra Ka[Fm]lādhara [Db]Gaṅgādha[Eb]ra Shiva
+22 [Db]Gaurī Va[Eb]ra Sunda[Fm]ra (Hara)
+12 [Fm]Hara Hara [~Db]Hara Sham[~Fm]bho (Om)
+11 [Cm]Shiva Shiva Shiva Shambho
+11 Hara [Bb]Sāī [Eb]Nātha Sham[Fm]bho
+11 Hara [Bb]Bhole [Eb]Nātha Sham[Fm]bho
+
+360|217|C#|o
+22 [C#m]Shiva [A]Shaṅka[C#m]ra Shashi [D]Shekha[C#m]ra
+22 Sar[B]veshva[C#m]ra Sā[Bm]īshva[C#m]ra
+21 Shiva [A]Shaṅka[C#m]ra Shashi [D]Shekha[C#m]ra
+22 Hara Hara [~A]Shaṅkara [~G#m]Sadāshi[~C#m]va
+22 [A]Hara Hara [~C#m]Shaṅkara [~G#m]Sadāshi[~C#m]va
+22 [F#m]Shiva Shiva [B]Shiva Shiva [G#m]Shirḍīshva[C#m]ra
+
+361|218|Ab|o|Natabhairavi (minor scale)|t:Asavari
+22 [Abm]Shiva Shaṅkara Shiva [Gb]Shaṅkara Shiva [E]Shaṅkara [Gb]Rūpa Maheshvara [Abm]Sāī
+22 Shiva Shaṅkara [Gb]Shaṅkara [Abm]Shaṅkara Sāī
+22 [Abm]Omkāra Priya [Gb]Shiva [~Dbm]Shaṅkara [~Eb]Sāī
+11 [Gb]Kailāsa [Abm]Priya [E]Shiva [Gb]Shaṅkara [Eb]Sāī
+11 [Abm]Omkāra Priya [Gb]Shiva [~Dbm]Shaṅkara [~Eb]Sāī
+21 [Dbm]Kailāsa Priya Shiva Shaṅkara [Ebm]Sāī
+11 [Db]Nātha Jana Priya Shiva [B]Shaṅ[Gb]kara [Abm]Sāī
+11 [Gb]Nātha Jana Priya Shiva [~E]Shaṅ[~Gb]kara [Abm]Sāī
+11 [Abm]Om Shaṅkara Sāī
+22 Shaṅkara [Gb]Shaṅkara [E]Shaṅkara [Abm]Sāī (Shiva)
+
+362|218|F|o|close to Harikamboji (Khamaj scale)|t:Khamaj
+21 [F]Shiva Shiva Shambho [C]Hara Hara [F]Shambho Sāī [Eb]Shambho [F]Shaṅkara
+21 [Cm]Vyāghram[F]bara Dhara Vibhūti Sundara [Cm]Sāī [F]Shambho [Eb]Shaṅka[F]ra
+21 [F]Chandra Ka[C]lādhara [Bb]Shaṅkara [F]Gaṅgā Ja[C]ṭādhara [Bb]Shaṅkara
+21 [Eb]Tāṇḍava Priyakara [Bb]Naṭana Manohara [F]Hala Hala Dhara Shaṅkara
+22 [Eb]Vyāghram[F]bara Dhara Vibhūti Sundara [Cm]Sāī [F]Shambho [Eb]Shaṅka[F]ra
+
+363|219|F#|o|Harikamboji (Khamaj scale)|t:Khamaj
+22 [F#]Shiva Shiva Shambho [~E]Tāṇḍava [~F#]Priyakara
+22 [G#m]Bhava Bhava Bhairava [C#]Bhavānī [F#]Shaṅkara
+21 Shiva Shiva Shambho [~E]Tāṇḍava [~F#]Priyakara
+11 Hara Hara Bam Bam [B]Bholā Ma[F#]heshvara
+11 [B]Bholā Ma[F#]heshvara
+11 [F#]Hara Hara Bam Bam [E]Bholā Ma[F#]heshvara
+22 [B]Ḍama Ḍama Ḍamarū [C#]Naṭana Ma[F#]nohara
+22 [C#]Sathyam Shivam [B]Sāī [F#]Sundaram
+
+364|219|D|o|Bihag|r:Bihag
+21 [D]Shiva Shiva Shaṅkara [E]Hara Para[D]meshvara
+21 [D]Bala Gaṅgā Dhara [G]Sāī
+11 [D]Shiva Shiva Shaṅkara [E]Parthī Pu[D]rīshvara
+11 Shiva Shiva Shaṅkara [A]Parthī Pu[D]rīshvara
+21 [D]Nātha Shiva [~A]Shaṅkara [G]Sāī[~A]
+21 [D]Bala Gaṅgā Dharā [G]Sāī
+
+365|220|G|o|Madhmad Sarang|r:Madhmad Sarang
+22 [Gm]Shiva Shiva [F]Shiva Shiva [Gm]Shivāya Namaḥ Om
+21 [F]Hara Hara [Gm]Hara Hara [~Bb]Harāya [Gm]Namaḥ Om
+11 Shiva Shiva [F]Shiva Shiva [Gm]Shivāya Namaḥ Om
+21 Alakha Nirañjana [~Eb]Bhava Bhaya [~F]Bhañ[~Gm]jana
+22 [F]Sāīshvarāya Namaḥ [Gm]Om (Sathya)
+21 [F]Praṇava Svarūpa [Gm]Parameshvara
+22 [F]Parthīshva[Eb]raya Namaḥ [Gm]Om (Puṭṭā)
+
+366|220|C|o|close to Bilawal|t:Bilawal
+21 [C]Shiva Shiva Shivāya [G]Namaḥ Om
+21 [C]Bhava Bhava [G]Bhavāya [C]Namaḥ Om
+21 Shirḍī Purīshvara [G]Shambho [~C]Shaṅkara
+21 [F]Hara Hara [G]Harāya [C]Namaḥ Om
+21 Parthī Shivāya [~D]Namaḥ [~C]Om
+21 [F]Sāmba Shivāya [C]Namaḥ [F]Om
+21 [C]Parthī Purīshvara [G]Shambho [~C]Shaṅkara
+22 [F]Hara Hara [G]Harāya [C]Namaḥ Om
+
+367|221|C|o|close to Bhupali|r:Bhupali
+21 [C]Shivāya Namaḥ Shiva [F]Shivāya Namaḥ Shiva [G]Shivāya Namaḥ Om Namaḥ Shi[C]vāya
+22 Shivāya [F]Namaḥ Shiva [G]Shivāya [C]Namaḥ Shiva
+22 Shivāya Namaḥ Om [G]Namaḥ Shi[C]vāya
+
+368|221|A|o|Mishra Shivranjani|r:Mishra Shivranjani
+21 [Am]Shivāya [D]Para[E]meshvarāya [D]Chandra[~E]shekharāya [D]Namaḥ [E]Om[Am]
+11 Bhavāya Guṇa[E]sambha[Am]vāya [D]Shiva [E]Tāṇḍavāya Namaḥ [Am]Om
+21 [Am]Shivāya Pa[~C°]ra[~Am]meshva[~F]rā[~Am]ya Chand[~C°]ra[~Am]she[~F]kha[~Am]rāya Namaḥ Om
+21 Bhavāya Guṇa[E]sambha[Am]vāya [D]Shiva [E]Tāṇḍavāya Namaḥ [Am]Om
+
+369|222|D|ot|Darbari Kanada|r:Darbari Kanada
+22 [Dm]Shrī Gaṇesha Shrī Ga[~Am]ṇesha Shrī Ga[C]ṇesha [Dm]Pāhi Mām
+22 [~F]Jaya Gaṇesha [C]Jaya Gaṇesha [Dm]Jaya Gaṇesha Rakshā Mām
+22 [C]Shrī Gaṇesha [Dm]Pāhi Mām [C]Jaya Gaṇesha [Dm]Rakshā Mām
+22 Jaya Gaṇesha [C]Jaya Gaṇesha [~Bb]Jaya Gaṇesha [Dm]Rakshā Mām
+
+370|222|Db|o|Kalavati|r:Kalavati
+21 [Db]Shrī Ga[Gb]ṇesha Vināyakā
+21 [Db]Vighna Vināshaka [Gb]Vināya[Db]kā
+21 Maṅgala [B]Dāyaka [Db]Vināyakā
+22 [B]Bhava Bhaya [Db]Nāshā [Gb]Vināyakā
+22 [Db]Parthī Purīshvara [Gb]Vināya[Db]kā
+
+371|223|B|o|Bhairavi|r:Bhairavi
+22 [Bm]Shrī Hari Bol [Em]Shrī Hari Bol [Bm]Mukunda [Em]Mādhava [G]Hari [C]Hari [Bm]Bol
+11 Eka Prabhu Se [F#m]Amrita Gā[Bm]o Prema Se Bolo [F#m]Jai [C]Sāī [Bm]Rāma
+11 Prema Se Bolo [F#m]Jai [C]Sāī [Bm]Rām
+10 Eka Prabhu Se [F#m]Amrita Gā[Bm]o Prema Se Bolo [F#m]Jai [C]Sāī [Bm]Rām
+11 Shrī Hari Bol [Em]Shrī Hari Bol [Bm]Mukunda [Em]Mādhava [G]Hari [C]Hari [Bm]Bol
+11 Hari Nāma Se [F#m]Prabhu Guṇa Gā[Bm]o Dina Dina Hara Hara [F#m]Hari [C]Hari [Bm]Gāo
+11 Dina Dina Hara Hara [F#m]Hari [C]Hari [Bm]Gāo
+11 Hari Nāma Se [F#m]Prabhu Guṇa Gā[Bm]o Dina Dina Hara Hara [F#m]Hari [C]Hari [Bm]Gāo
+01 Shrī Hari Bol [Em]Shrī Hari Bol [Bm]Mukunda [Em]Mādhava [G]Hari [C]Hari [Bm]Bol
+01 Mukunda [Em]Mādhava [G]Hari [C]Hari [Bm]Bol
+
+372|224|Ab|o|Puriya Dhanashree|r:Puriya Dhanashree
+21 [Ab]Shrī Hari Jaya Hari Nanda Mu[Dbm]kunda Ha[Ab]ri
+01 Nanda Mu[Dbm]kunda Ha[Ab]ri
+01 Shrī Hari Jaya Hari Nanda Mu[Dbm]kunda Ha[Ab]ri
+22 Rādhā Rāmana Hari [Eb°]Nārāya[Ab]ṇā
+10 Shrī Hari Jaya Hari Nanda Mu[Dbm]kunda Ha[Ab]ri
+10 Rādhā Rāmana Hari [Eb°]Nārāya[Ab]ṇā
+22 Nārāyaṇā Hari [Dbm]Nārāya[Ab]ṇā
+22 Nārāyaṇā Sāī [Dbm]Nārā[Ab]yaṇā
+
+373|224|C|ot|Malayamarutham|
+21 [C]Shrī Kare Kri[Db]pā Ka[C]re Kshemam Ka[Bbm]re Sāīshva[C]re
+21 Shaṅkare Abhayaṅkare Shu[Bb]bham Ka[C]re Sāīshvare
+10 Shrī Kare Kri[Db]pā Ka[C]re Kshemam Ka[Bbm]re Sāīshva[C]re
+21 Tāṇḍava Keli Priya Kare [Db]Bhairavī Pralayam Ka[C]re
+22 [F]Sarveshvari [Bb]Sunda[C]re Da[~Bb]yā Ka[C]re Ma[Db]heshva[C]re
+
+374|225|A|o|Todi|r:Todi
+21 [Am]Shrī Lakshmī [Bb]Rama[Am]na [Ab]Nārāya[Am]ṇa
+22 [Am]Nārāya[~Ab]ṇa Veda [F7]Parāyaṇa
+11 [Am]Shrī Lakshmī [~Bb]Rama[~Am]na [Ab]Nārāya[Am]ṇa
+11 Bhava [~Bb]Bhaya [~Am]Harana [Bb]Vandita [Am]Charaṇa
+11 [Bb]Vandita [Am]Charaṇa
+11 Bhava [~Bb]Bhaya [~Am]Harana [Bb]Vandita [Am]Charaṇa
+11 [Bb]Alakha Ni[~Gm]rañjana [~C]Nārāya[Dm]ṇa
+11 Sāī [Bb]Nārāya[Dm]ṇa
+11 [Bb]Alakha Ni[~Gm]rañjana [~C]Nārāya[Am]ṇa
+11 [Am]Vaidehī [Db]Mohana [~Ab]Nārāya[F7]ṇa[~Ab]
+11 [Am]Vaidehī [Db]Mohana [Ab]Nārāya[~F7]ṇa
+
+375|225|C#|o|Shivranjani and Bhimpalasi|r:Shivranjani
+21 [C#m]Shrī Nivāsā Govinda [E]Shrī Veṅkaṭesha [C#m]Govinda
+21 Purānā [A]Purusha [~D#]Govin[G#]da Puṇḍarīkākshā [A]Govin[C#m]da
+21 Dasha Vishva[~E°]rūpā [~F#]Govin[~G#]da [~E°]Krishnā [~G#]Rāmā Govin[~C#m]da
+11 Krishnā [~A]Rāmā [D#]Govin[G#]da Rāmā Krishnā [C#m]Govinda
+11 Sāī [~A]Rāmā [D#]Govin[G#]da Sāī Krishnā [C#m]Govinda
+
+376|226|C#|o|Bowli|
+21 [C#]Shrī Raghunandana [A]Dasharatha [C#]Nandana
+21 [C#]Bhadra Dīshvara Rā[A]mā
+21 [C#]Vaidehī Priya [G#]Vaikunṭha [A]Vā[C#]sā
+22 [~A]Sadā Sma[~C#]rāmi [F#m]Rāmeti [C#]Rāmā
+
+377|226|Ab|o|Bhupali|r:Bhupali
+22 [Ab]Shrī Rāma Charaṇam [~E]Shrī Rāma Chara[~Ab]ṇam Shrī Rāma [Db]Charaṇam Bha[Ab]je
+21 Shrī Rāma Charaṇam [Eb]Shrī Rāma Charaṇam [Db]Shrī Rāma [Eb]Charaṇam [Ab]Bhaje
+21 Vaidehī Rāmam [Db]Vaikunṭha [Ab]Rāmam
+22 Bhūpāla [Db]Chuḍa[Ab]manī
+21 Ātmā Bhī Rāmam [Eb]Prabhu Sā[Ab]ī Rāmam
+33 [Db]Shrī Rāma [Eb]Charaṇam Bha[Ab]je
+12 [Db]Sāī Rāma [Eb]Charaṇam Bha[Ab]je
+
+378|227|G#|o|Bhimpalasi|r:Bhimpalasi
+21 [G#m]Shrī [E]Rā[F#]m[G#m]ā Jaya [E]Rā[F#]m[G#m]ā
+21 Dashara[E]the Jaya [F#]Raghurā[G#m]ma
+22 Kalyāṇa Rāma [D#m]Kodaṇḍa [G#m]Rāma
+21 Sītā [E]Rāma [F#]Shrī Raghu[G#m]rāma
+22 Shrī [E]Rām [F#]Jaya [G#m]Rām
+10 Sāī [~D#m]Rām Rām Rām [F#]Sāī [G#m]Rām Rām Rām
+11 Sāī [~D#m]Rām Rām Rām [F#]Jaya [G#m]Rām Rām Rām
+02 Shrī Rāma [E]Jaya Rāma [F#]Sathya Sāī [G#m]Rāma
+
+379|227|Db||Hamsadhwani|r:Hamsadhwani
+21 [Db]Shrī Sāī Nātha [~Ab]Guru Go[~Db]vinda
+21 [Ab]Parthīpurīshvara Jaya Govinda
+21 [Db]Prashānti Nīlaya Rādhe Govinda
+11 [Db]Rādhe Govinda
+11 [Db]Prashānti Nīlaya Rādhe Govinda
+22 Shrī Guru Jaya Guru [Ab]Viṭṭhala Go[Db]vinda
+
+380|228|Ab|o|Bilawal|t:Bilawal
+23 [Ab]Subrahmaṇyam Subrahmaṇyam [Eb]Shaṇmukhānāthā [Ab]Subrahmaṇyam
+12 [Eb]Subrahmaṇyam Subrahmaṇyam [Ab]Shaṇmukhā[~Eb]nāthā [~Ab]Subrahmaṇyam
+20 [Ab]Shiva Shiva Shiva Shiva Subrahmaṇyam [Eb]Hara Hara Hara Hara [Ab]Subrahmaṇyam
+20 [Eb]Shiva Shiva Hara Hara Subrahmaṇyam [Db]Hara Hara [Eb]Shiva Shiva [Ab]Subrahmaṇyam
+02 [Ab]Shiva Saravaṇa Bhava Subrahmaṇyam [Eb]Guru Saravaṇa Bhava [Ab]Subrahmaṇyam
+02 [Eb]Shiva Shiva Hara Hara Subrahmaṇyam [Ab]Hara Hara [~Eb]Shiva Shiva [~Ab]Subrahmaṇyam
+
+381|228|Ab|o|Bilawal|t:Bilawal
+12 [Ab]Shuklāmbara Dhara [Eb]Gaṇapati [Db]Mantram
+12 [Eb]Nityam [Ab]Nityam [Eb]Bhajo Bha[Ab]jo
+22 Vighna Vināshaka [Eb]Vishvam [Ab]Vyāpaka
+22 [Eb]Vīra [Ab]Gaṇapati [Eb]Bhajo Bha[Ab]jo
+01 [Ab]Shuklāmbara Dhara [Eb]Gaṇapati [Db]Mantram
+01 [Eb]Nityam [Ab]Nityam [Eb]Bhajo Bha[Ab]jo
+
+382|229|C|o|Kirwani|r:Kirwani
+21 [Cm]Sundara [Ab]Shyāma Mu[G]rārī Sāī
+11 Gopā[Ab]la Shrī Ha[Cm]ri Shrī Ha[G]ri
+11 Gopā[Cm]la Shrī Ha[G]ri Shrī Ha[Cm]ri
+21 Parama Ni[Ab]rañjana [~G]Mādhava [Cm]Sāī
+21 [Cm]Sakala Cha[Ab]ra Chara [G]Vyāpaka Sāī
+11 Gopā[Ab]la Shrī Ha[Cm]ri Shrī Ha[G]ri
+11 Gopā[Cm]la Shrī Ha[G]ri Shrī Ha[Cm]ri
+
+383|229|Db|o|Yaman|r:Yaman
+21 [Db]Sundara Vadanā Sarasija [Eb]Naya[Db]na
+21 [Ab]Parthīpu[Eb]rī Bhaga[Db]vān
+21 Jagat Pari[Eb]pālā Prashānti [Db]Nilaya
+21 Tuma Ho Me[Ab]re Bhaga[Db]vān
+21 [Db]Dayā Karo Bhaga[Ab]vān
+21 [Ab]Kripā Karo Bhaga[Db]vān
+21 Parthī Pu[~Db]rīshā [Ab]Hey Paramesha
+21 [~Ab]Dayā Karo Bhaga[Db]vān (Mujhe)
+
+384|230|D|o|Bhupali|r:Bhupali
+21 [D]Sundara Vadanī [~A]Suguṇa Ma[~D]noharī
+21 Mandahasa Mukha [A]Shashi Va[D]danī
+11 [~G]Sundara Vada[D]nī [~A]Suguṇa Ma[D]noharī
+21 [A]Chandana [D]Kumkuma [G]Alaṅkrita [A]Vadanī
+21 [D]Sāī Ma[G]heshvarī [A]Rājā Rā[D]jeshvarī
+01 Om Shakti Om Om Shakti Om [G]Om Shakti Om [A]Om Shakti [D]Om
+02 Om Shakti Om [A]Om Shakti Om [G]Om Shakti Om [D]Om Shakti Om
+
+385|230|Ab|o|Yaman|r:Yaman
+22 [Ab]Kalā Vatī Ambā [Eb]Sarasva[Ab]tī
+21 [Bb7]Nada Brahma Hari Vedava[Ab]tī
+21 Ānanda Rūpīni [Bb7]Vidyāva[Ab]tī
+21 [Bb7]Veda Brahma Māyi [Ab]Sāī Bhagavatī
+02 [Ab]Sāī Bhagavatī
+01 [Bb7]Veda Brahma Māyi [Ab]Sāī Bhagavatī
+21 Parthī Pu[Bb7]rīshvari Ambā Sa[Ab]rasvatī
+22 [Bb7]Nada Brahma Hari Vedava[Ab]tī
+
+386|231|Eb|o|close to Gavati|
+11 [Eb]Tere Sivā Prabhu Koyī Nahīn Hai [B]Tu Jhako Merā Pra[Eb]ṇām
+22 Tujhako Merā Pra[Ab]ṇām Sāī Rāma [B]Tu Jhako [Eb]Merā Praṇām
+11 Muralī Manohara [Abm]Āshā Na [Eb]Toḍo
+12 Duḥ[Ab]kha Bhañ[Eb]jana [Ab]Merā [Bb]Sāt Na [Eb]Choḍo
+10 Muralī Manohara [Abm]Āshā Na [Eb]Toḍo
+10 [Ab]Duḥkha Bhañ[Eb]jana [Ab]Merā [Bb]Sāt Na [Eb]Choḍo
+22 Dvāraka Rahu [Db]Mai Dukhi[Eb]yārā
+22 [Db]Sunle [~Ab]Mere Pu[Ab]kār Sāī Baba [B]Sunle [Bb]Mere Pu[Eb]kār
+
+387|231|G|o|Todi|r:Todi
+21 [Gm]Tuma [Eb]Ho Shyāma [Gm]Rāma Rahīm
+21 Rāma Ra[~Bbm]hīm [Ab]Shyāma Ra[Gm]hīm
+11 Sāī Tuma [Eb]Ho Shyāma [Gm]Rāma Rahīm
+21 Allāh Yeshu Buddha Ma[~F]hāvī[Gm]ra
+21 Nānak [Eb]Sāī [Gm]Zorāshṭra Bhī Ho
+11 Sarva Dharma [~Bbm]Priya [Ab]Sāī Nā[Gm]rāyaṇa
+10 Sarva Dharma [~Bbm]Priya [Ab]Sāī [Gm]Shaṅkara
+01 Tuma [Eb]Ho Shyāma [Gm]Rāma Rahīm
+01 Rāma Ra[~Bbm]hīm [Ab]Shyāma Ra[Gm]hīm
+01 Rāma Rahīm [Ab]Shyāma Ra[Gm]hīm
+02 Rāma Ra[Eb]hīm [Ab]Shyāma Ra[Gm]hīm
+
+388|232|E|o
+21 [Em]Tu Mere [~C]Svāmī [D]Antar[Em]yāmī
+21 [~D]Akhanḍa [D]Jyoti Ja[~Bm]lāo [Em]Sāī
+22 Tu Merā [Am]Pitā Tū [D]Hai Merī [Em]Mātā
+21 Tu Merā [C]Bandhu [D]Tū Merā [Em]Dātā
+22 Tu Merā [~G]Mālika [D]Mai Terā [Em]Bālaka
+11 [~Am]Dayā Ka[D]ro Prabhu [C]Dīnā [Em]Nātha
+11 [~Am]Sunmatī [D]Do Mere [C]Sāī [Em]Nātha
+
+389|232|Bb|oe|close to Bilawal|t:Bilawal
+21 [Bbm]Vahe Guru [Ab]Vahe Guru [Bbm]Vahe Guru [~Ab]Jī Bolo
+21 [Bbm]Sathya Nām [Ab]Sathya Nām [Bbm]Sathya Nām Jī Bolo
+21 [Bb]Nitya Nitya Japiye [Eb]Tere Nām [Bb]Jī [~F]Bolo
+21 [F]Sathya Nām [~Bb]Sathya Nām [F]Sathya Nām [Bb]Jī Bolo
+11 [Bb]Rām Rām Rām Rām [Eb]Rām Rām Jī Bolo
+11 [Bb]Rāmā Rāmā Rāmā Rāmā [Eb]Rāmā Rāmā Jī Bolo
+11 [F]Sathya Nām [~Bb]Sathya Nām [F]Sathya Nām [Bb]Jī Bolo
+21 Krishna Krishna Krishna Krishna [Eb]Krishna Krishna [Bb]Jī [~F]Bolo
+21 [F]Nitya Nitya [~Bb]Japiye [F]Krishna Nām [Bb]Jī Bolo
+21 [Bb]Hari Hari Hari Hari [Eb]Hari Hari Jī Bolo
+21 [F]Sathya Nām [~Bb]Sathya Nām [F]Sathya Nām [Bb]Jī Bolo
+21 [Bb]Govinda Jai Jai [F]Gopāla Jai [Bb]Jai
+21 [Bb]Rādhā Ra[~Eb]maṇa Hari [F]Govinda [Bb]Jai Jai
+11 [Bb]Govinda Jai Jai
+11 [Bb]Gopāla Jai Jai
+11 [F]Govinda [Bb]Jai Jai [F]Gopāla [Bb]Jai Jai
+11 Rādhā Ra[~Eb]maṇa Hari [F]Govinda [Bb]Jai Jai
+21 [Bb]Govinda Jai Jai Gopāla Jai Jai
+11 Govinda [Eb]Jai Jai [F]Gopāla [Bb]Jai Jai
+21 [Bb]Govinda Jai Jai Gopāla Jai Jai
+21 Rādhā Ra[~Eb]maṇa Hari [F]Govinda [Bb]Jai Jai
+21 [Bb]Govinda Jai Jai Gopāla Jai Jai
+21 Govinda [Eb]Jai Jai [F]Gopāla [Bb]Jai Jai
+21 [Bb]Govinda Jai Jai Gopāla Jai Jai
+21 Rādhā Ra[~Eb]maṇa Hari [F]Govinda [Bb]Jai Jai
+31 [Bb]Govinda Jai Jai Gopāla Jai Jai
+11 Govinda [Eb]Jai Jai [F]Gopāla [Bb]Jai Jai
+31 [Bb]Govinda Jai Jai Gopāla Jai Jai
+21 Rādhā Ra[~Eb]maṇa Hari [F]Govinda [Bb]Jai Jai
+11 [Bbm]Vahe Guru [Ab]Vahe Guru [Bbm]Vahe Guru [Ab]Jī Bolo
+11 [Bbm]Sathya Nām [Ab]Sathya Nām [Bbm]Sathya Nām Jī Bolo
+
+390|234|G|
+21 [G]Vansīdhara Kan[~Em]haiyā [D]Ghana Shyāma Sunda[G]rā
+21 Giri[D]dhārī Gopa [G]Bālā Vrin[C]dāva[G]na Vi[D]hārā
+11 [G]Vansīdhara Kan[~Em]haiyā [D]Ghana Shyāma Sunda[G]rā
+21 Go[C]vinda [~Am]Mādha[G]vā Ha[C]re Madhu[F]sūda[C]nā Mu[G]kundā
+22 [C]Sāī Govinda [G]Sāī Gopala [D]Sāī Govinda [G]Sāī
+
+391|234|C#||Jansammohini|r:Jansammohini
+21 [C#]Vighna Vināshaka Gaṇa[F#]nāthā
+21 [C#]Gajāna[~G#m]nā Hey [B]Gajavada[C#]nā
+21 Gaṇanāthā [B]Gaṇanā[C#]thā
+21 [F#]Praṇavasva[C#]rū[B]pā Gaṇa[C#]nāthā
+21 [C#]Parthī Purīshvara Gaṇa[F#]nāthā
+22 [C#]Gajāna[~G#m]nā Hey [B]Gajavada[C#]nā
+
+392|235|D||Saramathi|
+21 [Dm]Vighna Vi[Gm]nāshaka [~D°]Vināya[Dm]kā
+21 Vighna Vi[C]nāshaka [Dm]Vināyakā
+11 Vighna Vi[Gm]nāshaka [~C]Vināya[Dm]kā
+21 Amba Bha[C]vānī Shiva Sham[Bb]bho Ku[Dm]mārā
+22 Karuṇya [Bb]Lāvaṇya [C]Akhilān[Dm]ḍeshvarā
+
+393|235|C#||Kirwani|r:Kirwani
+21 [C#m]Vināya[F#m]kā Vigh[G#]na Nāsha[C#m]kā
+22 Anātha [G#]Rakshaka Ānanda [C#m]Dāyakā
+22 [G#]Umā Ma[C#m]heshvara [~F#m]Hey Shiva [G#]Nandanā
+
+394|235|D|o|Gavati|
+21 [D]Vināyakā [C]Vināya[D]kā
+21 Vishva [~Bm]Dhārā [C]Vināya[D]kā (Hey)
+11 Vināyakā [C]Vināya[D]kā
+21 Siddhi Vi[G]nāyaka [C]Bhava Bhaya [D]Nāshā
+21 [C]Sura Muni [G]Vandita [~A]Shrī Ga[D]ṇeshā
+22 Vishva [~Bm]Dhārā [C]Vināya[D]kā (Hey)
+
+395|236|C||Hamsadhwani|r:Hamsadhwani
+21 [C]Vināyakā [G]Vināya[C]kā
+21 Vighna Vi[G]nāshaka Vināya[C]kā
+21 Gaurī Nandana [G]Hey Shiva [C]Nandana
+21 [G]Pārvatī Nandana [F]Ga[~G]jāna[C]nā
+11 [G]Mushika Vāhana [C]Gajāna[G]nā
+11 [G]Modaka [C]Hastā [G]Gajāna[C]nā
+10 [G]Mushika Vāhana [C]Gajāna[G]nā
+10 [G]Modaka [C]Hastā [G]Gajāna[C]nā
+
+396|236|Bb|o|Basant Mukhari|r:Basant Mukhari
+21 [Bb]Viṭṭhalā [Ab]Hari Viṭṭha[Bb]lā
+21 [Bb]Viṭṭhalā [~Eb]Hari [~Bb]Viṭṭhalā
+21 [Eb]Viṭṭhalā [Gb]Hari [Bb]Viṭṭhalā
+11 Pāṇḍuraṅga [Gb]Viṭṭhale [Bb]Hari Nārāyaṇa
+11 Purandara [Gb]Viṭṭhale [Bb]Hari Nārāyaṇa
+11 Hari Nā[G]rāyaṇa Bhajo Nā[Bb]rāyaṇa
+11 [Eb]Sāī Nā[G]rāyaṇa Sathya Nā[Bb]rāyaṇa
+
+397|237|C|o|close to Bilawal|t:Bilawal
+22 [Cm]Viṭṭhalā Jai [Bb]Viṭṭhalā [Ab]Pāṇḍu[~Bb]raṅga [Cm]Viṭṭhalā
+11 [C]Pāṇḍuraṅga [Bb]Viṭṭhalā Jai [Ab]Pāṇḍarī [Bb]Nātha [Cm]Viṭṭhalā
+01 [C]Pāṇḍuraṅga [Bb]Viṭṭhalā Jai [Ab]Pāṇḍarī [Bb]Nātha [Cm]Viṭṭha[Bb]lā
+11 Viṭṭhalā Jai [Bb]Viṭṭhalā [Ab]Pāṇḍu[~Bb]raṅga [Cm]Viṭṭhalā
+11 [C]Viṭṭhalā Jai Viṭṭhalā [Bb]Pāṇḍuraṅga [F]Viṭṭha[C]lā
+10 [Bb]Pāṇḍuraṅga [F]Viṭṭha[C]lā (Jai)
+10 [C]Viṭṭhalā Jai Viṭṭhalā [Bb]Pāṇḍuraṅga [F]Viṭṭha[C]lā
+22 [C]Purandara [Gm]Viṭṭhalā Jai [Ab]Pāṇḍarī [Bb]Nātha [Cm]Viṭṭhalā
+
+398|238|Db||Jaijaiwanti|r:Jaijaiwanti
+22 [Dbm]Yadunanda[B]na Yashodā [Dbm]Bāla
+22 Mādha[Db]va [B]Keshavā
+11 [Dbm]Yadunanda[B]na Yashodā [Dbm]Bāla
+21 [Db]Mathurā Nātha [Ab]Māma Sāī [Gb]Nā[Db]tha
+11 [Db]Māma Sāī Nātha
+11 [Gb]Māma Sāī Nātha
+11 Māma Sāī [Db]Nātha
+11 [Db]Mathurā Nātha [Ab]Māma Sāī [Gb]Nā[Db]tha
+22 [Db]Mandara [Gb]Giridhara [Ab]Madhusūda[Dbm]na Hey
+
+399|238|Ab|o|mixed Maand|
+21 [Ab]Yuga Avatāra [Eb]Sāī [~E]Rā[Ab]ma
+21 Rāma [F]Rāma [Ab]Rām (Sāī)
+10 Rāma Rāma Rām [Bb]Sītā Pate Shrī [Ab]Rām
+20 Yuga Avatāra [Eb]Sāī [~E]Rā[Ab]ma
+10 Rāma [F]Rāma [Ab]Rām
+21 Parama Nirañjana [Bb]Prashānti [Ab]Rāma
+01 [Bb]Prashānti [Eb]Rāma
+01 [Ab]Parama Nirañjana [Bb]Prashānti [Ab]Rāma
+21 Shrī Raghu [~Bb]Rāma [Eb]Sāī [~Ab]Rāma
+23 Rāma [F]Rāma [Ab]Rām (Sāī)
+
+400|239|F||close to Natabhairavi (minor scale)|t:Asavari
+21 [Fm]Yuga Yuga Ke Ava[Eb]tārā Sāī [Db]Rāma Sāī [Eb]Krishnā Sāī [Fm]Bābā
+21 Bābā Sāī [Eb]Bābā [~Cm]Bābā Sāī [Fm]Bābā
+11 Yuga Yuga Ke Ava[Eb]tārā Sāī [Db]Rāma Sāī [Eb]Krishnā Sāī [Fm]Bābā
+11 Allāh [Eb]Yeshu [Fm]Nānaka Sāī
+11 Buddha Zo[Eb]rāshṭra Ma[~Cm]hāvīra [Fm]Sāī
+11 Allāh [Eb]Yeshu [Cm]Nānaka [Fm]Sāī
+11 Buddha Zo[Eb]rāshṭra Ma[~Cm]hāvīra [Fm]Sāī
+11 [Fm]Rām Rahīm Jai [Eb]Rām Rahīm Jai [Db]Rām Rahīm Jai [Eb]Rām
+11 [Db]Rām Rahīm Jai [C]Rām Rahīm Jai [Fm]Rām Rahīm Jai Rām
+11 [Fm]Rām Rahīm Jai [Eb]Rām Rahīm Jai [Db]Rām Rahīm Jai [Eb]Rām
+11 [Db]Rām Rahīm Jai [Eb]Rām Rahīm Jai [Db]Rām Rahīm Jai [Fm]Rām`.split('\n\n')){
   const [head,...lines]=b.split('\n'),[n,page,key,kind,raga='',scale='']=head.split('|');
-  BHAJANS[n]={page,key,raga,scale,drone:kind.includes('o'),triple:/[ts]/.test(kind),booked:kind.includes('t'),lines:lines.map(l=>{
+  BHAJANS[n]={page,key,raga,scale,drone:kind.includes('o'),triple:/[ts]/.test(kind),booked:kind.includes('t'),once:kind.includes('e'),lines:lines.map(l=>{
     const parts=l.slice(3).split(/\[(.*?)\]/),at=[];let words=parts[0];
     for(let i=1;i<parts.length;i+=2){at.push({k:words.length,name:parts[i].replace('~',''),spare:parts[i][0]==='~'});words+=parts[i+1]}
     return{times:[+l[0],+l[1]],words,at}})};
 }
-const ALSO={12:'In the last line the book also gives another set of chords: ',18:'Sing the last line as often as you like.'};
-const KIND={'':['',4,7],m:['m',3,7],'5':['5',7],'\u00b0':['dim',3,6],'5b':['(\u266d5)',4,6],'5b7+':['maj7\u266d5',4,6,11],m6:['m6',3,7,9]};
+const ALSO={"5": "Other chords in the book: for “Purana Purusha Sathya Sai Natha” {Ab}, {Gb}; for “Pranava Svarupa Parthisha” {Ab} ({Fm}) {Gb} ({Ab}) {Bbm}.",
+"12": "Other chords in the book for “Yuga Avatara Baba Shri Sathya Sai”: {B} {A} {E} {B}.",
+"18": "The line “Bolo Ram Ram Ram...” is sung as often as you like.",
+"41": "Other chords in the book for the last line: {Db} {Bbm} ({Gb}) {F} {Bbm} ({C°}) {F}.",
+"44": "Other chords in the book for the lines ending “Hey Ghanashyama”: {Eb} {Db} {Bb}.",
+"50": "Other chords in the book for the last “Gopal” line: {E} {C#} {F#m}. The book gives only one count per line (sung through once).",
+"53": "The book gives this bhajan two numbers, 53 and 54.",
+"66": "Other chords in the book for “Dehi Vibho Jagadishvara”: {C#m} {A} {F#m} {G#}.",
+"67": "Other chords in the book for “Madhura Manohara Krishna Gopala”: {Bb} {F}.",
+"69": "Other chords in the book for “Parthi Purishvara Shankara”: {C} ({Bb}) {F} {C}.",
+"70": "“Jagadodharini Ma” can also be played with {Fm} instead of {Ab}.",
+"75": "On the tape: “Dinaharana” for “Dinanatha” and “Vidata” for “Data”.",
+"80": "“Sadana” can also be played with {Abm} instead of {Eb}.",
+"81": "In lines 2, 4 and 5 {Bb} is possible instead of {Gm} (marked in the book).",
+"92": "Other chords in the book for “Rumajhuma Rumajhuma Nacho Gopala”: {B} {F#m} {A} {B} {C#m}.",
+"105": "Other chords in the book for “Govinda Krishna Vitthale Venu Gopala”: {Bbm} {Db} {Gb} {F}.",
+"114": "“Karo” can also be played with {Dm} instead of {F}. Other words in use: “Priya” for “Jaya”, “Hey Madananthaka” for “Prema Janardana”.",
+"115": "{F#} instead of {E°} is possible in the first line.",
+"118": "“Pavana Nam” can also end on {Ebm} instead of {Ab}.",
+"120": "The line “Shankara Shiva Shankara...” is sung as often as you like.",
+"124": "Other words in use: “Tunga Himachala Shringa” for “Vindhya Himachala Tunga”.",
+"137": "Other words in use: “Gopi” for “Sai” in “Gopalana Sai Gopalana Sai”.",
+"141": "Other chords in the book for “Shiva Shiva Shankara Hara Parameshvara”: {Ebm} ({Db}) {Ab} ({Gb}) {Bbm}.",
+"146": "Lines 3, 5 and 7 begin with a solo part. The book gives only one count per line (sung through once).",
+"149": "Other chords in the book for “Sab Hai Sai Bhagavan”: {Fm} {Db} {Fm}.",
+"150": "Two short lines are printed side by side in the book; here each is a line of its own.",
+"157": "Other chords in the book for “Jagadoddhara Jaya Jaya Ho”: {A} ({B}) {C#m}.",
+"190": "Other words in use: “Gananatha Samraksha” for “Gananayakam Raksha”.",
+"209": "{Ab} instead of the last {Eb} is possible in “Parvati Nandana Shubhanana”.",
+"220": "Other words in use: “Madana Sada” for “Madananthaka”.",
+"226": "The line “Jai Sita Ram Bolo Jai Sai Ram” is sung as often as you like.",
+"233": "The line “Sai Murari Sathya Sai Murari” is sung as often as you like.",
+"236": "Other words in use: “Devi” for “Bheri”.",
+"244": "The last line is marked solo. The book gives only one count per line (sung through once).",
+"246": "“Janavana” can also be played with {F#m} instead of {A}.",
+"253": "In lines 3 to 6 {Eb} is possible instead of {Gm} (marked in the book).",
+"254": "The book gives only one count per line (sung through once).",
+"266": "The last line is the finale.",
+"277": "The last line is the finale.",
+"278": "The book gives only one count per line (sung through once).",
+"294": "The last line is the finale.",
+"304": "In line 2 (“Dayagana”) {G#m} is possible instead of {G#}.",
+"311": "In line 4 (“Guru Seva Bina”) {C} is possible instead of the second {A}.",
+"323": "The second half of line 7 is sung by the chorus together with the next line.",
+"326": "Other words in use: “Tere Dvarape Me Aya” for “Mere Sai Mere Ram”.",
+"332": "The last two lines are the finale.",
+"335": "Line 3 (“Hare Krishna...”) is the finale.",
+"341": "The last two lines are the finale.",
+"368": "Other chords in the book: “Shivaya Parameshvaraya...” {Am} {F} ({B}) {E} {Am}; “Bhavaya Gunasambhavaya...” {Am6} {C°} {E} {Am6}.",
+"374": "“Mohana” can also be played with {F} instead of {Db}.",
+"381": "The line “Nityam Nityam Bhajo Bhajo” is sung as often as you like.",
+"386": "Other chords in the book for “Tujhako Mera Pranam Sai Rama”: {Ab} {B} {G} {Eb}.",
+"389": "The line “Sathya Nam Sathya Nam Sathya Nam Ji Bolo” is sung as often as you like. The book gives only one count per line (sung through once)."};
+const KIND={'':['',4,7],m:['m',3,7],'5':['5',7],'\u00b0':['dim',3,6],'5b':['(\u266d5)',4,6],'5b7+':['maj7\u266d5',4,6,11],'7':['7',4,7,10],'4':['sus4',5,7],'#5':['aug',4,8],m6:['m6',3,7,9]};
 // A chord named in the book's key, moved to the person's Sa: its name here, and its keys from the F below middle C up, close together.
 function chordAt(name,key){
   const read=x=>{const [,c,sign,kind]=/^([A-G])([#b]?)(.*)$/.exec(x);return[WEST.indexOf(c)+(sign==='#'?1:sign==='b'?-1:0),kind]};
@@ -2456,20 +5743,20 @@ const plainly=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 for(const b of Object.values(BHAJANS))b.find=plainly(b.lines.map(l=>l.words).join(' ')+' '+b.raga);
 const found=()=>{                                    // the numbers of the bhajans that fit the words typed and, if wanted, the raga at the top
   const q=$('bfind').value.trim(),words=plainly(q).split(' ').filter(Boolean);
-  return Object.keys(BHAJANS).filter(n=>{const b=BHAJANS[n];return(!S.bonly||!S.raga||b.scale===S.raga)&&(/^\d+$/.test(q)?n.startsWith(q):words.every(w=>b.find.includes(w)))});
+  return Object.keys(BHAJANS).filter(n=>{const b=BHAJANS[n];return(!S.bonly||!S.raga||b.scale===S.raga)&&(/^\d+$/.test(q)?(n==='53'?['53','54']:[n]).some(x=>x.startsWith(q)):words.every(w=>b.find.includes(w)))});
 };
 let listed='';
 function listBhajans(){
   const list=found(),all=Object.keys(BHAJANS).length,key=list.join()+'|'+(list.includes(String(S.bhajan))?'':S.bhajan);
   if(key!==listed){
-    listed=key;const row=n=>`<option value="${n}">${n}. ${BHAJANS[n].lines[0].words}</option>`,now=String(S.bhajan);
-    $('bhajan').innerHTML=(list.includes(now)?'':`<option value="${now}">Now: ${now}. ${BHAJANS[now].lines[0].words}</option>`)+list.map(row).join('');
+    listed=key;const row=n=>`<option value="${n}">${n==53?'53/54':n}. ${BHAJANS[n].lines[0].words}</option>`,now=String(S.bhajan);
+    $('bhajan').innerHTML=(list.includes(now)?'':`<option value="${now}">Now: ${now==53?'53/54':now}. ${BHAJANS[now].lines[0].words}</option>`)+list.map(row).join('');
     $('bcount').textContent=list.length===all?`${all} in all`:list.length?`${list.length} found`:'none found';
   }
   $('bhajan').value=S.bhajan;
 }
 let bhajan,steps=[],spot=-1,held='';                  // steps: every chord in the order it is played; spot: the one reached
-const linesOf=()=>{const all=bhajan.lines.map((_,i)=>i);return S.brep?[0,1].flatMap(t=>all.flatMap(i=>Array(bhajan.lines[i].times[t]).fill(i))):all};
+const linesOf=()=>{const all=bhajan.lines.map((_,i)=>i);return S.brep?(bhajan.once?[0]:[0,1]).flatMap(t=>all.flatMap(i=>Array(bhajan.lines[i].times[t]).fill(i))):all};
 // The chords of a line under the chosen setting. With a drone there is one, on the first line.
 const shownIn=i=>S.bset==='drone'&&bhajan.drone?(i?[]:[{k:0,name:bhajan.key+'5'}]):bhajan.lines[i].at.filter(c=>S.bset!=='few'||!c.spare);
 function drawChords(){
@@ -2492,8 +5779,7 @@ function drawChords(){
   const plain=bhajan.scale.slice(2),shown=S.raga===bhajan.scale;
   $('braga').textContent=bhajan.raga?`Raga: ${bhajan.raga}${bhajan.raga.includes(plain)&&plain||!plain?'':`, shown as ${bhajan.scale[0]==='t'?plain+' thaat':plain}`}`:'Raga: not found for this bhajan';
   $('bshow').hidden=!bhajan.scale||shown;$('bshow').textContent=`Show ${plain}${bhajan.scale[0]==='t'?' thaat':''} on the keys`;
-  const also=S.bset==='all'&&ALSO[S.bhajan]||S.bhajan==18&&ALSO[18];$('alsotry').hidden=!also;
-  if(also)$('alsotry').textContent=also+(S.bhajan==12?['B','A','E','B'].map(n=>chordAt(n,key).name).join(', ')+'.':'');
+  const also=ALSO[S.bhajan];$('alsotry').hidden=!also;if(also)$('alsotry').textContent=also.replace(/\{(.+?)\}/g,(_,c)=>chordAt(c,key).name);
   const book=chordAt(key,key),at=((WEST.indexOf(key[0])+(key[1]==='b'?-1:key[1]==='#'?1:0))%12+12)%12;
   $('ckey').textContent=`The chords follow the Sa you choose at the top, now ${WEST[S.sa]}. The book has this bhajan in ${key.replace('b','\u266d').replace('#','\u266f')}${key[1]==='b'?`, the same key as ${WEST[at]}`:''}.`;
   $('cbook').textContent=`Use the book\u2019s key (${WEST[at]})`;$('cbook').disabled=S.sa===at;$('cbook').dataset.sa=at;
@@ -2552,7 +5838,7 @@ function weigh(words){                               // where each letter falls:
   return at.map(x=>last?x/last:0);
 }
 function guess(l){
-  const N=TAALS[S.taal].beats.length*S.blen,grid=Math.max(1,Math.floor(N/8)),w=weigh(l.words);let last=-grid;
+  const N=TAALS[S.taal].beats.length*S.blen,w=weigh(l.words);let grid=Math.max(1,Math.floor(N/8));while(grid*l.at.length>N)grid/=2;let last=-grid;   // a crowded line takes finer steps
   return[N,...l.at.map((c,j)=>{const room=N-grid*(l.at.length-j);return last=Math.min(room,Math.max(last+grid,Math.round(w[c.k]*.75*N/grid)*grid))})];
 }
 function timing(){

@@ -1,4 +1,4 @@
-"""The Chords tab: bhajans 9 to 38 of the chord book, moved to any Sa, stepped through or played along."""
+"""The Chords tab: all the bhajans of the chord book, moved to any Sa, stepped through or played along."""
 import json
 
 import pytest
@@ -19,13 +19,13 @@ def names(page):
     return page.evaluate("[...document.querySelectorAll('#chordset button')].map(b=>b.firstChild.data)")
 
 
-def test_there_are_thirty_bhajans_and_each_one_draws(tab):
+def test_every_bhajan_draws(tab):
     values = tab.evaluate("[...document.querySelector('#bhajan').options].map(o=>o.value)")
-    assert values == [str(n) for n in range(9, 39)]
-    for v in values:
-        tab.select_option("#bhajan", v)
-        assert tab.locator("#sheet li").count() >= 3
-        assert names(tab)
+    assert values == [str(n) for n in range(1, 401) if n != 54]     # the book prints 53/54 as one
+    bad = tab.evaluate("""values=>values.filter(v=>{const s=document.querySelector('#bhajan');s.value=v;s.dispatchEvent(new Event('change'));
+      const q=x=>[...document.querySelectorAll(x)];
+      return q('#sheet li').length<2||!q('#chordset button').length||q('#chordset button').some(b=>/undefined|NaN/.test(b.textContent))||/[\\[\\]{}]|undefined/.test(document.querySelector('#chording').textContent)})""", values)
+    assert bad == []
 
 
 def test_the_words_are_whole_around_the_chords(tab):
@@ -247,7 +247,7 @@ def test_only_the_raga_at_the_top(tab):
     tab.select_option("#raga", "r:Yaman")
     assert "10" in options(tab) and "30" not in options(tab)
     tab.click("#bonly")
-    assert len(options(tab)) > 29
+    assert len(options(tab)) == 399
 
 
 def test_finding_a_bhajan_by_words_or_number(tab):
@@ -259,6 +259,52 @@ def test_finding_a_bhajan_by_words_or_number(tab):
     tab.fill("#bfind", "bhoomi zzz")
     assert "none found" in tab.inner_text("#bcount")
     assert tab.input_value("#bhajan") == "17"
+    tab.fill("#bfind", "54")
+    assert options(tab)[-1] == "53"
     tab.fill("#bfind", "38")
     tab.press("#bfind", "Enter")
     assert tab.input_value("#bhajan") == "38"
+
+
+def test_the_other_chords_in_a_note_follow_sa(tab):
+    tab.select_option("#bhajan", "12")                       # the book: B A E B, in F sharp
+    tab.select_option("#sa", "6")
+    assert "B A E B" in tab.inner_text("#alsotry")
+    tab.select_option("#sa", "0")
+    assert "F D♯ A♯ F" in tab.inner_text("#alsotry")
+
+
+def test_unusual_chords(tab):
+    tab.select_option("#bhajan", "215")
+    tab.click("#cbook")
+    assert "D♯aug" in names(tab)
+
+
+def test_the_pakad_and_sapat_taan_of_the_bhajans_raga(tab):
+    tab.select_option("#bhajan", "13")                       # Malkauns
+    assert tab.evaluate("[...document.querySelectorAll('#cquick button')].map(b=>b.textContent)") == ["▸ Pakad", "▸ Sapat taan"]
+    for part in ["-4", "-5"]:
+        b = tab.locator(f"#cquick [data-hear='{part}']")
+        b.click()
+        assert b.inner_text() == "Stop"
+        tab.wait_for_function("document.querySelectorAll('#keys .on').length===1&&document.querySelector('#cphrases i.on')")
+        b.click()
+        assert lit(tab) == []
+        assert "Stop" not in tab.inner_text("#cquick")
+    tab.locator("#cquick [data-hear='-5']").click()
+    tab.click("#cnext")                                      # stepping on takes over
+    assert len(lit(tab)) == 3
+    assert "Stop" not in tab.inner_text("#cquick")
+    tab.select_option("#raga", "")
+    assert tab.locator("#cquick").is_hidden()
+    assert tab.locator("#cragas").is_hidden()
+
+
+def test_a_crowded_line_plays_every_chord(tab):
+    tab.select_option("#bhajan", "353")                      # ten chords in its third line
+    tab.select_option("#blen", "1")
+    tab.evaluate("""()=>{window.seen=[];const go=()=>{const b=document.querySelector('#sheet button.on');if(b){const k=b.dataset.line+'.'+b.dataset.c;if(seen.at(-1)!==k)seen.push(k)}requestAnimationFrame(go)};go()}""")
+    tab.locator('.speed[data-speed="chords"] input').evaluate("e=>{e.value=360;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+    tab.click("#cplay")
+    tab.wait_for_function("document.querySelector('#cplay').textContent!=='Stop'", timeout=20000)
+    assert tab.evaluate("seen") == tab.evaluate("[...document.querySelectorAll('#sheet button')].map(b=>b.dataset.line+'.'+b.dataset.c)")
