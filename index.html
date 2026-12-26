@@ -125,7 +125,7 @@ select,.btn{min-height:44px;border:0;border-radius:8px;background:var(--field);c
 .btn:is([data-loop],[data-back])[aria-pressed=true]{background:var(--ink);color:var(--field)}
 #about .row{margin:10px 0 14px}
 .speed{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;max-width:460px;margin-top:10px;font-weight:600}
-.speed .btn{min-width:44px;padding:0;font-size:22px}.speed output{grid-column:3/-1}
+.speed .btn{min-width:52px;padding:0;font-size:18px}.speed output{grid-column:3/-1}
 .btn.go{background:var(--hot);color:var(--onhot)}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 #tune{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 0;padding:0;list-style:none}
@@ -200,7 +200,7 @@ kbd{font:inherit;font-weight:700}
       <button class="btn" id="restart">Start again</button>
       <button class="btn" data-loop>Loop: off</button><button class="btn" data-back="tabla"></button>
     </div>
-    <div class="speed" data-speed="tune"><span>Speed</span><button class="btn" type="button" data-by="-1" aria-label="Slower">−</button><input type="range" min="30" max="240" step="5" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="1" aria-label="Faster">+</button><output></output></div>
+    <div class="speed" data-speed="tune"><span>Speed</span><button class="btn" type="button" data-by="-5" aria-label="Slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Faster by 5">+5</button><output></output></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="add">Add a song</button><button class="btn" id="edit" hidden>Edit this song</button></div>
     <form id="song" hidden>
       <label>Song name<input id="songname" maxlength="60" autocomplete="off"></label>
@@ -216,14 +216,14 @@ kbd{font:inherit;font-weight:700}
 </div>
 <div id="ragas" hidden>
   <p id="noraga">Choose a raga at the top to see its aaroha, avaroha, pakad and sapat taan, and to hear or learn each one.</p>
-  <section id="about" hidden><h2></h2><dl></dl><div class="speed" data-speed="raga"><span>Speed</span><button class="btn" type="button" data-by="-1" aria-label="Slower">−</button><input type="range" min="30" max="240" step="5" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="1" aria-label="Faster">+</button><output></output></div><div class="row"><button class="btn" data-loop>Loop: off</button><button class="btn" data-back="tabla"></button></div><ul id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
+  <section id="about" hidden><h2></h2><dl></dl><div class="speed" data-speed="raga"><span>Speed</span><button class="btn" type="button" data-by="-5" aria-label="Slower by 5">−5</button><input type="range" min="30" max="240" step="1" aria-label="Speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Faster by 5">+5</button><output></output></div><div class="row"><button class="btn" data-loop>Loop: off</button><button class="btn" data-back="tabla"></button></div><ul id="phrases"></ul><p class="note"></p><p><a href="#terms">What do these words mean?</a></p></section>
 </div>
 <div id="backing" hidden>
 <section>
   <h2>Tabla and manjira</h2>
   <div class="row"><label>Taal (beat)<select id="taal"></select></label></div>
   <div class="row"><button class="btn go" data-start="tabla"></button><button class="btn go" data-start="manjira"></button></div>
-  <div class="speed" data-speed="taal"><span>Speed</span><button class="btn" type="button" data-by="-1" aria-label="Slower">−</button><input type="range" min="30" max="480" step="5" aria-label="Taal speed in beats per minute"><button class="btn" type="button" data-by="1" aria-label="Faster">+</button><output></output></div>
+  <div class="speed" data-speed="taal"><span>Speed</span><button class="btn" type="button" data-by="-5" aria-label="Slower by 5">−5</button><input type="range" min="30" max="480" step="1" aria-label="Taal speed in beats per minute"><button class="btn" type="button" data-by="5" aria-label="Faster by 5">+5</button><output></output></div>
   <div class="row"><label>Tabla volume<input type="range" id="tvol" min="0" max="100"></label><label>Manjira volume<input type="range" id="mvol" min="0" max="100"></label></div>
   <div class="row"><label>Manjira plays<select id="mstyle"><option value="claps">On sam and taali</option><option value="every">On every beat</option><option value="double">Twice a beat</option></select></label></div>
   <ol id="beats"></ol>
@@ -336,7 +336,7 @@ kbd{font:inherit;font-weight:700}
     <p>These are one common set of ratios. Teachers and ragas vary, especially for komal Re and komal Ni. In pure tuning, chords built on Sa, m and P sound sweetest, while the chord R m D sounds rough, because no fixed tuning can make every chord pure.</p>
   </section>
   <section><h2>Tunes and recording</h2>
-    <p>On the Learn tab, the next key turns yellow and waits for you. Chords never move the tune along. Speed is in beats per minute (bpm): the slider moves by 5, the − and + buttons by 1, and each tune remembers its own. In scales a note is one beat; in bhajans a beat is two counts, as on the printed sheets. With Loop on, Hear it repeats until you stop it; switch Loop off while it plays and it finishes that round.</p>
+    <p>On the Learn tab, the next key turns yellow and waits for you. Chords never move the tune along. Speed is in beats per minute (bpm): the −5 and +5 buttons change it by 5, the slider by 1, and each tune remembers its own. In scales a note is one beat; in bhajans a beat is two counts, as on the printed sheets. With Loop on, Hear it repeats until you stop it; switch Loop off while it plays and it finishes that round.</p>
     <p>Record keeps your latest take, chords included. Playback uses the reeds and sound you have chosen now, so you can hear one take in different ways.</p>
   </section>
   <section id="backing-help"><h2>Tabla and manjira</h2>
@@ -1211,7 +1211,7 @@ function paintSpeed(){
 for(const b of document.querySelectorAll('.speed')){
   const d=DIAL[b.dataset.speed],set=v=>{d.set(Math.max(30,Math.min(d.max,v)));retime();paintSpeed();save()};
   b.addEventListener('input',e=>set(+e.target.value));b.addEventListener('change',e=>e.target.blur());
-  b.addEventListener('click',e=>{const by=e.target.closest('button')?.dataset.by;if(by)set(d.get()+ +by*(b.dataset.speed==='taal'&&playing==='hear'?counts():1))});
+  b.addEventListener('click',e=>{const by=e.target.closest('button')?.dataset.by;if(by)set(d.get()+ +by)});
 }
 // ---------- one clock for tunes and tabla ----------
 // Places are counts from the start; the current stretch says when each falls, and a change of speed begins a new stretch.
