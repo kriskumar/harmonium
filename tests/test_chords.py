@@ -1,4 +1,4 @@
-"""The Chords tab: all the bhajans of the chord book, moved to any Sa, stepped through or played along."""
+"""The Chords tab: all the bhajans, moved to any Sa, stepped through or played along."""
 import json
 
 import pytest

@@ -192,9 +192,9 @@ scenes:
   do:
   - click: '#tabHelp'
   - pause: 3
-  - scroll: {y: 500, duration: 1.5}
+  - scroll: {y: 800, duration: 1.5}
   - pause: 3
-  - scroll: {y: -500, duration: 1}
+  - scroll: {y: -800, duration: 1}
   - click: '#tabPlay'
   - js: tour.play('Q E T Y T I:4', 420)
   - pause: 5
