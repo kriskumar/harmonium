@@ -1,17 +1,16 @@
-"""Bhajans from Sai Rhythms sheet music and the book 'The Gift of Love and Song'."""
+"""The bhajans on the Learn tab."""
 import re
 from fractions import Fraction
 from pathlib import Path
 
 import pytest
 
-SAI, BOOK = "Sai Rhythms", "The Gift of Love and Song"
-SONGS = {  # name: (counts in a bar, bars, where it is from, more words in the credit)
-    "Kalyana Rama Ananda Rama": (8, 10, SAI, "vol. 6, p. 77"),
-    "Adi Poojya Deva Gajanana": (8, 10, SAI, "vol. 1, p. 59"),
-    "Allah Tum Ho Eshwar Tum Ho": (8, 20, SAI, "vol. 3, p. 87"),
-    "Ganesha Sharanam": (8, 16, BOOK, "Don Ali"),
-    "Manasa Bhajore Guru Charanam": (4, 32, BOOK, "college boys"),
+SONGS = {  # name: (counts in a bar, bars, the raga it suggests)
+    "Kalyana Rama Ananda Rama": (8, 10, "Malkauns"),
+    "Adi Poojya Deva Gajanana": (8, 10, "Patdeep"),
+    "Allah Tum Ho Eshwar Tum Ho": (8, 20, "Asavari thaat"),
+    "Ganesha Sharanam": (8, 16, ""),
+    "Manasa Bhajore Guru Charanam": (4, 32, ""),
 }
 
 
@@ -21,10 +20,10 @@ def choose(page, name):
 
 
 @pytest.mark.parametrize("name", SONGS)
-def test_song_is_on_the_learn_tab_with_its_credit(page, name):
+def test_song_is_on_the_learn_tab_with_only_its_raga_under_it(page, name):
     choose(page, name)
-    credit = page.text_content("#credit")
-    assert SONGS[name][2] in credit and SONGS[name][3] in credit
+    raga = SONGS[name][2]
+    assert page.text_content("#tip") == (f"For its raga, choose {raga}." if raga else "")
     assert page.locator("#tune li.words").count() >= 5
     assert "NaN" not in page.text_content("#tune") and "undefined" not in page.text_content("#tune")
 
@@ -58,6 +57,10 @@ def test_a_song_that_starts_with_a_rest_waits_for_it(page):
     assert beats == ["2", "3", "4", "5"]
 
 
-def test_a_sai_rhythms_song_links_to_its_page(page):
-    choose(page, "Kalyana Rama Ananda Rama")
-    assert page.get_attribute("#credit a", "href") == "https://sairhythms.sathyasai.org/song/kalyana-rama-ananda-rama"
+@pytest.mark.parametrize("file", ["index.html", "README.md"])
+def test_nothing_is_credited(file):
+    text = (Path(__file__).parent.parent / file).read_text()
+    found = re.findall(r"sai ?rhythms|sairhythms|sathyasai\.org|sai samarpan|canto devozionale|mother sai pub|gift of love|don ali|college boys|"
+                       r"gbajpai|dio_333|sankalp|luckylittleraven|freesound|sonic pi|\bCC0\b|lockett|gandharv|raganet|university of washington|"
+                       r"wikipedia|the book|chord book|in the book", text, re.I)
+    assert found == []

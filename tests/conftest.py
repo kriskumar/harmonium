@@ -21,6 +21,25 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def do_GET(self):
+        """Videos are asked for in parts, which SimpleHTTPRequestHandler cannot do."""
+        part = self.headers.get("Range", "")
+        if not (self.path.endswith(".mp4") and part.startswith("bytes=")):
+            return super().do_GET()
+        data = Path(self.translate_path(self.path)).read_bytes()
+        first, _, last = part[6:].partition("-")
+        first, last = int(first), int(last or len(data) - 1)
+        self.send_response(206)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Range", f"bytes {first}-{last}/{len(data)}")
+        self.send_header("Content-Length", str(last - first + 1))
+        self.end_headers()
+        try:
+            self.wfile.write(data[first:last + 1])
+        except (BrokenPipeError, ConnectionResetError):          # the browser has enough of it
+            pass
+
 
 @pytest.fixture(scope="session")
 def base():

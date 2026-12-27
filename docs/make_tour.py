@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes docs/tour.mp4, with captions and chapters, from docs/tour.yml. Run from anywhere:
+"""Makes docs/tour.mp4, with captions, chapters and a preview picture, from docs/tour.yml. Run from anywhere:
 
     python3 docs/make_tour.py [options for make_video.py, such as --voice bf_emma]
 
@@ -51,6 +51,8 @@ def main():
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp / "tour.mp4"), "-i", str(tmp / "sound.webm"),
                         "-filter_complex", mix, "-map", "0:v", "-map", "[out]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
                         "-shortest", "-movflags", "+faststart", str(HERE / "tour.mp4")], check=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "3", "-i", str(HERE / "tour.mp4"), "-frames:v", "1", "-q:v", "4",
+                        str(HERE / "tour.jpg")], check=True)
         words = (tmp / "tour.vtt").read_text()
         for voice, real in said:
             words = words.replace(voice, real)

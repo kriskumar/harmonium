@@ -23,6 +23,7 @@ self.addEventListener('fetch',e=>{
     return;
   }
   if(!q.url.startsWith(self.registration.scope))return;
+  if(q.headers.has('range'))return;                  // video comes in parts, which cannot be stored
   const key=q.mode==='navigate'?'./':q;
   const fresh=fetch(q).then(async r=>{if(r.ok)await(await caches.open(CACHE)).put(key,r.clone());return r});
   e.waitUntil(fresh.catch(()=>{}));

@@ -109,10 +109,12 @@ def test_first_four_taals_offer_patterns_and_a_laggi(page):
     assert page.locator("#style").is_disabled()
 
 
-def test_pattern_says_where_it_comes_from(page):
+def test_pattern_has_a_note_but_no_credit(page):
     page.select_option("#taal", "Keherwa")
     page.select_option("#style", "laggi")
-    assert "Pete Lockett" in page.locator("#stylenote").text_content()
+    assert page.locator("#stylenote").text_content() == ""
+    page.select_option("#style", "dhumali")
+    assert page.locator("#stylenote").text_content() == "Teachers differ on beat 6."
     page.select_option("#style", "slow")
     assert "made for this page" in page.locator("#stylenote").text_content()
 
@@ -233,8 +235,17 @@ def test_with_a_tune_sam_stays_in_step_and_the_tune_outlasts_the_ending(page):
     assert page.locator("#hear").text_content() == "Stop"
 
 
-def test_help_explains_patterns_and_lists_sources(page):
+def test_help_explains_patterns(page):
     text = page.locator("#backing-help").text_content()
     for word in ("Laggi", "Tihai", "Chautaal"):
         assert word in text
-    assert page.locator('#sources a[href*="gandharvshastra"]').count() == 1
+
+
+def test_help_explains_the_ragas_without_pointing_to_other_websites(page):
+    links = page.eval_on_selector_all("#guide a[href^=http]", "a=>a.map(x=>x.href)")
+    assert links == ["https://music.pranaapp.org/"]
+    text = page.locator("#guide").text_content()
+    for word in ("Wikipedia", "Ragajunglism", "iTablaPro", "sites listed"):
+        assert word not in text
+    for word in ("gharanas", "Bibhas is the Bhairav form", "36 to 96 overtones", "Bhupali"):
+        assert word in text
