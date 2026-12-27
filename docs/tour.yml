@@ -1,0 +1,201 @@
+# The narrated tour. Make it with: python3 docs/make_tour.py
+# tour.play, tour.pick, tour.slide and tour.finish come from docs/tour_server.py.
+url: http://127.0.0.1:8434/
+server: ["python3", "docs/tour_server.py", "8434"]
+viewport: {width: 1280, height: 900}
+cursor: true
+wait_for: '#keys [data-m="60"]'
+wait: 1
+
+cover: ['#tabPlay', '#tabLearn', '#tabChords', '#tabRaga', '#tabBacking', '#tabMix', '#tabSettings', '#tabHelp']
+
+scenes:
+- name: Welcome
+  say: >-
+    This is Harmonium: a harmonium you can play in your browser, with ragas, bhajans, and a full set of accompaniment.
+  do:
+  - js: tour.start()
+  - pause: 0.8
+  - click: '#tabPlay'
+  - js: tour.play('Q W E T Y I:2 Y T E W Q:3', 420)
+  - pause: 9
+
+- name: Play the keys
+  say: >-
+    Play by touch, with the mouse, or by typing. The brass knobs below work like the stops on a real instrument,
+    adding deeper reeds, or a steady drone under your melody.
+  do:
+  - pause: 3
+  - click: '#bass'
+  - pause: 2
+  - click: '#dSa'
+  - pause: 1
+  - click: '#dPa'
+  - pause: 4
+  - js: tour.play('E T Y I:2 Y T E:2 W E Q:3', 420)
+  - pause: 6.5
+  - click: '#quiet'
+
+- name: Chord mode
+  say: >-
+    Pull out Chord mode, and one touch plays a whole chord, leaving the keys free for the tune.
+  do:
+  - click: '#chord'
+  - pause: 4.5
+  - js: tour.play('Z+E:2 Z+T:2 V+Y:2 V+T:2 Z+E:2 Z+Q:3', 420)
+  - pause: 5.5
+  - pause: 1
+  - click: '#chord'
+
+- name: Ragas
+  say: >-
+    Choose one of 78 ragas, and its notes are marked in gold. The Raga tab shows how each one climbs and falls,
+    and its pakad, the phrase people know it by. Here is Bhupali.
+  do:
+  - pause: 1
+  - js: tour.pick('#raga', 'r:Bhupali')
+  - pause: 3
+  - click: '#tabRaga'
+  - pause: 9
+  - click: '#phrases [data-hear="-4"]'
+  - pause: 7.5
+  - click: '#quiet'
+
+- name: Learn a tune
+  say: >-
+    To learn a tune, follow the yellow key. It waits for you, so take your time. Or press Hear it, and listen first.
+  do:
+  - click: '#tabLearn'
+  - pause: 1
+  - js: tour.pick('#raga', '')
+  - js: tour.pick('#lesson', 'Nandalala')
+  - pause: 6.5
+  - click: '#hear'
+  - pause: 9
+  - click: '#quiet'
+
+- name: Bhajan chords
+  say: >-
+    The Chords tab holds 399 bhajans, with their words and chords. Search for one, then sing,
+    and press Next as you reach each chord.
+  do:
+  - click: '#tabChords'
+  - pause: 1.5
+  - click: '#bfind'
+  - type: {into: '#bfind', text: 'ganesha', delay_ms: 110}
+  - pause: 1
+  - js: tour.pick('#bhajan', '370. ')
+  - pause: 4
+  - click: '#cnext'
+  - pause: 2
+  - click: '#cnext'
+  - pause: 2
+  - click: '#cnext'
+  - pause: 2
+
+- name: Play along
+  say: >-
+    Or let the app play the chords for you, in time with the tabla and tanpura.
+  do:
+  - click: '#chording [data-back="tabla"]'
+  - pause: 0.6
+  - click: '#chording [data-back="tanpura"]'
+  - pause: 0.6
+  - click: '#cplay'
+  - pause: 12
+  - click: '#quiet'
+
+- name: Backing
+  say: >-
+    The Backing tab is your accompanist: tabla, dholak and manjira in fifteen taals, a tanpura tuned to your raga,
+    and a swarmandal to strum. The large beat keeps everyone together.
+  do:
+  - click: '#tabBacking'
+  - pause: 1.5
+  - click: '#backing [data-start="tabla"]'
+  - pause: 1
+  - click: '#backing [data-start="manjira"]'
+  - pause: 1
+  - click: '#backing [data-start="tanpura"]'
+  - pause: 5
+  - click: '#strumup'
+  - pause: 2.5
+  - click: '#bigopen'
+  - pause: 6
+  - click: '#bigclose'
+  - pause: 0.5
+
+- name: Record
+  say: >-
+    When you are ready, record your voice together with the music, or the music alone.
+    Recordings stay on your device, and are never uploaded.
+  do:
+  - click: '#tabPlay'
+  - pause: 1
+  - click: '#vrecmusic'
+  - pause: 1
+  - js: tour.play('Q E T Y:2 T E Q:2 E T Y I:2 Y T:2 E Q:3', 400)
+  - pause: 8.5
+  - click: '#vrec'
+  - wait_for: '#takes li'
+  - click: '#quiet'
+  - pause: 1
+
+- name: Mix
+  say: >-
+    Afterwards, the Mix tab lets you rebalance it: bring the harmonium up, or the drums down,
+    and save a new version.
+  do:
+  - click: '#tabMix'
+  - wait_for: '#mixer'
+  - pause: 1
+  - click: '#mplay'
+  - pause: 2.5
+  - js: tour.slide('#mparts [data-part=rharm] input', 70)
+  - pause: 2
+  - js: tour.slide('#mparts [data-part=rdrum] input', 10)
+  - pause: 4
+  - click: '#mplay'
+
+- name: Setups and playlists
+  say: >-
+    Save the raga, key, beat and volumes under a name, one for each bhajan. Then line them up in a playlist for the evening.
+  do:
+  - click: '#tabPlay'
+  - scroll: {to: '#setups', duration: 0.8}
+  - pause: 0.5
+  - click: '#presetNew'
+  - type: {into: '#presetName', text: 'Evening bhajan', delay_ms: 80}
+  - pause: 0.5
+  - click: '#presetForm .go'
+  - pause: 2
+
+- name: Settings
+  say: >-
+    Settings shapes the sound, from mellow to bright, and fine tunes Sa to match a singer or another instrument.
+  do:
+  - js: scrollTo({top:0})
+  - click: '#tabSettings'
+  - pause: 1
+  - js: tour.pick('#sound', 'mellow')
+  - js: tour.play('Q+E+T:3', 500)
+  - pause: 2.5
+  - js: tour.pick('#sound', 'bright')
+  - js: tour.play('Q+E+T:3', 500)
+  - pause: 2.5
+  - js: tour.slide('#cents', 20)
+  - pause: 1.5
+
+- name: Help and install
+  say: >-
+    The Help tab explains every control. Install Harmonium on your phone or computer, and it works offline too. Enjoy your music.
+  do:
+  - click: '#tabHelp'
+  - pause: 3
+  - scroll: {y: 500, duration: 1.5}
+  - pause: 3
+  - scroll: {y: -500, duration: 1}
+  - click: '#tabPlay'
+  - js: tour.play('Q E T Y T I:4', 420)
+  - pause: 5
+  - js: tour.finish()
