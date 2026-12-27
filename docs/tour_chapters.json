@@ -1,0 +1,54 @@
+[
+ {
+  "name": "Welcome",
+  "start": 0.0
+ },
+ {
+  "name": "Play the keys",
+  "start": 10.0
+ },
+ {
+  "name": "Chord mode",
+  "start": 26.7
+ },
+ {
+  "name": "Ragas",
+  "start": 37.8
+ },
+ {
+  "name": "Learn a tune",
+  "start": 58.4
+ },
+ {
+  "name": "Bhajan chords",
+  "start": 75.1
+ },
+ {
+  "name": "Play along",
+  "start": 88.6
+ },
+ {
+  "name": "Backing",
+  "start": 102.0
+ },
+ {
+  "name": "Record",
+  "start": 119.8
+ },
+ {
+  "name": "Mix",
+  "start": 131.5
+ },
+ {
+  "name": "Setups and playlists",
+  "start": 141.2
+ },
+ {
+  "name": "Settings",
+  "start": 149.2
+ },
+ {
+  "name": "Help and install",
+  "start": 156.8
+ }
+]
