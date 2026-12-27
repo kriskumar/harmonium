@@ -370,3 +370,60 @@ def test_an_older_save_keeps_the_sapat_taans_speed(tab):
     tab.evaluate("()=>{const s=JSON.parse(localStorage.harmonium||'{}');s.speeds={raga:90};s.raga='r:Yaman';localStorage.harmonium=JSON.stringify(s)}")
     tab.reload()
     assert tab.evaluate("[...document.querySelectorAll('#cquick output')].map(o=>o.textContent)") == ["90 bpm", "90 bpm"]
+
+
+def strings(page):
+    return page.evaluate("[...document.querySelectorAll('#strings li')].map(x=>x.textContent)")
+
+
+MA, NI, PA = "m\u0323", "N\u0323", "P\u0323"
+
+
+def pick(page, menu, value):
+    page.evaluate("([m,v])=>{const s=document.querySelector(m);s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}))}", [menu, value])
+
+
+def test_the_tanpura_goes_by_the_bhajans_raga(tab):
+    pick(tab, "#bhajan", "195")                                # close to Malkauns, which has no Pa
+    assert strings(tab)[0] == MA and "Ma, to suit this bhajan" in tab.inner_text("#btan")
+    pick(tab, "#raga", "r:Yaman")                              # other keys to look at: the song is still the same
+    assert strings(tab)[0] == MA
+    tab.click("#tabBacking")
+    assert strings(tab)[0] == MA
+    pick(tab, "#raga", "r:Marwa")
+    assert strings(tab)[0] == NI
+    tab.click("#tabChords")
+    tab.wait_for_function("document.querySelector('#strings li').textContent==='m\u0323'")
+    tab.click("#tabPlay")
+    tab.wait_for_function("document.querySelector('#strings li').textContent!=='m\u0323'")
+    assert strings(tab)[0] == NI
+
+
+def test_the_tanpura_suits_the_bhajan_when_the_page_opens(tab):
+    pick(tab, "#bhajan", "195")
+    pick(tab, "#raga", "")
+    tab.reload()
+    assert tab.input_value("#raga") == "" and strings(tab)[0] == MA
+
+
+def test_ragas_without_pa_that_the_menu_lacks(tab):
+    pick(tab, "#bhajan", "236")                                # Sriranjani
+    assert strings(tab)[0] == MA
+    pick(tab, "#bhajan", "17")                                 # Maand
+    assert strings(tab)[0] == PA
+
+
+def test_a_string_chosen_by_hand_stays(tab):
+    pick(tab, "#tone1", "7")
+    pick(tab, "#bhajan", "195")
+    assert strings(tab)[0] == PA and "your own choice" in tab.inner_text("#btan")
+
+
+def test_a_sounding_tanpura_changes_with_the_bhajan(tab):
+    pick(tab, "#bhajan", "9")
+    tab.evaluate("()=>{const s=AudioBufferSourceNode.prototype.start;window.plucks=[];AudioBufferSourceNode.prototype.start=function(...a){if(this.buffer?.length===143325)plucks.push(this.playbackRate.value*98);return s.apply(this,a)};document.querySelector('[data-start=tanpura]').click()}")
+    tab.wait_for_function("plucks.length>1")
+    tab.evaluate("plucks.length=0")
+    pick(tab, "#bhajan", "195")
+    tab.wait_for_function("plucks.length>0")
+    assert tab.evaluate("plucks[0]") == pytest.approx(130.81 * 4 / 3 / 2, rel=.01)     # Ma below middle C's Sa
